@@ -2,61 +2,61 @@
   "sourceLanguage" : "en",
   "strings" : {
     "CFBundleName" : {
-      "comment" : "Bundle name FORK(seven): Scweg's name in every language",
+      "comment" : "Bundle name FORK(seven): the short name, Big Louis, in every language",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg"
+            "value" : "Big Louis"
           }
         }
       }
@@ -362,61 +362,61 @@
       }
     },
     "NSHumanReadableCopyright" : {
-      "comment" : "Copyright (human-readable) FORK(seven): Scweg attribution and not-affiliated note in every language",
+      "comment" : "Copyright (human-readable) FORK(seven): Big Louis Browser attribution and not-affiliated note in every language",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scweg is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         }
       }

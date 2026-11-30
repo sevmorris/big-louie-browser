@@ -457,11 +457,11 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<!-- FORK(seven): "Big Louis" in the menu bar (CFBundleName stays within 15 characters); Finder, the Dock and About show the full name -->
+	<!-- FORK(seven): "Big Louie" in the menu bar (CFBundleName stays within 15 characters); Finder, the Dock and About show the full name -->
 	<key>CFBundleName</key>
-	<string>Big Louis</string>
+	<string>Big Louie</string>
 	<key>CFBundleDisplayName</key>
-	<string>Big Louis Browser</string>
+	<string>Big Louie Browser</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -535,9 +535,9 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Lets websites ask permission to use your camera for video calls, recording and uploading videos, or taking and uploading photos.</string>
-	<!-- FORK(seven): Big Louis Browser attribution; InfoPlist.xcstrings overrides this per language -->
+	<!-- FORK(seven): Big Louie Browser attribution; InfoPlist.xcstrings overrides this per language -->
 	<key>NSHumanReadableCopyright</key>
-	<string>Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo.</string>
+	<string>Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>Lets websites ask permission to use your location to improve search results, provide weather and directions, or show nearby map locations.</string>
 	<key>NSMicrophoneUsageDescription</key>

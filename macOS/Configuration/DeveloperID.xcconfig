@@ -13,7 +13,8 @@
 //  limitations under the License.
 //
 
-MAIN_BUNDLE_IDENTIFIER_PREFIX = com.duckduckgo.macos.browser
+// FORK(seven): Scweg's own bundle ID; app group IDs derive from it
+MAIN_BUNDLE_IDENTIFIER_PREFIX = com.sevmorris.scwegbrowser
 
 MAIN_BUNDLE_IDENTIFIER[sdk=*] = $(MAIN_BUNDLE_IDENTIFIER_PREFIX)
 MAIN_BUNDLE_IDENTIFIER[config=Debug][sdk=*] = $(MAIN_BUNDLE_IDENTIFIER_PREFIX).debug

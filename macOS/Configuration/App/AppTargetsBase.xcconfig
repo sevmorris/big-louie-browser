@@ -16,8 +16,9 @@
 #include "../Common.xcconfig"
 
 ASSETCATALOG_COMPILER_APPICON_NAME[sdk=*] = AppIcon
-ASSETCATALOG_COMPILER_APPICON_NAME[config=Debug][sdk=*] = AppIcon-Debug
-ASSETCATALOG_COMPILER_APPICON_NAME[config=CI][sdk=*] = AppIcon-Debug
+// FORK(seven): every Scweg build uses the one Scweg icon
+ASSETCATALOG_COMPILER_APPICON_NAME[config=Debug][sdk=*] = AppIcon
+ASSETCATALOG_COMPILER_APPICON_NAME[config=CI][sdk=*] = AppIcon
 ASSETCATALOG_COMPILER_APPICON_NAME[config=Review][sdk=*] = AppIcon-Review
 ASSETCATALOG_COMPILER_APPICON_NAME[config=Alpha][sdk=*] = AppIcon-Alpha
 

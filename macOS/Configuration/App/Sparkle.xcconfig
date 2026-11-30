@@ -32,3 +32,18 @@ SPARKLE_PUBLIC_EDKEY[config=CI] = u4cpMVhyxFHfY8j6L2SBw8uq7LiwADdwOunvPoV7XNc=
 SPARKLE_PUBLIC_EDKEY[config=Review] = u4cpMVhyxFHfY8j6L2SBw8uq7LiwADdwOunvPoV7XNc=
 SPARKLE_PUBLIC_EDKEY[config=Release] = fn+ugd5f2DMAxCMVGar9jDfNQjqDVTtKNLe6whsJ82s=
 SPARKLE_PUBLIC_EDKEY[config=Alpha] = fn+ugd5f2DMAxCMVGar9jDfNQjqDVTtKNLe6whsJ82s=
+
+// FORK(seven): Scweg must never fetch or trust DuckDuckGo's updates. The feed is
+// empty and the EdDSA key deliberately undecodable, so Sparkle 2's startUpdater:
+// refuses to start (SUNoPublicDSAFoundError, "EdDSA public key is not valid").
+// SparkleUpdateController calls `try? configureUpdater()`, so the updater stays nil:
+// no update checks, no network traffic, no error UI ("Sparkle not ready" is logged).
+// Phase 3 replaces this block with Scweg's feed and key.
+SPARKLE_FEED_URL =
+SPARKLE_FEED_URL[config=Alpha] =
+SPARKLE_PUBLIC_EDKEY = FORK-SEVEN-UPDATES-DISABLED
+SPARKLE_PUBLIC_EDKEY[config=Debug] = FORK-SEVEN-UPDATES-DISABLED
+SPARKLE_PUBLIC_EDKEY[config=CI] = FORK-SEVEN-UPDATES-DISABLED
+SPARKLE_PUBLIC_EDKEY[config=Review] = FORK-SEVEN-UPDATES-DISABLED
+SPARKLE_PUBLIC_EDKEY[config=Release] = FORK-SEVEN-UPDATES-DISABLED
+SPARKLE_PUBLIC_EDKEY[config=Alpha] = FORK-SEVEN-UPDATES-DISABLED

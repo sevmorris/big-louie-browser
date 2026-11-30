@@ -13,6 +13,12 @@
 
 set -euo pipefail
 
+# FORK(seven): Big Louie has no AI, so it neither downloads nor bundles llama.cpp (13 MB). The
+# framework is opened at runtime (LlamaLibrary.bundledLibraryURL), never linked, and a missing file
+# is reported as a load failure, so nothing breaks. Remove any copy an earlier build left behind.
+rm -rf "${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/llama.framework"
+exit 0
+
 readonly LLAMA_TAG="b12262"
 readonly LLAMA_ZIP_SHA256="704a9ede82cfa161dfcb4971394ffcf61e4c4d0f3ca7ad17355a93a0f9d7718b"
 readonly LLAMA_ZIP_URL="https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/llama-${LLAMA_TAG}-xcframework.zip"

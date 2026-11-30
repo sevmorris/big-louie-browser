@@ -762,7 +762,95 @@ extension FeatureFlag: FeatureFlagDescribing {
         }
     }
 
+    // FORK(seven): Big Louie has no AI. Every AI flag resolves as disabled with local overriding
+    // off, so neither remote config nor the debug menu can turn one on. The list is explicit so a
+    // rebase that adds a flag is a visible decision; FORK.md's post-rebase checklist re-greps for them.
+    static let scwegForcedOff: Set<FeatureFlag> = [
+        .aiChatPageContext,
+        .aiChatSelectionContext,
+        .aiChatKeepSession,
+        .aiChatSuggestions,
+        .aiChatOmnibarTools,
+        .aiChatOnboardingToggleAffectsNtpAndDdg,
+        .aiChatSync,
+        .aiChatMultiplePageContexts,
+        .aiChatPdfPageContext,
+        .aiChatAskAboutSerpPage,
+        .aiChatAskAboutLinkedPage,
+        .aiChatPageContextAutoAttach,
+        .aiChatOmnibarImageGeneration,
+        .aiChatOmnibarWebSearch,
+        .aiChatOmnibarReasoningEffort,
+        .aiChatOmnibarSubscriptionUpsell,
+        .aiChatOmnibarVoiceChatAccess,
+        .aiChatSidebarAttachMoreTabs,
+        .aiChatOmnibarAttachMoreTabs,
+        .aiChatTabAttachmentLimit,
+        .aiChatSidebarResizable,
+        .aiChatNtpRecentChats,
+        .aiChatNtpViewAllChats,
+        .aiChatNtpChatTools,
+        .aiChatNtpImageGeneration,
+        .aiChatNtpWebSearch,
+        .aiChatNtpAttachMoreTabs,
+        .aiChatOmnibarScreenshot,
+        .aiChatNtpScreenshot,
+        .aiChatDuckAiScreenshot,
+        .aiChatPasteImages,
+        .aiChatNtpPasteImages,
+        .aiChatNtpPastedText,
+        .aiChatNtpSuggestionsDeletion,
+        .aiChatNtpSuggestedPrompts,
+        .aiChatSidebarFloating,
+        .aiChatChromeSidebar,
+        .aiChatChromeMenuButton,
+        .aiChatChromeMenuChats,
+        .aiChatMainMenuShortcut,
+        .aiChatMoreOptionsMenuShortcut,
+        .aiChatSidebarAboutSchemeNavigationFix,
+        .aiChatViewAllChatsNativeOmnibar,
+        .aiChatNativeStorage,
+        .aiChatNativeDataAccess,
+        .aiChatHomepageChatSuggestions,
+        .aiChatCustomizeResponses,
+        .aiChatNativeVoicePermissionFlow,
+        .aiChatSettingsLinkInAiFeatures,
+        .aiChatAttachmentPrivacyDisclosure,
+        .aiChatUsageWarnings,
+        .aiChatLauncherPromo,
+        .aiChatNativeTermsOfService,
+        .aiChatDragPromptBar,
+        .aiChatLocalModels,
+        .aiChatBrowserTools,
+        .aiChatBrowserToolListOpenTabs,
+        .aiChatBrowserToolSearchHistory,
+        .aiChatBrowserToolSwitchToTab,
+        .aiChatBrowserToolReadTabContent,
+        .aiChatBrowserToolFindInPage,
+        .aiChatBrowserToolHighlightInPage,
+        .aiChatBrowserToolPinTab,
+        .aiChatBrowserToolOpenTab,
+        .aiChatBrowserToolCloseTabs,
+        .aiChatBrowserToolBookmarkTab,
+        .aiChatBrowserToolSearchDownloads,
+        .aiChatBrowserToolSearchBookmarks,
+        .aiChatBrowserToolRequestAccess,
+        .aiChatLimitExtensionPromo,
+        .aiChatNewChatDefaultModel,
+        .aiChatOfferTranslationAndSummarize,
+        .onboardingSearchOrChat,
+        .sidebarSuggestedPrompts,
+        .updatedCreateImage
+    ]
+
     private var config: Config {
+        if Self.scwegForcedOff.contains(self) {
+            return Config(defaultValue: .disabled, source: .disabled, supportsLocalOverriding: false, category: upstreamConfig.category)
+        }
+        return upstreamConfig
+    }
+
+    private var upstreamConfig: Config {
         switch self {
         case .maliciousSiteProtection:
             Config(source: .remoteReleasable(MaliciousSiteProtectionSubfeature.onByDefault))

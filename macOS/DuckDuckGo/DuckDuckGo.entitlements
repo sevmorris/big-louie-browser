@@ -2,6 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- FORK(seven): Scweg's Developer ID profile doesn't grant these. system-extension.install
+	     only served the VPN, which Scweg doesn't embed. Restore web-browser.public-key-credential
+	     (passkeys on websites) once Apple approves that managed capability for Scweg's App ID.
 	<key>com.apple.developer.declared-age-range</key>
 	<true/>
 	<key>com.apple.developer.web-browser.public-key-credential</key>
@@ -10,6 +13,7 @@
 	<true/>
 	<key>com.apple.developer.usernotifications.time-sensitive</key>
 	<true/>
+	-->
 	<key>com.apple.security.application-groups</key>
 	<array>
 		<string>$(IPC_APP_GROUP)</string>

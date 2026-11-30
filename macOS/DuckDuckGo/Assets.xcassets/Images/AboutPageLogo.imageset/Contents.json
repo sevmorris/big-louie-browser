@@ -1,8 +1,14 @@
 {
   "images" : [
     {
-      "filename" : "DuckDuckGo.pdf",
-      "idiom" : "universal"
+      "filename" : "Scweg.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "Scweg@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
     }
   ],
   "info" : {

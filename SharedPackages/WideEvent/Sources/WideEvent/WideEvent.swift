@@ -81,7 +81,9 @@ public final class WideEvent: WideEventManaging {
     }
 
     public convenience init(
-        useMockRequests: Bool = AppVersion.runType != .normal,
+        // FORK(seven): Scweg never posts wide events to improving.duckduckgo.com (upstream sends
+        // them from every normal run, Debug builds included, only tagged dev_mode)
+        useMockRequests: Bool = true,
         isDevMode: Bool = false,
         storage: WideEventStoring = WideEventUserDefaultsStorage(),
         failureEventMapping: EventMapping<WideEventFailureEvent>? = WideEventFailureEvent.eventMapping,

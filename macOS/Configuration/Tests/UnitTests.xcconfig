@@ -26,4 +26,5 @@ PROVISIONING_PROFILE_SPECIFIER[config=CI][sdk=macosx*] = match Direct com.duckdu
 
 SWIFT_OBJC_BRIDGING_HEADER = 
 
-TEST_HOST=$(BUILT_PRODUCTS_DIR)/DuckDuckGo.app/Contents/MacOS/DuckDuckGo
+// FORK(seven): the host app is Scweg.app (PRODUCT_NAME_PREFIX = Scweg)
+TEST_HOST=$(BUILT_PRODUCTS_DIR)/Scweg.app/Contents/MacOS/Scweg

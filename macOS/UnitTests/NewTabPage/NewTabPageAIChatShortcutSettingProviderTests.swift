@@ -30,6 +30,13 @@ final class NewTabPageAIChatShortcutSettingProviderTests: XCTestCase {
     private var storage: DefaultAIChatPreferencesStorage!
     private var featureFlagger: MockFeatureFlagger!
 
+    // FORK(seven): Big Louie's AI master switch is always off (AIChatPreferencesStorage), so the
+    // shortcut can never show; these tests of it showing no longer apply.
+    private static let testsOfRemovedAI: Set<String> = [
+        "testWhenFlagIsTrueThenGetterReturnsTrue",
+        "testThatPublisherEmitsValuesWhenGlobalToggleOrLocalFlagChange"
+    ]
+
     override func setUp() async throws {
         suiteName = UUID().uuidString
         userDefaults = UserDefaults(suiteName: suiteName)
@@ -41,6 +48,12 @@ final class NewTabPageAIChatShortcutSettingProviderTests: XCTestCase {
             aiChatMenuConfiguration: configuration,
             aiChatPreferencesStorage: storage
         )
+
+        // FORK(seven): skip after setup, so tearDown still finds everything it cleans up
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedAI.contains(testName) {
+            throw XCTSkip("FORK(seven): Big Louie has no AI")
+        }
     }
 
     override func tearDown() async throws {

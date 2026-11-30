@@ -68,7 +68,12 @@ public final class CrashReporter: CrashReporting {
         self.promptForConsent = promptForConsent
     }
 
+    // FORK(seven): DuckDuckGo doesn't receive Scweg's crashes. No crash pixels, no consent
+    // prompt, no upload to duckduckgo.com/crash.js.
+    private static let reportsNoCrashes = true
+
     public func start() async {
+        guard !Self.reportsNoCrashes else { return }
         let lastCheckDate = try? settings.lastCrashReportCheckDate
         guard let lastCheckDate else {
             try? settings.set(Date(), for: \.lastCrashReportCheckDate)

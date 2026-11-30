@@ -36,7 +36,7 @@ SPARKLE_PUBLIC_EDKEY[config=Alpha] = fn+ugd5f2DMAxCMVGar9jDfNQjqDVTtKNLe6whsJ82s
 // FORK(seven): every build checks Scweg's own feed (the latest GitHub release's
 // appcast.xml) and trusts only Scweg's EdDSA key. The private key is in Seven's login
 // keychain (generate_keys --account scweg); DuckDuckGo's feeds and keys are never used.
-SPARKLE_SCWEG_FEED_URL = https:/$()/github.com/sevmorris/big-louis-browser/releases/latest/download/appcast.xml
+SPARKLE_SCWEG_FEED_URL = https:/$()/github.com/sevmorris/big-louie-browser/releases/latest/download/appcast.xml
 SPARKLE_SCWEG_PUBLIC_EDKEY = EQHf+RYCqhNecNUA5hTKg07L8BrV3MqqPFaeGec4kO8=
 SPARKLE_FEED_URL = $(SPARKLE_SCWEG_FEED_URL)
 SPARKLE_FEED_URL[config=Alpha] = $(SPARKLE_SCWEG_FEED_URL)

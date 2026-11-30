@@ -196,6 +196,13 @@ extension Preferences {
                     .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.leading)
 
+                // FORK(seven): attribution and not-affiliated note (English only, deliberately not localized)
+                Text(verbatim: "A modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
+
                 HStack {
                     statusIcon.frame(width: 16, height: 16)
                     VStack(alignment: .leading) {

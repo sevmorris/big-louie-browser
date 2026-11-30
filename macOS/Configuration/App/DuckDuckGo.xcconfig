@@ -33,7 +33,8 @@ CODE_SIGN_IDENTITY[config=Debug][sdk=macosx*] = Apple Development
 
 INFOPLIST_FILE = DuckDuckGo/Info.plist
 
-PRODUCT_NAME_PREFIX = DuckDuckGo
+// FORK(seven): the app is Scweg; DEFAULT_PRODUCT_MODULE_NAME (the Swift module) is unchanged
+PRODUCT_NAME_PREFIX = Scweg
 
 PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*] =
 PROVISIONING_PROFILE_SPECIFIER[config=CI][sdk=macosx*] = match Direct com.duckduckgo.macos.browser.debug macos

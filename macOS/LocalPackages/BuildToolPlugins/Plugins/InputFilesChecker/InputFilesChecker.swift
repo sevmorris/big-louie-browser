@@ -23,8 +23,7 @@ import XcodeProjectPlugin
 let nonSandboxedExtraInputFiles: Set<InputFile> = Set([
     .init("InfoPlist.xcstrings", .resource),
     .init("DeveloperID.xcstrings", .resource),
-    .init("DuckDuckGo VPN.app", .unknown),
-    .init("DuckDuckGo Personal Information Removal.app", .unknown),
+    // FORK(seven): Scweg doesn't embed the VPN and Personal Information Removal login items
 ])
 
 let sandboxedExtraInputFiles: Set<InputFile> = Set([

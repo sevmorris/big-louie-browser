@@ -222,7 +222,7 @@ final class PreferencesSidebarModel: ObservableObject {
             return PreferencesSection.defaultSections(
                 includingDuckPlayer: includeDuckPlayer,
                 includingSync: syncService.featureFlags.contains(.userInterface),
-                includingAIChat: includeAIChat,
+                includingAIChat: false, // FORK(seven): no Duck.ai settings pane; Big Louie has no AI
                 includingYouTubeAdBlocking: adBlockingAvailability.isFeatureSupported,
                 includingWebsitePermissions: featureFlagger.isFeatureOn(.websitePermissionsSettings),
                 includingExtensions: webExtensionAvailability.isExtensionManagementAvailable,

@@ -201,12 +201,19 @@ private extension UserDefaults {
     static let shouldAutomaticallySendPageContextDefaultValue = false
     static let showSearchAndDuckAIToggleDefaultValue = true
 
+    // FORK(seven): Big Louie has no AI. The master switch is always off and can't be turned on,
+    // and every AI surface also requires it (AIChatMenuVisibilityConfigurable ANDs it with remote
+    // config), so remote config can't bring AI back.
+    private static let scwegHasNoAI = true
+
     @objc dynamic var isAIFeaturesEnabled: Bool {
         get {
-            value(forKey: Keys.aiFeatures) as? Bool ?? Self.isAIFeaturesEnabledDefaultValue
+            guard !Self.scwegHasNoAI else { return false }
+            return value(forKey: Keys.aiFeatures) as? Bool ?? Self.isAIFeaturesEnabledDefaultValue
         }
 
         set {
+            guard !Self.scwegHasNoAI else { return }
             guard newValue != isAIFeaturesEnabled else { return }
             set(newValue, forKey: Keys.aiFeatures)
         }

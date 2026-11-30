@@ -18,7 +18,8 @@
 
 COMBINE_HIDPI_IMAGES = YES
 
-DEVELOPMENT_TEAM = HKE973VLUW
+// FORK(seven): sign with Seven Morris's team (Developer ID Application: Seven Morris)
+DEVELOPMENT_TEAM = T9RLNAXPWU
 
 FEATURE_FLAGS =
 

@@ -1807,6 +1807,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task {
                 await crashReporting.start()
             }
+            applySearchPageNoAIDefaultsOnce() // FORK(seven)
         }
 
         subscribeToEmailProtectionStatusNotifications()
@@ -2027,6 +2028,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         PixelKit.fire(PromptBarPixel.state(shortcutEnabled: promptBarPreferences.isKeyboardShortcutEnabled,
                                            menuBarIconEnabled: promptBarPreferences.isMenuBarIconVisible),
                       frequency: .daily)
+    }
+
+    // FORK(seven): Big Louie starts DuckDuckGo search without AI. Once per install, set the two
+    // synced search-page settings upstream's "Use DuckDuckGo Without AI" sets: Search Assist never,
+    // AI-generated images hidden. They're DuckDuckGo search settings, so people can still change
+    // them on duckduckgo.com afterwards.
+    private func applySearchPageNoAIDefaultsOnce() {
+        let appliedKey = "scweg.searchPageNoAIDefaultsApplied"
+        guard !UserDefaults.standard.bool(forKey: appliedKey) else { return }
+        let serpSettings = SERPSettingsProvider()
+        serpSettings.searchAssistFrequency = .never
+        serpSettings.hideAIGeneratedImages = true
+        UserDefaults.standard.set(true, forKey: appliedKey)
     }
 
     /// Once-daily snapshot of the three AI settings + the derived "no AI" state, across the active base.

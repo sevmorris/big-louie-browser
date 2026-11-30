@@ -163,10 +163,11 @@ extension Preferences {
                     model.openNewTab(with: .termsOfService)
                 }
 
-                Button(UserText.sendFeedback) {
-                    model.openFeedbackForm()
-                }
-                .padding(.top, 4)
+                // FORK(seven): no Send Feedback button; feedback about Scweg belongs on its GitHub
+                // Button(UserText.sendFeedback) {
+                //     model.openFeedbackForm()
+                // }
+                // .padding(.top, 4)
             }
             .onAppear {
                 model.subscribeToUpdateInfoIfNeeded()

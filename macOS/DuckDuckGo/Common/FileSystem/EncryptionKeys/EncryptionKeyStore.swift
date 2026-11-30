@@ -50,7 +50,8 @@ final class EncryptionKeyStore: EncryptionKeyStoring {
 
     enum Constants {
         static let encryptionKeyAccountAppStore = "com.duckduckgo.mobile.ios"
-        static let encryptionKeyAccountDMG = "com.duckduckgo.macos.browser"
+        // FORK(seven): Scweg's own keychain account, so it never reads or shares DuckDuckGo's database key
+        static let encryptionKeyAccountDMG = "com.sevmorris.scwegbrowser"
         static let encryptionKeyService = "DuckDuckGo Privacy Browser Data Encryption Key"
 
         static let encryptionKeyServiceBase64 = "DuckDuckGo Privacy Browser Encryption Key v2"

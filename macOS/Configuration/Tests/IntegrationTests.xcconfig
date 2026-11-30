@@ -26,5 +26,5 @@ PROVISIONING_PROFILE_SPECIFIER[config=CI][sdk=macosx*] = match Direct com.duckdu
 
 SWIFT_OBJC_BRIDGING_HEADER = 
 
-// FORK(seven): the host app is Big Louis Browser.app (PRODUCT_NAME_PREFIX)
-TEST_HOST=$(BUILT_PRODUCTS_DIR)/Big Louis Browser.app/Contents/MacOS/Big Louis Browser
+// FORK(seven): the host app is Big Louie Browser.app (PRODUCT_NAME_PREFIX)
+TEST_HOST=$(BUILT_PRODUCTS_DIR)/Big Louie Browser.app/Contents/MacOS/Big Louie Browser

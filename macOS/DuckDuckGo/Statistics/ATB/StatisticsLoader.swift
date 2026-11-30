@@ -212,8 +212,16 @@ final class StatisticsLoader: DuckAIPromptAtbRefreshing {
         requestInstallStatistics(completion: completion)
     }
 
+    // FORK(seven): Scweg never requests an ATB, so none is ever stored. Every retention refresh
+    // (search, app, Duck.ai) needs a stored ATB and otherwise comes here, so no ATB, exti or
+    // retention request reaches DuckDuckGo. Like upstream's request-in-flight guard below, it
+    // returns without calling completion, so nothing that waits for an ATB runs.
+    private static let requestsNoATB = true
+
     private func requestInstallStatistics(completion: @escaping Completion = {}) {
         dispatchPrecondition(condition: .onQueue(.main))
+
+        guard !Self.requestsNoATB else { return }
 
         guard !isAppRetentionRequestInProgress else { return }
         isAppRetentionRequestInProgress = true

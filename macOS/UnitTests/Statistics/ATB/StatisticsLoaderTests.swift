@@ -39,6 +39,29 @@ class StatisticsLoaderTests: XCTestCase {
                                        defaults: UserDefaults(),
                                        fireRequest: { _, _, _, _, _, _ in })
 
+    // FORK(seven): Scweg never requests an install ATB (StatisticsLoader.requestsNoATB), so these
+    // tests of that request, and of what follows it, no longer apply.
+    private static let testsOfRemovedATBRequest: Set<String> = [
+        "testWhenLoadHasSuccessfulAtbAndExtiRequestsThenStoreUpdatedWithVariant",
+        "testWhenLoadHasUnsuccessfulAtbThenStoreNotUpdated",
+        "testWhenLoadHasUnsuccessfulExtiThenStoreNotUpdated",
+        "testWhenLoadHasSuccessfulAtbThenAttributionPixelShouldFire",
+        "testWhenLoadHasUnsuccessfulAtbThenAttributionPixelShouldNotFire",
+        "testWhenLoadHasSuccessfulAtbSubsequentlyThenAttributionPixelShouldNotFire",
+        "testWhenRefreshRetentionAtbIsPerformedForSearchThenSearchRetentionAtbRequested",
+        "testWhenRefreshRetentionAtbIsPerformedForNonSearchAndNoInstallStatisticsExistThenAtbRequested",
+        "testWhenDuckAIRefreshCalledWithoutInstallStatisticsThenInstallStatisticsRequested",
+        "testWhenDuckAIPromptSubmittedWithoutInstallStatisticsThenRetentionAtbsUpdated"
+    ]
+
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedATBRequest.contains(testName) {
+            throw XCTSkip("FORK(seven): Scweg never requests an install ATB")
+        }
+    }
+
     override func setUp() {
         PixelKit.setSharedForTesting(pixelKit: pixelKit)
 

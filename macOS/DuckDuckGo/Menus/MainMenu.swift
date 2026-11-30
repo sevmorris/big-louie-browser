@@ -324,6 +324,9 @@ final class MainMenu: NSMenu {
         subscribeToAIChatPreferences(aiChatMenuConfig: aiChatMenuConfig)
 
         simulateFailureURLSchemeConnectionErrorMenuItem.target = self
+
+        // FORK(seven): no Send Feedback; feedback about Scweg belongs on its GitHub, not DuckDuckGo's form
+        sendFeedbackMenuItem.isHidden = true
     }
 
     func buildDuckDuckGoMenu() -> NSMenuItem {

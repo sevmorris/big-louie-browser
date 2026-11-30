@@ -101,7 +101,7 @@ final class PrivacyDashboardViewController: NSViewController {
     ) {
         let toggleReportingConfiguration = ToggleReportingConfiguration(privacyConfigurationManager: contentBlocking.privacyConfigurationManager)
         let toggleReportingFeature = ToggleReportingFeature(toggleReportingConfiguration: toggleReportingConfiguration)
-        let toggleReportingManager = ToggleReportingManager(feature: toggleReportingFeature)
+        let toggleReportingManager = ToggleReportingManager(feature: Self.offersToggleReports ? toggleReportingFeature : NoToggleReporting()) // FORK(seven)
         self.permissionHandler = PrivacyDashboardPermissionHandler(permissionManager: permissionManager)
         self.webTrackingProtectionPreferences = webTrackingProtectionPreferences
         self.privacyDashboardController = PrivacyDashboardController(privacyInfo: privacyInfo,
@@ -495,4 +495,19 @@ extension PrivacyDashboardViewController {
 
         return await DNSBlockDetector().resolution(for: host)
     }
+}
+
+// FORK(seven): Scweg never offers to send a report when protections are turned off. Those reports
+// are pixels, and PixelKit is in dry run, so they would be dropped while the dashboard said thanks.
+extension PrivacyDashboardViewController {
+    fileprivate static let offersToggleReports = false
+}
+
+private struct NoToggleReporting: ToggleReporting {
+    let isEnabled = false
+    let isDismissLogicEnabled = true
+    let dismissInterval: TimeInterval = 0
+    let isPromptLimitLogicEnabled = true
+    let promptInterval: TimeInterval = 0
+    let maxPromptCount = 0
 }

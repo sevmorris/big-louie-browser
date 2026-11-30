@@ -212,6 +212,7 @@ final class MoreOptionsMenu: NSMenu, NSMenuDelegate {
                                                    internalUserDecider: internalUserDecider,
                                                    moreOptionsMenuIconsProvider: moreOptionsMenuIconsProvider,
                                                    featureFlagger: featureFlagger)
+        feedbackMenuItem.isHidden = true // FORK(seven): no Send Feedback or Report Broken Site submenu
         addItem(feedbackMenuItem)
 
         if addToDockMenuAction.canShowMenuItem {
@@ -1445,6 +1446,7 @@ final class HelpSubMenu: NSMenu, NSMenuDelegate {
 
         let feedback = (NSApp.mainMenuTyped.sendFeedbackMenuItem.copy() as? NSMenuItem)!
             .withImage(DesignSystemImages.Glyphs.Size12.feedback, visibleOnMacOS27: true)
+        feedback.isHidden = true // FORK(seven): no Send Feedback
         addItem(feedback)
     }
 

@@ -34,8 +34,8 @@ CODE_SIGN_IDENTITY[config=Debug][sdk=macosx*] = Apple Development
 
 INFOPLIST_FILE = DuckDuckGo/Info.plist
 
-// FORK(seven): the app is Big Louis Browser (developer name Scweg); DEFAULT_PRODUCT_MODULE_NAME (the Swift module) is unchanged
-PRODUCT_NAME_PREFIX = Big Louis Browser
+// FORK(seven): the app is Big Louie Browser (developer name Scweg); DEFAULT_PRODUCT_MODULE_NAME (the Swift module) is unchanged
+PRODUCT_NAME_PREFIX = Big Louie Browser
 
 PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*] =
 PROVISIONING_PROFILE_SPECIFIER[config=CI][sdk=macosx*] = match Direct com.duckduckgo.macos.browser.debug macos

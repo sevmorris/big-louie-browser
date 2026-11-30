@@ -25,7 +25,7 @@ import BrowserServicesKit
 struct UserText {
 
     // FORK(seven): the app's name in the About pane
-    static let duckDuckGo = NSLocalizedString("about.app_name", value: "Big Louis Browser", comment: "Application name to be displayed in the About dialog")
+    static let duckDuckGo = NSLocalizedString("about.app_name", value: "Big Louie Browser", comment: "Application name to be displayed in the About dialog")
     static let duckDuckGoForMacAppStore = NSLocalizedString("about.app_name_app_store", value: "DuckDuckGo for Mac App Store", comment: "Application name to be displayed in the About dialog in App Store app")
 
     // MARK: - Generic
@@ -292,12 +292,12 @@ struct UserText {
     static let mainMenuAppPreferences = NSLocalizedString("main-menu.app.preferences", value: "Preferences…", comment: "Main Menu DuckDuckGo item")
     static let mainMenuAppServices = NSLocalizedString("main-menu.app.services", value: "Services", comment: "Main Menu DuckDuckGo item")
     static let mainMenuAppCheckforUpdates = NSLocalizedString("main-menu.app.check-for-updates", value: "Check for Updates…", comment: "Main Menu DuckDuckGo item")
-    // FORK(seven): the app menu uses the short name, Big Louis
-    static let mainMenuAppHideDuckDuckGo = NSLocalizedString("main-menu.app.hide-duck-duck-go", value: "Hide Big Louis", comment: "Main Menu DuckDuckGo item")
+    // FORK(seven): the app menu uses the short name, Big Louie
+    static let mainMenuAppHideDuckDuckGo = NSLocalizedString("main-menu.app.hide-duck-duck-go", value: "Hide Big Louie", comment: "Main Menu DuckDuckGo item")
     static let mainMenuAppHideOthers = NSLocalizedString("main-menu.app.hide-others", value: "Hide Others", comment: "Main Menu DuckDuckGo item")
     static let mainMenuAppShowAll = NSLocalizedString("main-menu.app.show-all", value: "Show All", comment: "Main Menu DuckDuckGo item")
-    // FORK(seven): the app menu uses the short name, Big Louis
-    static let mainMenuAppQuitDuckDuckGo = NSLocalizedString("main-menu.app.quit-duck-duck-go", value: "Quit Big Louis", comment: "Main Menu DuckDuckGo item")
+    // FORK(seven): the app menu uses the short name, Big Louie
+    static let mainMenuAppQuitDuckDuckGo = NSLocalizedString("main-menu.app.quit-duck-duck-go", value: "Quit Big Louie", comment: "Main Menu DuckDuckGo item")
 
     // MARK: - Main Menu -> -File
     static let mainMenuFile = NSLocalizedString("main-menu.file", value: "File", comment: "Main Menu File")
@@ -2001,8 +2001,8 @@ struct UserText {
     static let defaultZoomPageMoreOptionsItem = NSLocalizedString("more-options.zoom.default-zoom-page", value: "Change Default Page Zoom…", comment: "Default page zoom picker title")
     static let autofill = NSLocalizedString("preferences.autofill", value: "Passwords", comment: "Show Autofill preferences")
 
-    // FORK(seven): the About menu item and pane title use the short name, Big Louis
-    static let aboutDuckDuckGo = NSLocalizedString("preferences.about.about-duckduckgo", value: "About Big Louis", comment: "About screen")
+    // FORK(seven): the About menu item and pane title use the short name, Big Louie
+    static let aboutDuckDuckGo = NSLocalizedString("preferences.about.about-duckduckgo", value: "About Big Louie", comment: "About screen")
     static let duckduckgoTagline = NSLocalizedString("preferences.about.duckduckgo-tagline-new", value: "Protection. Privacy. Peace of Mind.", comment: "About screen")
     static let setAsDefaultBrowser = NSLocalizedString("preferences.set-as-default", value: "Set DuckDuckGo As Default Browser", comment: "Menu option to set the browser as default")
 

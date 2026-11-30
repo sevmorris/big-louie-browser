@@ -2,61 +2,61 @@
   "sourceLanguage" : "en",
   "strings" : {
     "CFBundleName" : {
-      "comment" : "Bundle name FORK(seven): the short name, Big Louis, in every language",
+      "comment" : "Bundle name FORK(seven): the short name, Big Louie, in every language",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis"
+            "value" : "Big Louie"
           }
         }
       }
@@ -362,61 +362,61 @@
       }
     },
     "NSHumanReadableCopyright" : {
-      "comment" : "Copyright (human-readable) FORK(seven): Big Louis Browser attribution and not-affiliated note in every language",
+      "comment" : "Copyright (human-readable) FORK(seven): Big Louie Browser attribution and not-affiliated note in every language",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Big Louis Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
+            "value" : "Big Louie Browser is a modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo."
           }
         }
       }

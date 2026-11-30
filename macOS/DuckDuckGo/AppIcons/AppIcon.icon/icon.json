@@ -3,8 +3,8 @@
     {
       "value" : {
         "linear-gradient" : [
-          "srgb:0.34902,0.45098,0.54510,1.00000",
-          "srgb:0.18824,0.28235,0.36863,1.00000"
+          "srgb:0.94118,0.70196,0.34118,1.00000",
+          "srgb:0.81176,0.48627,0.18039,1.00000"
         ],
         "orientation" : {
           "start" : {
@@ -88,12 +88,12 @@
         {
           "glass" : false,
           "hidden" : false,
-          "image-name" : "Mane.png",
-          "name" : "Mane"
+          "image-name" : "Body.png",
+          "name" : "Body"
         }
       ],
       "lighting" : "individual",
-      "name" : "Mane",
+      "name" : "Body and Collar",
       "position" : {
         "scale" : 1,
         "translation-in-points" : [
@@ -106,6 +106,35 @@
         "opacity" : 0.4
       },
       "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    },
+    {
+      "hidden" : false,
+      "layers" : [
+        {
+          "glass" : false,
+          "hidden" : false,
+          "image-name" : "Sunbeams.png",
+          "name" : "Sunbeams"
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Sunbeams",
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          0,
+          0
+        ]
+      },
+      "shadow" : {
+        "kind" : "none",
+        "opacity" : 0.5
+      },
+      "specular" : false,
       "translucency" : {
         "enabled" : false,
         "value" : 0.5

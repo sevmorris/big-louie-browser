@@ -208,7 +208,8 @@ extension Preferences {
                         .environmentObject(model)
                         .padding(.bottom, 16)
 
-                    ToggleMenuItem(UserText.syncAppIconWithTheme, isOn: $model.syncAppIconWithTheme)
+                    // FORK(seven): Scweg's icon never follows the theme (see AppIconChanger), so no toggle
+                    // ToggleMenuItem(UserText.syncAppIconWithTheme, isOn: $model.syncAppIconWithTheme)
 
                     if model.isForceDarkModeVisible {
                         ToggleMenuItem(UserText.forceDarkModeOnWebsites, isOn: Binding(

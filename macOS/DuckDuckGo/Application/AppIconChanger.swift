@@ -52,8 +52,16 @@ final class AppIconChanger {
         subscribeToIconSyncPreferenceChanges(appearancePreferences)
     }
 
+    // FORK(seven): Scweg's icon is fixed: no themed icons, no beta icons
+    private static let keepsBundleIcon = true
+
     func updateIcon(isInternalChannel: Bool, themeName: ThemeName? = nil, forceSyncCheck: Bool = true) {
         self.isInternalUser = isInternalChannel
+
+        if Self.keepsBundleIcon {
+            NSApplication.shared.applicationIconImage = nil
+            return
+        }
 
         let shouldApplyThemeIcon = if forceSyncCheck {
             themeName != nil && appearancePreferences?.syncAppIconWithTheme == true

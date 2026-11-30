@@ -544,8 +544,7 @@
 			dstPath = Contents/Library/LoginItems;
 			dstSubfolderSpec = 1;
 			files = (
-				7BFF850F2B0C09DA00ECACA2 /* DuckDuckGo Personal Information Removal.app in Embed Login Items */,
-				4B2D065F2A11D2D700DE1F49 /* DuckDuckGo VPN.app in Embed Login Items */,
+				/* FORK(seven): Scweg embeds no VPN or Personal Information Removal login items (DuckDuckGo subscription features) */
 			);
 			name = "Embed Login Items";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2367,8 +2366,7 @@
 			dependencies = (
 				84F0B5C32E1409000026F17F /* PBXTargetDependency */,
 				8417B7CF2D958D5E00C0A379 /* PBXTargetDependency */,
-				7BC3E42F2D6DF1F6009787CD /* PBXTargetDependency */,
-				31C6E9AD2B0C07BA0086DC30 /* PBXTargetDependency */,
+				/* FORK(seven): no DuckDuckGoVPN or DuckDuckGoDBPBackgroundAgent dependency; Scweg does not embed them */
 			);
 			fileSystemSynchronizedGroups = (
 				96FDDEAB30A4C9E0006C1A96 /* DuckDuckGo */,

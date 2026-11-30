@@ -2528,8 +2528,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - PixelKit
 
+    // FORK(seven): Scweg sends no pixels. PixelKit always runs in dry run (it never calls the
+    // request handler then), and the handler itself refuses to send as a second lock.
+    private static let sendsNoPixels = true
+
     static func configurePixelKit(isInternalUser: Bool) {
-        Self.setUpPixelKit(dryRun: PixelKitConfig.isDryRun(isProductionBuild: BuildFlags.isProductionBuild),
+        Self.setUpPixelKit(dryRun: sendsNoPixels || PixelKitConfig.isDryRun(isProductionBuild: BuildFlags.isProductionBuild),
                            isInternalUser: isInternalUser)
     }
 
@@ -2546,6 +2550,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                        defaultHeaders: [:],
                        defaults: UserDefaults.netP) { (pixelName: String, headers: [String: String], parameters: [String: String], _, _, onComplete: @escaping PixelKit.CompletionBlock) in
 
+            guard !sendsNoPixels else { // FORK(seven): never send a pixel to DuckDuckGo
+                onComplete(true, nil)
+                return
+            }
             let url = URL.pixelUrl(forPixelNamed: pixelName)
             let apiHeaders = APIRequest.Headers(userAgent: userAgent, additionalHeaders: headers)
             let configuration = APIRequest.Configuration(url: url, method: .get, queryParameters: parameters, headers: apiHeaders)

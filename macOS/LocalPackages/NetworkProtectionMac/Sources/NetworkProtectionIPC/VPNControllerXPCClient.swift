@@ -91,7 +91,9 @@ public final class VPNControllerXPCClient {
 
         xpc.delegate = xpcDelegate
         xpc.onDisconnect = { [weak self] in
-            guard let self else { return }
+            // FORK(seven): Big Louie doesn't bundle the VPN agent, so there's nothing to reconnect to;
+            // retrying every second only spins (one failed XPC lookup after another).
+            guard let self, VPNControllerXPCClient.reconnectsToAgent else { return }
 
             Task { @MainActor in
                 try await Task.sleep(interval: .seconds(1))
@@ -105,6 +107,9 @@ public final class VPNControllerXPCClient {
 
         self.register { _ in }
     }
+
+    /// FORK(seven): see onDisconnect in init.
+    static let reconnectsToAgent = false
 
     /// Forces the XPC client status to be updated to disconnected.
     ///

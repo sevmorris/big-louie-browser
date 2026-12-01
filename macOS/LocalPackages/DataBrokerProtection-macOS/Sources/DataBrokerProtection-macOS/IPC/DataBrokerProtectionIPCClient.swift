@@ -66,7 +66,9 @@ public final class DataBrokerProtectionIPCClient: NSObject {
 
         xpc.delegate = self
         xpc.onDisconnect = { [weak self] in
-            guard let self else { return }
+            // FORK(seven): Big Louie doesn't bundle the PIR background agent, so there's nothing to
+            // reconnect to; retrying every second only spins (one failed XPC lookup after another).
+            guard let self, DataBrokerProtectionIPCClient.reconnectsToAgent else { return }
             Task { @MainActor in
                 try await Task.sleep(interval: .seconds(1))
                 // By calling register we make sure that XPC will connect as soon as it
@@ -78,6 +80,9 @@ public final class DataBrokerProtectionIPCClient: NSObject {
 
         self.register()
     }
+
+    /// FORK(seven): see onDisconnect in init.
+    static let reconnectsToAgent = false
 }
 
 // MARK: - Outgoing communication to the server

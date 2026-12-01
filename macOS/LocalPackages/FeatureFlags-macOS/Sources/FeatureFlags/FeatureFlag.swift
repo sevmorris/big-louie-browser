@@ -857,6 +857,7 @@ extension FeatureFlag: FeatureFlagDescribing {
         .aiChatLimitExtensionPromo,
         .aiChatNewChatDefaultModel,
         .aiChatOfferTranslationAndSummarize,
+        .standaloneMigration,
         .onboardingSearchOrChat,
         .sidebarSuggestedPrompts,
         .updatedCreateImage

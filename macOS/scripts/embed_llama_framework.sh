@@ -17,6 +17,10 @@ set -euo pipefail
 # framework is opened at runtime (LlamaLibrary.bundledLibraryURL), never linked, and a missing file
 # is reported as a load failure, so nothing breaks. Remove any copy an earlier build left behind.
 rm -rf "${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/llama.framework"
+
+# FORK(seven): this build phase runs after Copy Bundle Resources, so it also renames the browser
+# in DuckDuckGo's bundled web pages (see the script). The Xcode project stays unchanged.
+python3 "${SRCROOT}/scripts/scweg_patch_web_pages.py" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
 exit 0
 
 readonly LLAMA_TAG="b12262"

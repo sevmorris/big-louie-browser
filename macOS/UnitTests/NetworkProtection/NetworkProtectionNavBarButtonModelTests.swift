@@ -39,6 +39,26 @@ final class NetworkProtectionNavBarButtonModelTests: XCTestCase {
     private var showTasks: [Task<PromoResult, Never>] = []
     private var pinningManager: RecordingPinningManager!
 
+    // FORK(seven): Big Louie never shows the toolbar VPN button (NetworkProtectionNavBarButtonModel.showsVPNButton). These tests of that removed behaviour no longer apply.
+    private static let testsOfRemovedNudges: Set<String> = [
+        "testWhenButtonPromoIsHidden_ItHidesTheButton",
+        "testWhenDotPromoResolves_NotificationDotIsHiddenButButtonRemains",
+        "testWhenNoUpsellIsShowing_AndVPNCanStartAndIsPinned_ItShowsButton",
+        "testWhenNoUpsellIsShowing_AndVPNCannotStart_ItUnpinsAndHidesButton",
+        "testWhenUpsellButtonIsUnpinned_ItHidesTheButton",
+        "testWhenUpsellIsDismissed_ItHidesTheButton",
+        "testWhenUpsellManagerNeedsToShowVPNButton_ItShowsButton",
+        "testWhenUpsellStartsShowingWhileAwaitingCanStartVPN_ItKeepsTheButtonPinnedAndShown"
+    ]
+
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedNudges.contains(testName) {
+            throw XCTSkip("FORK(seven): removed in Big Louie")
+        }
+    }
+
     override func setUp() {
         super.setUp()
         mockPersistor = MockVPNUpsellUserDefaultsPersistor()

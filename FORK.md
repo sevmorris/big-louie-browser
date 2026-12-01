@@ -1,0 +1,276 @@
+<!-- FORK(seven): how the fork works. Upstream has no FORK.md, so this never conflicts. -->
+
+# Big Louie Browser: the fork
+
+Big Louie Browser is a fork of DuckDuckGo for Mac
+([duckduckgo/apple-browsers](https://github.com/duckduckgo/apple-browsers)). "Scweg" is its
+developer name: the bundle ID `com.sevmorris.scwegbrowser`, the Sparkle key account `scweg`, and
+the `FORK(seven)` tags that mark every change.
+
+- **Branches:** `seven` is the fork and the GitHub default branch; `main` mirrors upstream.
+- **Remotes:** `origin` is `sevmorris/big-louie-browser`, `upstream` is DuckDuckGo's.
+- **What's built:** only the macOS browser (`macOS/`). `iOS/` is never touched.
+- **Public face:** [`.github/README.md`](.github/README.md). The root `README.md` is upstream's
+  and stays untouched.
+
+## What changes, and why
+
+Each change is the smallest patch at a choke point, so a rebase touches as few upstream lines as
+possible. Settings go in `.xcconfig` files rather than the Xcode project.
+
+| Goal | How |
+|---|---|
+| **Updates only from this fork** | `Sparkle.xcconfig` points every configuration at `releases/latest/download/appcast.xml` on this repository and trusts only the `scweg` EdDSA key. Automatic checks stay on (upstream forces them on), so the update-available notice works. |
+| **Its own identity** | The bundle ID, team and Developer ID profile are set in the xcconfigs. `PRODUCT_NAME_PREFIX` makes the app `Big Louie Browser.app`. In Info.plist, `CFBundleName` is "Big Louie" (the menu bar) and `CFBundleDisplayName` is "Big Louie Browser". The encryption key's keychain account is Scweg's own, so it never reads DuckDuckGo's database key. |
+| **No telemetry** | PixelKit always runs in dry run (`AppDelegate.sendsNoPixels`), and its request handler refuses to send. Wide events default to mock requests (`WideEvent.swift`). `StatisticsLoader.requestInstallStatistics` never requests an ATB, so no retention request can be built. `CrashReporter.start` returns at once: no crash pixels, no consent prompt, no upload. |
+| **No AI** | `AIChatPreferencesStorage`'s `isAIFeaturesEnabled` is always false, and the setter is ignored. Every AI surface checks remote config *and* this switch, so remote config can't bring AI back. `FeatureFlag.scwegForcedOff` forces the 75 AI flags off, which also covers the surfaces that ignore the switch. The Duck.ai settings pane is gone. `embed_llama_framework.sh` no longer bundles llama.cpp (13 MB). On first launch, `AppDelegate.applySearchPageNoAIDefaultsOnce` sets DuckDuckGo search's Search Assist to never (`kbe=0`) and hides AI images (`kbj=1`). |
+| **No nudges** | `PromoServiceFactory.scwegKilledPromoIDs` removes 16 queued promos. Promos that show themselves are switched off at the source: remote messages (`RemoteMessagingClient`), "Site not working?" (`NavigationBarViewController`), the Fire-window subscription promo, the VPN toolbar button, and all but two New Tab Page Next Steps cards (`scwegKeptCards`). `scwegForcedOff` also holds 13 nudge flags (quit surveys, contextual onboarding, win-back and seasonal campaigns, declared age, free PIR, the cookie pop-up opt-in) plus `newSyncEntryPoints`. Onboarding is skipped (`MainWindowController.scwegSkipsOnboarding`). Subscription purchase, Send Feedback, What's New and the dashboard's report links are hidden. **Kept:** the update-available and browser-updated promos, session restore, the cookie pop-up animation, and the sync-favicons and autofill-import prompts. |
+| **No DuckDuckGo services that need an account or are its products** | Sync & Backup (`SyncFeatureFlags` is always `.unavailable`), Email Protection (`ContentScopeFeatureFlagging`, the Settings pane, the More Options item), Duck Player (`DuckPlayer.scwegHasDuckPlayer`, the Settings section) and the VPN/PIR helpers (not embedded; their XPC clients don't reconnect). |
+| **No DuckDuckGo branding of the browser** | New icon (`AppIcons/AppIcon.icon`, from `~/Projects/scweg-assets`), fixed so themes can't change it (`AppIconChanger.keepsBundleIcon`). Logo assets are replaced. About shows the attribution in place of the slogan and links. 58 browser-naming `UserText` strings say Big Louie, and so do the Info.plist names in all nine languages. Web pages: `scweg_patch_web_pages.py` renames strings in the New Tab, Release Notes and error pages at build time, and injected CSS hides the logos those pages draw inline. **Left alone on purpose:** the user agent, and wording that names DuckDuckGo's services (search, the privacy dashboard's text). **Not yet renamed:** about ten Bitwarden-integration strings in `UserText.swift` still call the browser DuckDuckGo ("After installing, return to DuckDuckGo…"). They show only while connecting Bitwarden. |
+| **Attribution in every build** | `NSHumanReadableCopyright` and the About pane say: "modified version of DuckDuckGo for Mac … Not affiliated with or endorsed by DuckDuckGo". Every DMG carries `LICENSE.md` and `ABOUT-BIG-LOUIE.txt`. |
+
+**Kept on purpose**, because these fetches make the protections work:
+- the privacy configuration (`macos-config.json`)
+- the tracker blocklist
+- the HTTPS-upgrade bloom filter, surrogates and autoconsent rules
+- malicious-site protection (datasets plus hash-prefix lookups at `duckduckgo.com/api/protection`)
+- search suggestions and favicons
+
+These all go to DuckDuckGo's servers, which is fine at this scale. Revisit if the browser ever has
+a real user base.
+
+## Patch points
+
+```bash
+git grep -n "FORK(seven)"
+```
+
+The command lists about 170 markers in about 65 files: `// FORK(seven): <why>` in code,
+`<!-- FORK(seven) -->` in plists, and `/* FORK(seven) */` in `project.pbxproj`. By area:
+
+- **Build settings:**
+  - `macOS/Configuration/Common.xcconfig` (team)
+  - `DeveloperID.xcconfig` (bundle ID prefix)
+  - `App/DuckDuckGo.xcconfig` (product name, Release profile, icon)
+  - `App/AppTargetsBase.xcconfig` (icon)
+  - `App/Sparkle.xcconfig` (feed and key)
+  - `Tests/*.xcconfig` (`TEST_HOST`)
+- **Xcode project:** `project.pbxproj` has two marked edits (VPN/PIR helpers not embedded), and
+  `LocalPackages/BuildToolPlugins/.../InputFilesChecker.swift` matches them.
+- **App plists:**
+  - `DuckDuckGo/Info.plist`
+  - `InfoPlist.xcstrings`
+  - `Localization/DeveloperID.xcstrings`
+  - `Localization/Localizable.xcstrings`, which has no marker (see below)
+  - `DuckDuckGo.entitlements`, where four entitlements the profile doesn't grant are commented out
+- **Feature-flag choke point:** `LocalPackages/FeatureFlags-macOS/.../FeatureFlag.swift`.
+  `scwegForcedOff` holds the forced-off flags, and the original switch is renamed `upstreamConfig`.
+- **Promo choke point:** `DuckDuckGo/Promotions/PromoServiceFactory.swift`.
+- **Telemetry:**
+  - `Application/AppDelegate.swift`
+  - `SharedPackages/WideEvent/.../WideEvent.swift`
+  - `Statistics/ATB/StatisticsLoader.swift`
+  - `LocalPackages/CrashReporting/.../CrashReporter.swift`
+- **AI:**
+  - `SharedPackages/AIChat/.../AIChatPreferencesStorage.swift`
+  - `Preferences/Model/PreferencesSidebarModel.swift`
+  - `scripts/embed_llama_framework.sh`
+  - `AppDelegate.applySearchPageNoAIDefaultsOnce`
+- **Nudges:**
+  - `RemoteMessaging/RemoteMessagingClient.swift`
+  - `NavigationBar/View/NavigationBarViewController.swift`
+  - `NavigationBar/View/MoreOptionsMenu.swift`
+  - `Menus/MainMenu.swift`
+  - `NewTabPage/Features/NextSteps/NewTabPageNextStepsSingleCardProvider.swift`
+  - `HomePage/View/VPNSubscriptionPromo/SubscriptionPromoViewModel.swift`
+  - `NetworkProtection/.../NetworkProtectionNavBarButtonModel.swift`
+  - `MainWindow/MainWindowController.swift`
+  - `PrivacyDashboard/View/PrivacyDashboardViewController.swift`
+  - `Preferences/Model/PreferencesSection.swift`
+  - `Preferences/View/PreferencesAboutView.swift`
+- **Removed services:**
+  - `SharedPackages/BrowserServicesKit/Sources/DDGSync/{DDGSync,SyncFeatureFlags}.swift`
+  - `Tab/Model/ContentScopeFeatureFlagging.swift`
+  - `YoutubePlayer/DuckPlayer.swift`
+  - `Preferences/View/PreferencesYouTubeAdBlockingView.swift`
+  - the VPN and PIR XPC clients (`VPNControllerXPCClient`, `DataBrokerProtectionIPCClient`)
+- **Brand:**
+  - `Common/Localizables/UserText.swift` (58 strings)
+  - `Application/AppIconChanger.swift`
+  - `Preferences/View/PreferencesAppearanceView.swift`
+  - `Application/DockCustomizer.swift`
+  - `VisualRefresh/SettingsIconsProviding.swift`
+  - `NewTabPage/NewTabPageWebViewModel.swift` (CSS)
+  - `Tab/UserScripts/UserScripts.swift` (CSS)
+  - `scripts/scweg_patch_web_pages.py`
+  - `LocalPackages/LetsMove/.../PFMoveApplication.m`
+  - `Common/FileSystem/EncryptionKeys/EncryptionKeyStore.swift` (the keychain account)
+- **Release:** `scripts/scweg-release.sh`, `scripts/scweg-release/`, `release-notes/`.
+
+### Changes that can't carry a tag
+
+These files are JSON or images, so the grep doesn't find them. Check them by name:
+
+- **`macOS/DuckDuckGo/AppIcons/AppIcon.icon/`:** the whole icon (`icon.json` and `Assets/`), from
+  `~/Projects/scweg-assets/Scweg-tuxedo.icon`.
+- **Image sets** under `macOS/DuckDuckGo/Assets.xcassets/Images/`: `AboutPageLogo`,
+  `HomeFavicon`, `HomePage/HomePageLogo`, `Logo`, `DaxLockScreenLogo` and
+  `DuckDuckGo-Response-Alert-Feature-96`. Each has a cat PNG and its `Contents.json`, and
+  DuckDuckGo's original art has been deleted. The PNGs are renders of the compiled icon, so they
+  keep its margin.
+- **`Localization/Localizable.xcstrings`:** the translations of the renamed `UserText` strings and
+  Info.plist names, in all nine languages. The catalog is JSON with no room for comments.
+  Edit it with `indent=2`, separators `(',', ' : ')` and no trailing newline, so diffs stay small.
+- **`InfoPlist.xcstrings` and `DeveloperID.xcstrings`:** the same, but these do carry markers.
+
+### Strings and selectors that depend on upstream's web pages
+
+These come from the vendored `content-scope-scripts` package, pinned in
+`SharedPackages/BrowserServicesKit/Package.swift`. A bump can rename any of them:
+
+- **Strings** (`scweg_patch_web_pages.py`, `PAGES`):
+  - new-tab: `stats_noActivity`, `stats_noActivityAdsAndTrackers`,
+    `stats_feedCountBlockedSingular`, `nextStepsList_bringStuff_title`,
+    `nextStepsList_addAppToDockMac_summary`, `nextStepsList_defaultApp_title`,
+    `nextStepsList_defaultApp_summary`, `nextStepsList_defaultApp_actionText` and
+    `nextSteps_addAppDockMac_summary`
+  - release-notes: `browserUpToDate`, `updateBrowser` and `thankyou`
+  - special-error: `malwareWarningText`, `phishingWarningText`, `scamWarningText` and
+    `sslAdvancedInfoHeading`
+
+  The build fails if a listed key is missing or still says DuckDuckGo.
+- **CSS selectors.** Nothing fails if one of these stops matching: the logo just comes back.
+  - `.Omnibar_logo` on the New Tab Page (`NewTabPageWebViewModel.scwegHideNewTabPageLogo`)
+  - `.DuckDuckGoLogo_logo` and `a[href="https://duckduckgo.com/updates"]` on Release Notes
+    (`ScwegHideReleaseNotesLogoUserScript`)
+  - `[data-testid="protectionHeader"] .text--center` in the privacy dashboard
+    (`PrivacyDashboardViewController.scwegHideDashboardReportLink`)
+
+### Tests skipped because the behaviour is gone
+
+Each skip is an `XCTSkip("FORK(seven): …")` placed at the end of `setUp`, so `tearDown` still runs:
+
+| Test class | Skipped |
+|---|---|
+| `StatisticsLoaderTests` | 10 |
+| `NewTabPageNextStepsSingleCardProviderTests` | 27 |
+| `MoreOptionsMenuTests` | 13 |
+| `SubscriptionPromoViewModelTests` | 17 |
+| `NetworkProtectionNavBarButtonModelTests` | 8 |
+| `DuckPlayerTests` | 5 |
+| `NewTabPageAIChatShortcutSettingProviderTests` | 2 |
+| `PromoServiceFactoryTests` | 1 |
+
+## Release procedure
+
+1. **Write the notes:** `release-notes/v<version>.md`, a line or two, then `- ` bullets. The bullets
+   become the in-app "What's new" list, which the app reads from the appcast as an
+   `<h3>What's new</h3><ul>`. The whole file becomes the GitHub release text. Commit it.
+2. **Run the script** on a clean `seven`:
+
+   ```bash
+   scripts/scweg-release.sh
+   ```
+
+   It works out the version as `<upstream marketing>.<revision>` (build
+   `<upstream build>.<revision>`), with the revision one above the highest published tag for that
+   upstream version. So the first release after a rebase is `.1`. Then it:
+   - runs preflight
+   - archives and exports for Developer ID
+   - runs the brand gate
+   - notarizes and staples the app
+   - builds the DMG, then signs, notarizes and staples it
+   - generates `appcast.xml`, signed with the `scweg` key
+
+   It publishes nothing. Everything lands in `build/release/<tag>/`. Keep `work/*.xcarchive`, which
+   holds the dSYMs.
+3. **Push** `seven` so the commit is on GitHub.
+4. **Publish** with the `gh release create` command the script prints. It targets the full SHA,
+   because GitHub rejects a short one. Attach both the DMG and `appcast.xml`. Make it a normal
+   release, not a pre-release or draft. Installed copies read
+   `releases/latest/download/appcast.xml`, so every release must carry the appcast.
+5. **Check** that `releases/latest/download/appcast.xml` returns the new appcast.
+
+Secrets never enter the repository. They live in the login keychain:
+- the Developer ID certificate
+- the `notarytool` profile
+- the Sparkle private key (`https://sparkle-project.org`, account `scweg`)
+
+**Back up the Sparkle key.** Every installed copy trusts only that key, and a lost key means no
+copy can ever update again. Export it with
+`generate_keys --account scweg -x <file>` (in `build/release/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/`)
+into your password manager or an encrypted backup, never into the repository.
+
+The appcast keeps earlier releases' items. `generate_appcast` starts from the published appcast and
+keeps its last three versions (`--maximum-versions`, default 3). Only the newest item matters to
+users.
+
+## Rebase procedure
+
+```bash
+git checkout seven
+git fetch upstream
+git rebase upstream/main
+```
+
+Resolve conflicts with the rules below, run the post-rebase checklist, build, run the targeted
+tests, then push. A rebase rewrites `seven`, so pushing it needs `git push --force-with-lease
+origin seven`. Release tags keep the old commits reachable. The repository has no ruleset today,
+so the force-push works. A no-force-push ruleset on the default branch, which the
+`repo-standards` audit asks for, would block it. Choose one of these:
+- exempt `seven` from that ruleset
+- merge upstream (`git merge upstream/main`) instead of rebasing
+- give up the ruleset for this repository
+
+Also fast-forward the mirror with `git push origin upstream/main:main`.
+
+**Conflict rules:** keep Seven's version of `AppIcon.icon`, `AppIconChanger.swift`,
+`Sparkle.xcconfig`, the replaced image sets and every `FORK(seven)` hunk, then re-apply
+upstream's surrounding change by hand. If upstream rewrote a choke point (`FeatureFlag.config`,
+`PromoServiceFactory.makeAllPromos`, `setUpPixelKit`), re-create the patch in the new code
+rather than resurrecting the old.
+
+Build and test the way upstream's CI does:
+
+```bash
+xcodebuild build -project macOS/DuckDuckGo-macOS.xcodeproj -scheme "macOS Browser" -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DerivedData -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO
+```
+
+```bash
+SPM_FORCE_DEBUG=1 xcodebuild test -project macOS/DuckDuckGo-macOS.xcodeproj -scheme "macOS Browser" -configuration CI -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DerivedData-CI -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO ENABLE_TESTABILITY=true ONLY_ACTIVE_ARCH=YES -only-testing:"Unit Tests/<Class>"
+```
+
+The Debug configuration's tests don't link, and the CI configuration needs `SPM_FORCE_DEBUG=1`.
+An unsigned Debug app crashes on its first launch from Finder (no group container), so launch it
+once from the shell. `swift test` rewrites `Package.resolved` files, so revert those.
+
+## Post-rebase checklist
+
+Upstream adds features, promos and art all the time. After every rebase:
+
+1. **Every patch point survived:** `git grep -c "FORK(seven)"` gives about the same count as
+   before, and each choke point still does its job.
+2. **New AI flags:** `grep -n "case aiChat\|case .*[Aa][Ii]\b\|duckAi" macOS/LocalPackages/FeatureFlags-macOS/Sources/FeatureFlags/FeatureFlag.swift`.
+   Add each new AI flag to `scwegForcedOff`, explicitly. Also look for new readers of AI state
+   that skip `isAIFeaturesEnabled`.
+3. **New promos:** list the promo IDs in `PromoServiceFactory+*.swift`, and decide for each new one
+   whether it goes into `scwegKilledPromoIDs`. A new promo that shows itself needs its own
+   switch. Check new Next Steps cards, new remote-messaging surfaces and new flags for surveys,
+   campaigns or onboarding.
+4. **New telemetry senders:** grep for new `URLSession`/`APIRequest` targets at
+   `improving.duckduckgo.com`, `duckduckgo.com/atb`, `/exti`, `/crash` and `/t/`. Make sure new
+   pixel or wide-event code still goes through PixelKit and `WideEvent`.
+5. **New brand art or strings:**
+   - new image sets with DuckDuckGo's logo or the Dax mascot
+   - new `UserText` values that name the browser "DuckDuckGo"
+   - new Info.plist strings
+   - new content-scope-scripts pages
+6. **Upstream touched Seven's files:** if `AppIcon.icon`, `AppIconChanger.swift` or
+   `Sparkle.xcconfig` changed upstream, keep Seven's version.
+7. **The web pages after a content-scope-scripts bump:** the build fails if a patched key moved.
+   Then open the New Tab Page, `duck://release-notes` and the privacy dashboard and check that the
+   three CSS selectors above still hide the logos and the report link.
+8. **Entitlements and the Xcode project:** no new entitlement the Developer ID profile doesn't
+   grant, and no new embedded helper app or login item.
+9. **Release dry run:** `scripts/scweg-release.sh` runs the brand gate before it notarizes
+   anything, so a build that lost its branding stops there.

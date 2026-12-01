@@ -117,6 +117,8 @@ final class MainWindowController: NSWindowController {
         NotificationCenter.default.removeObserver(self)
     }
 
+    private static let scwegSkipsOnboarding = true // FORK(seven)
+
     private var shouldShowOnboarding: Bool {
 
         /// Check if we override onboarding flag and show/hide onboarding accordingly
@@ -136,6 +138,16 @@ final class MainWindowController: NSWindowController {
                 }
                 return !isOnboardingCompleted
             }
+        }
+
+        // FORK(seven): Big Louie skips DuckDuckGo's onboarding (the "Welcome to DuckDuckGo!" flow and
+        // the contextual Dax dialogs), taking the same path upstream uses for run types without it.
+        // Default browser, Dock and import stay available in Settings.
+        if Self.scwegSkipsOnboarding, AppVersion.runType == .normal {
+            Application.appDelegate.onboardingContextualDialogsManager.state = .onboardingCompleted
+            OnboardingActionsManager.isOnboardingFinished = true
+            OnboardingActionsManager.applyAdBlockingRolloutDuckPlayerDefaultIfNeeded(featureFlagger: Application.appDelegate.featureFlagger)
+            return false
         }
 
  #if DEBUG

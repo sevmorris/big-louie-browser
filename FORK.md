@@ -179,6 +179,10 @@ Each skip is an `XCTSkip("FORK(seven): …")`, placed at the end of `setUp` so `
    `<upstream build>.<revision>`), with the revision one above the highest published tag for that
    upstream version. So the first release after a rebase is `.1`. Then it:
    - runs preflight
+   - runs the tests of what the fork changes: the classes in
+     `scripts/scweg-release/test-classes.txt`, with the CI configuration, about four minutes on
+     a cold build. It stops on a failure, or when a listed class runs no tests. Actions is off
+     here, so this is the only place the tests run. `--skip-tests` is for an emergency
    - archives and exports for Developer ID
    - runs the brand gate
    - notarizes and staples the app
@@ -275,5 +279,8 @@ Upstream adds features, promos and art all the time. After every rebase:
    three CSS selectors above still hide the logos and the report link.
 8. **Entitlements and the Xcode project:** no new entitlement the Developer ID profile doesn't
    grant, and no new embedded helper app or login item.
-9. **Release dry run:** `scripts/scweg-release.sh` runs the brand gate before it notarizes
-   anything, so a build that lost its branding stops there.
+9. **The release's test list:** `scripts/scweg-release/test-classes.txt` holds the test class
+   of every file with a `FORK(seven)` marker. Add the class for any newly tagged file, and fix
+   any upstream renamed: the release stops when a listed class runs no tests.
+10. **Release dry run:** `scripts/scweg-release.sh` runs the tests, then the brand gate, before
+    it notarizes anything, so a build that broke a fork change or lost its branding stops there.

@@ -1446,6 +1446,7 @@ final class HelpSubMenu: NSMenu, NSMenuDelegate {
             releaseNotes.withImage(DesignSystemImages.Glyphs.Size12.note, visibleOnMacOS27: true)
             whatIsNew.withImage(DesignSystemImages.Glyphs.Size12.news, visibleOnMacOS27: true)
             addItem(releaseNotes)
+            whatIsNew.isHidden = true // FORK(seven): DuckDuckGo's product news, not Big Louie's
             addItem(whatIsNew)
         }
 

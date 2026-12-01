@@ -327,6 +327,8 @@ final class MainMenu: NSMenu {
 
         // FORK(seven): no Send Feedback; feedback about Scweg belongs on its GitHub, not DuckDuckGo's form
         sendFeedbackMenuItem.isHidden = true
+        // FORK(seven): What's New opens duckduckgo.com/updates, DuckDuckGo's product news, not Big Louie's
+        whatIsNewMenuItem.isHidden = true
     }
 
     func buildDuckDuckGoMenu() -> NSMenuItem {

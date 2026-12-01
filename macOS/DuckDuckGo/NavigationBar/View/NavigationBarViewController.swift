@@ -1866,8 +1866,13 @@ final class NavigationBarViewController: NSViewController {
         }
     }
 
+    // FORK(seven): Big Louie never asks "Site not working?" after repeated reloads; the report it
+    // led to went to DuckDuckGo.
+    private static let offersBrokenSitePrompt = false
+
     @objc private func attemptToShowBrokenSitePrompt(_ sender: Notification) {
-        guard brokenSitePromptLimiter.shouldShowToast(),
+        guard Self.offersBrokenSitePrompt,
+              brokenSitePromptLimiter.shouldShowToast(),
               let url = tabCollectionViewModel.selectedTabViewModel?.tab.url, !url.isDuckDuckGo,
               isOnboardingReadyForPrompts else { return }
 

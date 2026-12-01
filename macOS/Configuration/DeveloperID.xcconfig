@@ -43,7 +43,9 @@ DISTRIBUTED_NOTIFICATIONS_PREFIX[config=Debug][sdk=*] = $(DISTRIBUTED_NOTIFICATI
 DISTRIBUTED_NOTIFICATIONS_PREFIX[config=Release][sdk=*] = $(DISTRIBUTED_NOTIFICATIONS_PREFIX_BASE)
 DISTRIBUTED_NOTIFICATIONS_PREFIX[config=Alpha][sdk=*] = $(DISTRIBUTED_NOTIFICATIONS_PREFIX_BASE).alpha
 
-NETP_BASE_APP_GROUP = $(DEVELOPMENT_TEAM).com.duckduckgo.macos.browser.network-protection.system-extension
+// FORK(seven): Scweg's own app-group names in place of DuckDuckGo's (2026-12-01). They hold only VPN,
+// PIR and pixel bookkeeping Big Louie doesn't use, so the old containers' contents aren't migrated.
+NETP_BASE_APP_GROUP = $(DEVELOPMENT_TEAM).$(MAIN_BUNDLE_IDENTIFIER_PREFIX).network-protection
 NETP_APP_GROUP[config=CI][sdk=*] = $(NETP_BASE_APP_GROUP).debug
 NETP_APP_GROUP[config=Review][sdk=*] = $(NETP_BASE_APP_GROUP).review
 NETP_APP_GROUP[config=Debug][sdk=*] = $(NETP_BASE_APP_GROUP).debug
@@ -104,7 +106,8 @@ DBP_BACKGROUND_AGENT_BUNDLE_ID[config=CI][sdk=*] = $(DBP_BACKGROUND_AGENT_BUNDLE
 DBP_BACKGROUND_AGENT_BUNDLE_ID[config=Review][sdk=*] = $(DBP_BACKGROUND_AGENT_BUNDLE_ID_BASE).review
 DBP_BACKGROUND_AGENT_BUNDLE_ID[config=Alpha][sdk=*] = $(DBP_BACKGROUND_AGENT_BUNDLE_ID_BASE).alpha
 
-DBP_BASE_APP_GROUP = $(DEVELOPMENT_TEAM).com.duckduckgo.macos.browser.dbp
+// FORK(seven): see NETP_BASE_APP_GROUP
+DBP_BASE_APP_GROUP = $(DEVELOPMENT_TEAM).$(MAIN_BUNDLE_IDENTIFIER_PREFIX).dbp
 DBP_APP_GROUP[config=CI][sdk=*] = $(DBP_BASE_APP_GROUP).debug
 DBP_APP_GROUP[config=Review][sdk=*] = $(DBP_BASE_APP_GROUP).review
 DBP_APP_GROUP[config=Debug][sdk=*] = $(DBP_BASE_APP_GROUP).debug
@@ -123,7 +126,9 @@ DBP_APP_GROUP[config=Alpha][sdk=*] = $(DBP_BASE_APP_GROUP).alpha
 //  - ipc.d.d = ipc developer id debug
 //  - ipc.d.r = ipc developer id review
 //
-IPC_APP_GROUP_BASE = $(DEVELOPMENT_TEAM).com.ddg.ipc
+// FORK(seven): see NETP_BASE_APP_GROUP. Kept short like upstream's, since the VPN's Unix socket
+// (VPNIPCResources.socketFileURL) lives in this container and a socket path is capped at 104 bytes.
+IPC_APP_GROUP_BASE = $(DEVELOPMENT_TEAM).com.scweg.ipc
 IPC_APP_GROUP[config=CI][sdk=*] = $(IPC_APP_GROUP_BASE).d
 IPC_APP_GROUP[config=Review][sdk=*] = $(IPC_APP_GROUP_BASE).r
 IPC_APP_GROUP[config=Debug][sdk=*] = $(IPC_APP_GROUP_BASE).d

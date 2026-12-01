@@ -163,5 +163,22 @@ extension WKWebViewConfiguration {
         }
         preferences[.developerExtrasEnabled] = true
         self.userContentController = NewTabPageUserContentController(newTabPageUserScript: newTabPageUserScript)
+        self.userContentController.addUserScript(Self.scwegHideNewTabPageLogo) // FORK(seven)
      }
+
+    // FORK(seven): the New Tab Page (content-scope-scripts' pages/new-tab) draws DuckDuckGo's stacked
+    // logo above the search box as SVG inlined in its JavaScript, so there's no image file to swap.
+    // One injected rule hides it by its stable CSS class, Omnibar_logo, without patching the vendored
+    // bundle. FORK.md's post-rebase checklist re-checks the class name after content-scope-scripts bumps.
+    private static let scwegHideNewTabPageLogo = WKUserScript(
+        source: """
+        (function () {
+            var style = document.createElement('style');
+            style.textContent = '.Omnibar_logo { display: none !important; }';
+            (document.head || document.documentElement).appendChild(style);
+        })();
+        """,
+        injectionTime: .atDocumentStart,
+        forMainFrameOnly: true
+    )
 }

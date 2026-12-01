@@ -72,7 +72,7 @@ final class CurrentSettingsIconProvider: SettingsIconsProviding {
     var websitePermissionsIcon: NSImage = DesignSystemImages.Color.Size16.websitePermissions
     var duckAIIcon: NSImage = DesignSystemImages.Color.Size16.aiChat
     var paidAIChatIcon: NSImage = DesignSystemImages.Color.Size16.paidAiChat
-    var aboutIcon: NSImage = DesignSystemImages.Color.Size16.duckDuckGo
+    var aboutIcon: NSImage = NSImage(resource: .homeFavicon) // FORK(seven): Big Louie's icon, not DuckDuckGo's logo
     var otherPlatformsIcon: NSImage = DesignSystemImages.Color.Size16.downloads
     var subscriberOffersIcon: NSImage = NSImage(resource: .subscriptionGift)
 }

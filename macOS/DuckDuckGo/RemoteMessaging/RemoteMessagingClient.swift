@@ -210,8 +210,12 @@ final class RemoteMessagingClient: RemoteMessagingProcessing {
      * event handler, where the new value (true) is emitted but it's not yet available from
      * `remoteMessagingAvailabilityProvider.isRemoteMessagingAvailable` property getter.
      */
+    // FORK(seven): Big Louie shows no remote messages (New Tab Page and tab-bar cards, surveys):
+    // it never fetches or processes the remote messaging config, so none can arrive.
+    private static let showsNoRemoteMessages = true
+
     func startRefreshingRemoteMessages(force: Bool = false) {
-        guard force || remoteMessagingAvailabilityProvider.isRemoteMessagingAvailable else {
+        guard !Self.showsNoRemoteMessages, force || remoteMessagingAvailabilityProvider.isRemoteMessagingAvailable else {
             stopRefreshingRemoteMessages()
             return
         }
@@ -227,7 +231,7 @@ final class RemoteMessagingClient: RemoteMessagingProcessing {
 
     /// It's public in order to allow refreshing on demand via Debug menu. Otherwise it shouldn't be called from outside.
     func refreshRemoteMessages() {
-        guard AppVersion.runType.requiresEnvironment else {
+        guard !Self.showsNoRemoteMessages, AppVersion.runType.requiresEnvironment else { // FORK(seven)
             return
         }
         Task {

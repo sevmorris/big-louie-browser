@@ -31,7 +31,7 @@ public class DDGSync: DDGSyncing {
 
     public static let bundle = Bundle.module
 
-    @Published public private(set) var featureFlags: SyncFeatureFlags = .all
+    @Published public private(set) var featureFlags: SyncFeatureFlags = .unavailable // FORK(seven): see SyncFeatureFlags.scwegHasNoSync
     public var featureFlagsPublisher: AnyPublisher<SyncFeatureFlags, Never> {
         $featureFlags.eraseToAnyPublisher()
     }

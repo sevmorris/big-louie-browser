@@ -782,6 +782,8 @@ extension FeatureFlag: FeatureFlagDescribing {
         .declaredAgeRangeSparkle,
         .freemiumDBP,
         .cookiePopupOptInDialog,
+        // Sync & Backup entry points outside Settings (import window, bookmarks)
+        .newSyncEntryPoints,
         // AI
         .aiChatPageContext,
         .aiChatSelectionContext,

@@ -57,6 +57,32 @@ final class MoreOptionsMenuTests: XCTestCase {
 
     var moreOptionsMenu: MoreOptionsMenu!
 
+    // FORK(seven): Big Louie shows no subscription, win-back or free PIR items in More Options (MoreOptionsMenu.offersSubscription). These tests of that removed behaviour no longer apply.
+    private static let testsOfRemovedNudges: Set<String> = [
+        "testSubscriptionBadge_HidesWhenEligibleAndAtOrAboveCap",
+        "testSubscriptionBadge_HidesWhenWinBackOfferIsNotAvailable",
+        "testSubscriptionBadge_ShowsWhenEligibleAndUnderCap",
+        "testSubscriptionBadge_ShowsWhenWinBackOfferIsAvailable",
+        "testThatMoreOptionMenuHasTheExpectedItemsWhenFreemiumFeatureAvailable",
+        "testThatMoreOptionMenuHasTheExpectedItemsWhenFreemiumFeatureUnavailable",
+        "testThatSubscriptionIsPresentDespiteCanPurchaseFlagOnStripe",
+        "testThatSubscriptionIsPresentWhenUnauthenticatedAndPurchaseAllowedOnAppStore",
+        "testWhenClickingFreemiumDBPOptionAndFreemiumActivatedThenFreemiumPresenterIsCalledAndNotificationIsPostedAndPixelFired",
+        "testWhenClickingFreemiumDBPOptionThenFreemiumPresenterIsCalledAndNotificationIsPostedAndPixelFired",
+        "testWhenClickingWinBackOfferPurchasePageThenActionDelegateIsCalled",
+        "testWhenMoreOptionsMenuBuiltAndFreemiumActivatedThenOnlyResultsImpressionPixelsFire",
+        "testWhenMoreOptionsMenuBuiltAndFreemiumAvailableThenOnlyScanImpressionPixelsFire"
+    ]
+
+    @MainActor
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedNudges.contains(testName) {
+            throw XCTSkip("FORK(seven): removed in Big Louie")
+        }
+    }
+
     @MainActor
     override func setUp() {
         super.setUp()

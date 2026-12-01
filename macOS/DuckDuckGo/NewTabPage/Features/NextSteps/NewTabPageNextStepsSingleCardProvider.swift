@@ -384,7 +384,12 @@ private extension NewTabPageNextStepsSingleCardProvider {
     /// This checks the following conditions:
     /// - Whether the card has been permanently dismissed
     /// - Whether the card's specific visibility conditions are met.
+    // FORK(seven): Big Louie keeps only the Import and Personalize cards; the others promote
+    // DuckDuckGo's services or nag about default browser and Dock (approved kill list).
+    private static let scwegKeptCards: Set<NewTabPageDataModel.CardID> = [.bringStuff, .personalizeBrowser]
+
     func shouldShowCard(_ card: NewTabPageDataModel.CardID) -> Bool {
+        guard Self.scwegKeptCards.contains(card) else { return false } // FORK(seven)
         guard !isCardPermanentlyDismissed(card) else { return false }
 
         switch card {

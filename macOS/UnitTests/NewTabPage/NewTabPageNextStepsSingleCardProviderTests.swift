@@ -76,7 +76,46 @@ final class NewTabPageNextStepsSingleCardProviderTests: XCTestCase {
 
         keyValueStore = MockKeyValueFileStore()
         legacyKeyValueStore = MockKeyValueStore()
+
+        // FORK(seven): skip after setup, so tearDown still finds everything it cleans up
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedCards.contains(testName) {
+            throw XCTSkip("FORK(seven): Big Louie shows only the Import and Personalize cards")
+        }
     }
+
+    // FORK(seven): Big Louie keeps only the Import and Personalize Next Steps cards
+    // (NewTabPageNextStepsSingleCardProvider.scwegKeptCards). These tests show a removed card or
+    // build their stacks from removed cards, so they no longer apply.
+    private static let testsOfRemovedCards: Set<String> = [
+        "testThenDismissPrunesWithoutRefill",
+        "testThenNewActiveUsageDayRefillsToThreeCards",
+        "testThenSameDayNTPRevisitDoesNotRefillDismissedSlots",
+        "testThenTopCardRotatesToBackOfFullListAndPullsNextCard",
+        "testThenTwoCardStackRotationPullsFromBacklog",
+        "testWhenAppNotAddedToDockAndNotAppStoreThenAddAppToDockCardIsVisible",
+        "testWhenAppStoreBuildCanShowVideoAndNotInDockThenAddAppToDockCardIsVisible",
+        "testWhenAppStoreVideoFlagTurnsOffThenAddAppToDockCardIsHiddenOnNextRefresh",
+        "testWhenCardDismissedLessThanMaxTimesThenCardIsNotPermanentlyDismissed",
+        "testWhenCardListChangesThenPublisherEmitsNewCards",
+        "testWhenCardsAreRefreshedWithNewFirstCardThenTimesShownIsIncrementedForFirstCard",
+        "testWhenCardsViewIsNotOutdatedThenCardsAreReturned",
+        "testWhenDefaultBrowserIsNotDefaultThenDefaultAppCardIsVisible",
+        "testWhenEmailManagerNotSignedInThenEmailProtectionCardIsVisible",
+        "testWhenFirstCardLevelIsLevel1AndDaysGreaterThanOrEqualToMaxDays_ThenLevel2CardsFirst",
+        "testWhenFirstCardLevelIsLevel1AndDaysLessThanMaxDays_ThenLevel1CardsFirst",
+        "testWhenInitializedThenCardsAreEmptyUntilNTPAppears",
+        "testWhenLevelOrderSwaps_ThenOrderIsPersisted",
+        "testWhenNoPersistedOrder_ThenDefaultOrderIsUsed_ForAppStore",
+        "testWhenNoPersistedOrder_ThenDefaultOrderIsUsed_ForNonAppStore",
+        "testWhenPersistedOrderExists_ThenPersistedOrderIsUsed_ForAppStore",
+        "testWhenPersistedOrderExists_ThenPersistedOrderIsUsed_ForNonAppStore",
+        "testWhenStackClearedThenSectionStaysOpenUntilCardsExhausted",
+        "testWhenSubscriptionCardShouldShowThenSubscriptionCardIsVisible",
+        "testWhenSubscriptionVisibilityChangesThenCardListRefreshes",
+        "testWhenSyncCardShouldShowThenSyncCardIsVisible",
+        "testWhenYTAdBlockingFullyEnabledThenYTAdBlockingCardIsVisible"
+    ]
 
     override func tearDown() {
         pixelHandler = nil

@@ -38,7 +38,21 @@ final class DuckPlayerTests: XCTestCase {
             preferences: .init(persistor: DuckPlayerPreferencesPersistorMock()),
             privacyConfigurationManager: MockPrivacyConfigurationManager()
         )
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedDuckPlayer.contains(testName) {
+            throw XCTSkip("FORK(seven): Big Louie has no Duck Player")
+        }
     }
+
+    // FORK(seven): Big Louie has no Duck Player (DuckPlayer.scwegHasDuckPlayer); these tests of it no
+    // longer apply.
+    private static let testsOfRemovedDuckPlayer: Set<String> = [
+        "testThatDomainForRecentlyVisitedSiteIsReturnedForDuckPlayerURLs",
+        "testThatImageForFaviconViewReturnsHardcodedFaviconForDuckPlayer",
+        "testThatSharingDataStripsDuckPlayerPrefixFromTitleAndReturnsYoutubeURL",
+        "testThatTitleForHistoryEntryIsGeneratedForDuckPlayerFeedItems",
+        "testWhenDuckPlayerIsReenabledInPrivacyConfig_ThenModeFollowsPreferencesAgain"
+    ]
 
     override func tearDown() {
         duckPlayer = nil

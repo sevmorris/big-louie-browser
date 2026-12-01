@@ -154,6 +154,11 @@ struct CustomErrorSettings: Codable, Equatable {
 }
 
 final class DuckPlayer {
+    // FORK(seven): Big Louie has no Duck Player (DuckDuckGo's YouTube player): it's never available,
+    // whatever the duckPlayer privacy-config feature says, and its mode stays disabled, so YouTube
+    // shows no "Watch in Duck Player?" overlay and links never open in it.
+    private static let scwegHasDuckPlayer = false
+
     static let duckPlayerHost: String = "player"
     static let commonName = UserText.duckPlayer
 
@@ -194,19 +199,19 @@ final class DuckPlayer {
         onboardingDecider: DuckPlayerOnboardingDecider? = nil
     ) {
         self.preferences = preferences
-        isFeatureEnabled = privacyConfigurationManager.privacyConfig.isEnabled(featureKey: .duckPlayer)
+        isFeatureEnabled = Self.scwegHasDuckPlayer && privacyConfigurationManager.privacyConfig.isEnabled(featureKey: .duckPlayer) // FORK(seven)
         isPiPFeatureEnabled = privacyConfigurationManager.privacyConfig.isSubfeatureEnabled(DuckPlayerSubfeature.pip)
         isAutoplayFeatureEnabled = privacyConfigurationManager.privacyConfig.isSubfeatureEnabled(DuckPlayerSubfeature.autoplay)
         self.privacyConfigurationManager = privacyConfigurationManager
 
         self.onboardingDecider = onboardingDecider ?? DefaultDuckPlayerOnboardingDecider(preferences: preferences)
 
-        mode = preferences.duckPlayerMode
+        mode = Self.scwegHasDuckPlayer ? preferences.duckPlayerMode : .disabled // FORK(seven)
         bindDuckPlayerModeIfNeeded()
 
         isFeatureEnabledCancellable = privacyConfigurationManager.updatesPublisher
             .map { [weak privacyConfigurationManager] in
-                privacyConfigurationManager?.privacyConfig.isEnabled(featureKey: .duckPlayer) == true
+                Self.scwegHasDuckPlayer && privacyConfigurationManager?.privacyConfig.isEnabled(featureKey: .duckPlayer) == true // FORK(seven)
             }
             .receive(on: DispatchQueue.main)
             .assign(to: \.isFeatureEnabled, onWeaklyHeld: self)

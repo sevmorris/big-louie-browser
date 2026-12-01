@@ -682,8 +682,13 @@ final class MoreOptionsMenu: NSMenu, NSMenuDelegate {
         addItem(NSMenuItem.separator())
     }
 
+    // FORK(seven): Big Louie never offers DuckDuckGo's subscription: without one, More Options has no
+    // subscription or free-trial item, win-back offer or free Personal Information Removal item.
+    private static let offersSubscription = false
+
     @MainActor
     private func addSubscriptionAndFreemiumDBPItems() {
+        guard Self.offersSubscription || subscriptionManager.isUserAuthenticated else { return }
         addSubscriptionItems()
         addFreemiumDBPItem()
         addItem(NSMenuItem.separator())

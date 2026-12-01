@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "letsmove.alert.message" : {
-      "comment" : "Message of the alert shown if the app is launched not from the /Applications folder – suggesting to move it there",
+      "comment" : "Message of the alert shown if the app is launched not from the /Applications folder – suggesting to move it there FORK(seven): names Big Louie, not DuckDuckGo (English)",
       "extractionState" : "stale",
       "localizations" : {
         "de" : {
@@ -14,7 +14,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The DuckDuckGo app needs to be in the Applications folder for some features to work properly."
+            "value" : "Big Louie Browser needs to be in the Applications folder for some features to work properly."
           }
         },
         "es" : {

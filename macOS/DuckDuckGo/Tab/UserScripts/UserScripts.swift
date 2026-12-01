@@ -476,14 +476,15 @@ struct HomepageSearchModeSeedUserDefaultsPersistor: HomepageSearchModeSeedPersis
 
 // FORK(seven): the Release Notes page (content-scope-scripts' pages/release-notes, at
 // duck://release-notes) shows DuckDuckGo's horizontal logo. On that page only, one injected rule
-// hides it by its stable CSS class, DuckDuckGoLogo_logo, without patching the vendored bundle.
+// hides it by its stable CSS class, DuckDuckGoLogo_logo, and the link to DuckDuckGo's product news
+// (duckduckgo.com/updates) by its address, without patching the vendored bundle.
 // FORK.md's post-rebase checklist re-checks the class name after content-scope-scripts bumps.
 final class ScwegHideReleaseNotesLogoUserScript: NSObject, UserScript {
     let source = """
     (function () {
         if (location.protocol !== 'duck:' || location.host !== 'release-notes') { return; }
         var style = document.createElement('style');
-        style.textContent = '.DuckDuckGoLogo_logo { display: none !important; }';
+        style.textContent = '.DuckDuckGoLogo_logo, a[href="https://duckduckgo.com/updates"] { display: none !important; }';
         (document.head || document.documentElement).appendChild(style);
     })();
     """

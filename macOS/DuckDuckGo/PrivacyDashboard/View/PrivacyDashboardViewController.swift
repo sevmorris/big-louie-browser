@@ -183,6 +183,7 @@ final class PrivacyDashboardViewController: NSViewController {
 
     private func initWebView() {
         let configuration = WKWebViewConfiguration()
+        configuration.userContentController.addUserScript(Self.scwegHideDashboardReportLink) // FORK(seven)
 #if DEBUG
         configuration.preferences.setValue(true, forKey: "developerExtrasEnabled")
 #endif
@@ -501,6 +502,22 @@ extension PrivacyDashboardViewController {
 // are pixels, and PixelKit is in dry run, so they would be dropped while the dashboard said thanks.
 extension PrivacyDashboardViewController {
     fileprivate static let offersToggleReports = false
+
+    // FORK(seven): the dashboard's header row offers "Website not working?" (a report to DuckDuckGo,
+    // which PixelKit's dry run would drop) or, on scam sites, a link to DuckDuckGo's help page. One
+    // injected rule hides that row by the vendored dashboard's own markup
+    // ([data-testid=protectionHeader] .text--center), without patching the bundle.
+    fileprivate static let scwegHideDashboardReportLink = WKUserScript(
+        source: """
+        (function () {
+            var style = document.createElement('style');
+            style.textContent = '[data-testid="protectionHeader"] .text--center { display: none !important; }';
+            (document.head || document.documentElement).appendChild(style);
+        })();
+        """,
+        injectionTime: .atDocumentStart,
+        forMainFrameOnly: true
+    )
 }
 
 private struct NoToggleReporting: ToggleReporting {

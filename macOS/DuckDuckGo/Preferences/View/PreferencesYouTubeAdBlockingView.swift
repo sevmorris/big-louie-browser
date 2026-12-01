@@ -25,6 +25,7 @@ import SwiftUIExtensions
 extension Preferences {
 
     struct YouTubeAdBlockingView: View {
+        private static let scwegShowsDuckPlayer = false // FORK(seven)
         @ObservedObject var model: YouTubeAdBlockingPreferences
         @State private var hasFiredSettingsDisplayedPixel = false
         @State private var previousDuckPlayerMode: DuckPlayerMode?
@@ -170,6 +171,7 @@ extension Preferences {
                 }
 
                 // Duck Player Section
+                if Self.scwegShowsDuckPlayer { // FORK(seven): Big Louie has no Duck Player (see DuckPlayer.scwegHasDuckPlayer)
                 PreferencePaneSection(UserText.duckPlayer) {
                     TextMenuItemCaption(UserText.duckPlayerYouTubeAdBlockingExplanation)
 
@@ -208,6 +210,7 @@ extension Preferences {
                         }
                     }
                 }.disabled(model.shouldDisplayContingencyMessage)
+                } // FORK(seven): end of the hidden Duck Player section
             }
             .onAppear {
                 model.markDisclosureHiddenIfExistingUser()

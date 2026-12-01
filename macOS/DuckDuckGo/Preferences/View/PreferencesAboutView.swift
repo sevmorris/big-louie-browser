@@ -156,13 +156,15 @@ extension Preferences {
                 //     model.openNewTab(with: .aboutDuckDuckGo)
                 // }
 
-                TextButton(UserText.privacyPolicy) {
-                    model.openNewTab(with: .privacyPolicy)
-                }
-
-                TextButton(UserText.termsOfService) {
-                    model.openNewTab(with: .termsOfService)
-                }
+                // FORK(seven): no links to DuckDuckGo's Privacy Policy and Terms of Service, which are
+                // DuckDuckGo's own documents
+                // TextButton(UserText.privacyPolicy) {
+                //     model.openNewTab(with: .privacyPolicy)
+                // }
+                //
+                // TextButton(UserText.termsOfService) {
+                //     model.openNewTab(with: .termsOfService)
+                // }
 
                 // FORK(seven): no Send Feedback button; feedback about Scweg belongs on its GitHub
                 // Button(UserText.sendFeedback) {

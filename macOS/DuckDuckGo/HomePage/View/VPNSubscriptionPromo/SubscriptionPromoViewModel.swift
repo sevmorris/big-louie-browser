@@ -188,6 +188,9 @@ final class SubscriptionPromoViewModel: ObservableObject {
     /// - Fire Tab visited >= 3 times
     /// - Not dismissed or CTA actioned within the 28-day cooldown (enforced here for external promos; `PromoService` handles queue-driven promos via `resultWhenHidden`)
     /// - Not shown more than 4 times in any given 28-day rolling window
+    // FORK(seven): Big Louie never shows the subscription promo on the Fire window start page.
+    private static let offersFireWindowPromo = false
+
     private func evaluatePromoVisibility() {
         var shouldShow = false
         defer {
@@ -195,6 +198,7 @@ final class SubscriptionPromoViewModel: ObservableObject {
             onPromoEvaluated?(shouldShow)
         }
 
+        guard Self.offersFireWindowPromo else { return } // FORK(seven)
         guard isENUSLocale else { return }
         guard !subscriptionManager.isSubscriptionPresent() else { return }
         guard persistor.fireTabVisitCount >= SubscriptionPromoConstants.requiredVisitCount else { return }

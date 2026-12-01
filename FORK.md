@@ -23,7 +23,7 @@ possible. Settings go in `.xcconfig` files rather than the Xcode project.
 | **Updates only from this fork** | `Sparkle.xcconfig` points every configuration at `releases/latest/download/appcast.xml` on this repository and trusts only the `scweg` EdDSA key. Automatic checks stay on (upstream forces them on), so the update-available notice works. |
 | **Its own identity** | The bundle ID, team and Developer ID profile are set in the xcconfigs. `PRODUCT_NAME_PREFIX` makes the app `Big Louie Browser.app`. In Info.plist, `CFBundleName` is "Big Louie" (the menu bar) and `CFBundleDisplayName` is "Big Louie Browser". The encryption key's keychain account is Scweg's own, so it never reads DuckDuckGo's database key. |
 | **No telemetry** | PixelKit always runs in dry run (`AppDelegate.sendsNoPixels`), and its request handler refuses to send. Wide events default to mock requests (`WideEvent.swift`). `StatisticsLoader.requestInstallStatistics` never requests an ATB, so no retention request can be built. `CrashReporter.start` returns at once: no crash pixels, no consent prompt, no upload. |
-| **No AI** | `AIChatPreferencesStorage`'s `isAIFeaturesEnabled` is always false, and the setter is ignored. Every AI surface checks remote config *and* this switch, so remote config can't bring AI back. `FeatureFlag.scwegForcedOff` forces the 75 AI flags off, which also covers the surfaces that ignore the switch. The Duck.ai settings pane is gone. `embed_llama_framework.sh` no longer bundles llama.cpp (13 MB). On first launch, `AppDelegate.applySearchPageNoAIDefaultsOnce` sets DuckDuckGo search's Search Assist to never (`kbe=0`) and hides AI images (`kbj=1`). |
+| **No AI** | `AIChatPreferencesStorage`'s `isAIFeaturesEnabled` is always false, and the setter is ignored. Every AI surface checks remote config *and* this switch, so remote config can't bring AI back. `FeatureFlag.scwegForcedOff` forces the 76 AI flags off, which also covers the surfaces that ignore the switch. `ScwegGuaranteesTests` fails if any Duck.ai flag, including one a rebase adds, isn't forced off. The Duck.ai settings pane is gone. `embed_llama_framework.sh` no longer bundles llama.cpp (13 MB). On first launch, `AppDelegate.applySearchPageNoAIDefaultsOnce` sets DuckDuckGo search's Search Assist to never (`kbe=0`) and hides AI images (`kbj=1`). |
 | **No nudges** | `PromoServiceFactory.scwegKilledPromoIDs` removes 16 queued promos. Promos that show themselves are switched off at the source: remote messages (`RemoteMessagingClient`), "Site not working?" (`NavigationBarViewController`), the Fire-window subscription promo, the VPN toolbar button, and all but two New Tab Page Next Steps cards (`scwegKeptCards`). `scwegForcedOff` also holds 13 nudge flags (quit surveys, contextual onboarding, win-back and seasonal campaigns, declared age, free PIR, the cookie pop-up opt-in) plus `newSyncEntryPoints`. Onboarding is skipped (`MainWindowController.scwegSkipsOnboarding`). Subscription purchase, Send Feedback, What's New and the dashboard's report links are hidden. **Kept:** the update-available and browser-updated promos, session restore, the cookie pop-up animation, and the sync-favicons and autofill-import prompts. |
 | **No DuckDuckGo services that need an account or are its products** | Sync & Backup (`SyncFeatureFlags` is always `.unavailable`), Email Protection (`ContentScopeFeatureFlagging`, the Settings pane, the More Options item), Duck Player (`DuckPlayer.scwegHasDuckPlayer`, the Settings section), the VPN/PIR helpers (not embedded; their XPC clients don't reconnect) and the Bitwarden app integration (`PasswordManager.scwegOffersNativeBitwarden`). That one couldn't work: Bitwarden writes its connection file only into DuckDuckGo's folders, never Big Louie's. With it gone the built-in password manager is the only one, so Settings shows no choice; a Bitwarden choice saved by 1.219.0.1 reads as the built-in one. The Bitwarden browser extension (macOS 15.4+) is unaffected. |
 | **No DuckDuckGo branding of the browser** | New icon (`AppIcons/AppIcon.icon`, from `~/Projects/scweg-assets`), fixed so themes can't change it (`AppIconChanger.keepsBundleIcon`). Logo assets are replaced. About shows the attribution in place of the slogan and links. 58 browser-naming `UserText` strings say Big Louie, and so do the Info.plist names in all nine languages. Web pages: `scweg_patch_web_pages.py` renames strings in the New Tab, Release Notes and error pages at build time, and injected CSS hides the logos those pages draw inline. **Left alone on purpose:** the user agent, and wording that names DuckDuckGo's services (search, the privacy dashboard's text). The Bitwarden app integration's strings still say DuckDuckGo, but nothing shows them now that the integration is gone, and several quote Bitwarden's own setting, "Allow integration with DuckDuckGo". |
@@ -45,7 +45,7 @@ a real user base.
 git grep -n "FORK(seven)"
 ```
 
-The command lists about 170 markers in about 65 files: `// FORK(seven): <why>` in code,
+The command lists about 195 markers in about 70 files: `// FORK(seven): <why>` in code,
 `<!-- FORK(seven) -->` in plists, and `/* FORK(seven) */` in `project.pbxproj`. By area:
 
 - **Build settings:**
@@ -74,7 +74,7 @@ The command lists about 170 markers in about 65 files: `// FORK(seven): <why>` i
 - **AI:**
   - `SharedPackages/AIChat/.../AIChatPreferencesStorage.swift`
   - `Preferences/Model/PreferencesSidebarModel.swift`
-  - `scripts/embed_llama_framework.sh`
+  - `macOS/scripts/embed_llama_framework.sh`
   - `AppDelegate.applySearchPageNoAIDefaultsOnce`
 - **Nudges:**
   - `RemoteMessaging/RemoteMessagingClient.swift`
@@ -103,10 +103,14 @@ The command lists about 170 markers in about 65 files: `// FORK(seven): <why>` i
   - `VisualRefresh/SettingsIconsProviding.swift`
   - `NewTabPage/NewTabPageWebViewModel.swift` (CSS)
   - `Tab/UserScripts/UserScripts.swift` (CSS)
-  - `scripts/scweg_patch_web_pages.py`
+  - `macOS/scripts/scweg_patch_web_pages.py`
   - `LocalPackages/LetsMove/.../PFMoveApplication.m`
   - `Common/FileSystem/EncryptionKeys/EncryptionKeyStore.swift` (the keychain account)
 - **Release:** `scripts/scweg-release.sh`, `scripts/scweg-release/`, `release-notes/`.
+- **Tests of the promises as a whole:** `macOS/UnitTests/Fork/ScwegGuaranteesTests.swift` checks
+  from outside the patches that every AI flag is forced off, the AI switch can't turn on, the crash
+  reporter does nothing, a sample of the killed nudge flags stays off, and the update feed and key
+  are this fork's.
 
 ### Changes that can't carry a tag
 
@@ -216,18 +220,24 @@ users.
 
 ```bash
 git checkout seven
+git branch seven-before-rebase   # one-command undo: git reset --hard seven-before-rebase
 git fetch upstream
 git rebase upstream/main
 ```
 
+Rebase about once per upstream release (after a "Merge 1.2xx.0-… into main" lands), not on every
+upstream commit, so each rebase lands on code upstream shipped and conflicts are resolved once per
+release. `git config rerere.enabled true` makes git remember a conflict's resolution and reapply it
+when the same conflict comes back.
+
 Resolve conflicts with the rules below, run the post-rebase checklist, build, run the targeted
 tests, then push. A rebase rewrites `seven`, so pushing it needs `git push --force-with-lease
-origin seven`. Release tags keep the old commits reachable. The repository has no ruleset today,
-so the force-push works. A no-force-push ruleset on the default branch, which the
-`repo-standards` audit asks for, would block it. Choose one of these:
-- exempt `seven` from that ruleset
-- merge upstream (`git merge upstream/main`) instead of rebasing
-- give up the ruleset for this repository
+origin seven`. Release tags keep the old commits reachable. The repository's one ruleset, "seven and
+main: no deletion" (2026-12-01), only blocks deleting those branches, so the force-push works.
+That's decided: `repo-standards` lists the repository as rebased (`REBASED` in its audit), so it
+asks only for that ruleset. Never add a no-force-push rule here, since it would block every
+rebase. Merging upstream (`git merge upstream/main`) would avoid the force-push, at the cost of
+burying the fork's changes among merge commits.
 
 Also fast-forward the mirror with `git push origin upstream/main:main`.
 
@@ -258,7 +268,8 @@ Upstream adds features, promos and art all the time. After every rebase:
 1. **Every patch point survived:** `git grep -c "FORK(seven)"` gives about the same count as
    before, and each choke point still does its job.
 2. **New AI flags:** `grep -n "case aiChat\|case .*[Aa][Ii]\b\|duckAi" macOS/LocalPackages/FeatureFlags-macOS/Sources/FeatureFlags/FeatureFlag.swift`.
-   Add each new AI flag to `scwegForcedOff`, explicitly. Also look for new readers of AI state
+   Add each new AI flag to `scwegForcedOff`, explicitly. `ScwegGuaranteesTests` catches a flag in
+   the Duck.ai category or named `aiChat…`; the grep is for the ones named otherwise. Also look for new readers of AI state
    that skip `isAIFeaturesEnabled`.
 3. **New promos:** list the promo IDs in `PromoServiceFactory+*.swift`, and decide for each new one
    whether it goes into `scwegKilledPromoIDs`. A new promo that shows itself needs its own

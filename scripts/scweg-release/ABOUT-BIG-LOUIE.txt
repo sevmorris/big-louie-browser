@@ -1,0 +1,45 @@
+Big Louie Browser
+=================
+
+Big Louie Browser is a modified build of DuckDuckGo for Mac
+(https://github.com/duckduckgo/apple-browsers).
+
+It is not affiliated with or endorsed by DuckDuckGo, Inc.
+
+Source code and releases: https://github.com/sevmorris/big-louie-browser
+
+
+What changed from DuckDuckGo for Mac
+------------------------------------
+
+* Its own name and icon. The browser calls itself Big Louie Browser.
+* No AI features. Duck.ai, AI chat and the AI settings are gone, and
+  DuckDuckGo's remote configuration cannot turn them back on.
+* No telemetry. No usage pixels, install statistics or crash reports are
+  sent.
+* No nudges. No promotions, surveys, onboarding, remote messages,
+  "Site not working?" prompts or subscription offers. The notice that an
+  update is available stays.
+* No Sync & Backup, Email Protection, Duck Player or subscription features
+  (VPN, Personal Information Removal).
+* Updates come only from this project's GitHub releases, signed with this
+  project's own key.
+
+
+What stays the same
+-------------------
+
+Tracker and ad blocking, cookie pop-up handling, protection from malicious
+sites, the Fire button, the privacy dashboard, the password manager and the
+rest of the browser work as they do in DuckDuckGo for Mac. To do that, the
+browser still downloads DuckDuckGo's tracker blocklists and privacy
+configuration from DuckDuckGo's servers. Its default search engine is
+DuckDuckGo search.
+
+
+License
+-------
+
+DuckDuckGo for Mac is (c) DuckDuckGo, Inc. and licensed under the Apache
+License, Version 2.0. Its license is included as LICENSE.md. The changes
+that make up Big Louie Browser are released under the same license.

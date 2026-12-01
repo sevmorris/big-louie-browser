@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<!-- FORK(seven): Big Louie Browser's app page, served by GitHub Pages from /docs on seven.
+     Upstream has no docs/ folder, so this never conflicts in a rebase. The Download button asks
+     GitHub for the latest DMG, so a release needs no edit here. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Louie Browser — A private browser for the Mac</title>
+  <meta name="description" content="A private web browser for the Mac with no AI, no telemetry and no nudges. Based on DuckDuckGo for Mac; not affiliated with DuckDuckGo.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:title" content="Big Louie Browser">
+  <meta property="og:description" content="A private web browser for the Mac with no AI, no telemetry and no nudges.">
+  <meta property="og:image" content="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:     #0e0e0e;
+      --dark:      #1a1816;
+      --mid:       #242018;
+      --light:     #f2ead8;
+      --cream:     #e8dfc8;
+      --muted:     #9c8a6a;
+      --orange:    #d4520a;
+      --orange-lt: #e8641c;
+      --border:    rgba(156,138,106,0.2);
+      --font-disp: 'Bebas Neue', 'Arial Narrow', sans-serif;
+      --font-ui:   'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body: 'Barlow', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--orange-lt); }
+
+    /* ── Layout ── */
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── Top bar ── */
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      color: var(--light);
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .topbar-links a {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .topbar-links a:hover { color: var(--orange-lt); }
+    .topbar-links a.btn-primary { color: var(--black); }
+
+    /* ── Hero ── */
+
+    .hero {
+      padding: 72px 0 64px;
+      text-align: center;
+    }
+
+    /* The icon carries its own rounded square and margin. */
+    .hero-icon {
+      width: 144px;
+      height: 144px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--light);
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: var(--cream);
+      max-width: 540px;
+      margin: 0 auto 32px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta {
+      margin-top: 20px;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Buttons ── */
+
+    .btn {
+      display: inline-block;
+      padding: 11px 24px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { text-decoration: none; }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--black);
+    }
+    .btn-primary:hover { background: var(--orange-lt); color: var(--black); }
+
+    .btn-secondary {
+      background: var(--mid);
+      color: var(--light);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── Pinstripe divider ── */
+
+    .pinstripe {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    }
+
+    /* ── Cards ── */
+
+    .cards {
+      padding: 64px 0;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--mid);
+      padding: 36px 32px;
+    }
+
+    .card + .card {
+      border-left: 1px solid var(--border);
+    }
+
+    .card-label {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-label-on  { background: var(--orange); color: var(--black); }
+    .card-label-off { border: 1px solid var(--orange); color: var(--orange); }
+
+    .card h2 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      color: var(--light);
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--cream);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card ul li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card ul li:last-child { border-bottom: none; }
+
+    .card ul li::before {
+      content: '→';
+      color: var(--orange);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── Prose sections ── */
+
+    .prose {
+      padding: 56px 0;
+    }
+
+    .prose h2 {
+      font-family: var(--font-disp);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      letter-spacing: 0.06em;
+      color: var(--light);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prose p {
+      color: var(--cream);
+      margin-bottom: 14px;
+      max-width: 720px;
+    }
+
+    .prose p:last-child { margin-bottom: 0; }
+
+    .notice {
+      border-left: 3px solid var(--orange);
+      padding: 4px 0 4px 18px;
+    }
+
+    /* ── Specs strip ── */
+
+    .specs {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 64px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .spec-item .spec-value {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--orange);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .spec-item .spec-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--orange-lt); }
+
+    /* ── Responsive ── */
+
+    @media (max-width: 640px) {
+      .page { padding: 0 16px; }
+      .topbar-inner { padding: 0 16px; }
+      .footer-inner { padding: 0 16px; }
+      .hero { padding: 48px 0 48px; }
+      .hero h1 { font-size: 2.6rem; }
+      .hero-icon { width: 120px; height: 120px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .card { padding: 28px 22px; }
+      .card + .card { border-left: none; border-top: 1px solid var(--border); }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar-links { gap: 14px; }
+      .topbar-links .hide-narrow { display: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .footer-links { flex-wrap: wrap; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-brand">Big Louie Browser</span>
+      <nav class="topbar-links">
+        <a href="https://github.com/sevmorris/big-louie-browser/releases" class="hide-narrow">Releases</a>
+        <a href="https://github.com/sevmorris/big-louie-browser">GitHub</a>
+        <a href="https://github.com/sevmorris/big-louie-browser/releases/latest" class="btn btn-primary js-download" style="padding: 6px 16px; font-size: 0.78rem;">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="page">
+    <section class="hero">
+      <img src="icon.png" alt="Big Louie Browser icon: a tuxedo cat" class="hero-icon">
+      <h1>Big Louie Browser</h1>
+      <p class="hero-tagline">A private web browser for the Mac. Tracker blocking and privacy protections, with no AI, no telemetry and no nudges.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/sevmorris/big-louie-browser/releases/latest" class="btn btn-primary js-download" id="hero-download">Download</a>
+        <a href="https://github.com/sevmorris/big-louie-browser" class="btn btn-secondary">GitHub</a>
+      </div>
+      <p class="hero-meta">macOS 12.3+ &nbsp;·&nbsp; Apple Silicon &amp; Intel &nbsp;·&nbsp; Free &nbsp;·&nbsp; Signed &amp; notarized</p>
+    </section>
+
+    <hr class="pinstripe">
+
+    <!-- What's out, what stays -->
+    <section class="cards">
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-label card-label-on">Taken out</span>
+          <h2>Nothing talks back</h2>
+          <p>Everything that reports home, sells something or wants your attention is gone.</p>
+          <ul>
+            <li>No AI: Duck.ai, AI chat and the AI settings are gone, and remote configuration can't bring them back</li>
+            <li>No telemetry: no usage pixels, install statistics or crash reports</li>
+            <li>No promotions, surveys, onboarding or "Site not working?" prompts</li>
+            <li>No subscription offers, VPN or Personal Information Removal</li>
+            <li>No Sync &amp; Backup, Email Protection or Duck Player</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-label card-label-off">Kept</span>
+          <h2>The protections</h2>
+          <p>The parts that protect you while you browse work just as they do in DuckDuckGo for Mac.</p>
+          <ul>
+            <li>Tracker and ad blocking, with the privacy dashboard</li>
+            <li>Cookie pop-up handling</li>
+            <li>Protection from malicious and phishing sites</li>
+            <li>The Fire button, fireproofing and Fire windows</li>
+            <li>The built-in password manager and Bitwarden support</li>
+            <li>Automatic updates, signed with this project's own key</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="pinstripe">
+
+    <section class="prose">
+      <h2>What it is</h2>
+      <p>Big Louie Browser is a modified build of <a href="https://github.com/duckduckgo/apple-browsers">DuckDuckGo for Mac</a>, which is open source under the Apache License 2.0. It keeps DuckDuckGo's browser and its protections, takes out the rest, and goes by its own name and icon.</p>
+      <p>To keep blocking trackers, it still downloads DuckDuckGo's tracker blocklists and privacy configuration from DuckDuckGo's servers, and its default search engine is DuckDuckGo search. It updates itself from this project's GitHub releases and accepts no updates from anywhere else.</p>
+      <p class="notice">Big Louie Browser is not affiliated with or endorsed by DuckDuckGo.</p>
+    </section>
+
+    <!-- Specs strip -->
+    <section class="specs">
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-value">macOS 12.3+</span>
+          <span class="spec-label">Monterey or later</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-value">Universal</span>
+          <span class="spec-label">Apple Silicon &amp; Intel</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-value">Zero</span>
+          <span class="spec-label">Telemetry or AI</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-value">Free</span>
+          <span class="spec-label">Apache 2.0 open source</span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.page -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">Big Louie Browser &nbsp;·&nbsp; Based on DuckDuckGo for Mac &nbsp;·&nbsp; Apache 2.0</span>
+      <nav class="footer-links">
+        <a href="https://github.com/sevmorris/big-louie-browser/releases">Releases</a>
+        <a href="https://github.com/sevmorris/big-louie-browser/blob/seven/LICENSE.md">License</a>
+        <a href="https://github.com/sevmorris/big-louie-browser">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Point Download straight at the latest DMG and show its version. The page works without
+    // this: every Download already links to the latest release page, so a failed or
+    // rate-limited API call changes nothing.
+    (async () => {
+      try {
+        const res = await fetch('https://api.github.com/repos/sevmorris/big-louie-browser/releases/latest',
+                                { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) return;
+        const rel = await res.json();
+        const dmg = (rel.assets || []).find((a) => a.name.endsWith('.dmg'));
+        if (!dmg) return;
+        document.querySelectorAll('.js-download').forEach((a) => { a.href = dmg.browser_download_url; });
+        document.getElementById('hero-download').textContent = `Download ${rel.tag_name}`;
+      } catch (_) { /* leave the static links */ }
+    })();
+  </script>
+</body>
+</html>

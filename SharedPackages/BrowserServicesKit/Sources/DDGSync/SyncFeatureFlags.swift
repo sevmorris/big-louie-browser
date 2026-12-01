@@ -68,7 +68,16 @@ public struct SyncFeatureFlags: OptionSet, Sendable {
 
     // MARK: -
 
+    // FORK(seven): Big Louie has no Sync & Backup (DuckDuckGo's service, whose screens are about
+    // DuckDuckGo apps). Sync is always unavailable, whatever the sync privacy-config feature says,
+    // so its UI never shows and it never connects.
+    private static let scwegHasNoSync = true
+
     init(privacyConfig: PrivacyConfiguration) {
+        if Self.scwegHasNoSync {
+            self = .unavailable
+            return
+        }
         var disabledSubfeature: SyncSubfeature?
         let syncState = privacyConfig.stateFor(featureKey: .sync)
         switch syncState {

@@ -6,6 +6,9 @@
 # deletes shows up at the next release instead of silently dropping out. After a rebase, and
 # whenever a FORK(seven) change lands in a file that has a test class, update this list.
 
+# The fork's promises as a whole: no AI, no crash reports, updates only from this fork
+ScwegGuaranteesTests
+
 # Autofill and the Bitwarden app integration
 AutofillPreferencesTests
 AutofillPreferencesModelTests

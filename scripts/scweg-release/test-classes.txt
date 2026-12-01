@@ -1,0 +1,35 @@
+# FORK(seven): the unit-test classes scweg-release.sh runs before it builds a release, one per
+# line, from the "Unit Tests" target. They are the tests of what the fork changes: each class
+# that tests a file with a FORK(seven) marker, and each class with skips of its own.
+#
+# The script fails when a class listed here runs no tests, so a class that upstream renames or
+# deletes shows up at the next release instead of silently dropping out. After a rebase, and
+# whenever a FORK(seven) change lands in a file that has a test class, update this list.
+
+# Autofill and the Bitwarden app integration
+AutofillPreferencesTests
+AutofillPreferencesModelTests
+NativeBitwardenRetirementTests
+ConnectBitwardenViewModelTests
+PasswordManagerCoordinatorTests
+
+# Telemetry
+StatisticsLoaderTests
+
+# Nudges
+PromoServiceFactoryTests
+RemoteMessagingClientTests
+SubscriptionPromoViewModelTests
+MoreOptionsMenuTests
+MainMenuTests
+NewTabPageNextStepsSingleCardProviderTests
+NetworkProtectionNavBarButtonModelTests
+
+# AI and the Settings sidebar
+NewTabPageAIChatShortcutSettingProviderTests
+PreferencesSidebarModelTests
+PreferencesSectionTests
+
+# Removed services and branding
+DuckPlayerTests
+DockCustomizerTests

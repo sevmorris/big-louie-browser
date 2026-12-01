@@ -1,7 +1,10 @@
 #!/usr/bin/env zsh
 # FORK(seven): scweg-release.sh builds, notarizes and packages a Big Louie Browser release.
 #
-# Usage: scripts/scweg-release.sh
+# Usage: scripts/scweg-release.sh [--skip-tests]
+#
+# Before building it runs the unit-test classes listed in scripts/scweg-release/test-classes.txt,
+# the tests of what the fork changes, since Actions is off here. --skip-tests is for an emergency.
 #
 # It publishes nothing and pushes nothing. Everything lands in build/release/<tag>/:
 #
@@ -42,10 +45,14 @@ SPARKLE_ACCOUNT="scweg"
 # Mac needs: xcrun notarytool store-credentials notarytool --apple-id <email> --team-id T9RLNAXPWU
 NOTARY_PROFILE="${NOTARY_PROFILE:-notarytool}"
 
-if [[ $# -ne 0 ]]; then
-    echo "Usage: $0"
-    echo "  Builds, notarizes and packages the next Big Louie Browser release into build/release/<tag>/."
-    echo "  Publishes nothing: it ends by printing the gh release create command."
+SKIP_TESTS=0
+if [[ $# -eq 1 && "$1" == "--skip-tests" ]]; then
+    SKIP_TESTS=1
+elif [[ $# -ne 0 ]]; then
+    echo "Usage: $0 [--skip-tests]"
+    echo "  Tests what the fork changes, then builds, notarizes and packages the next Big Louie Browser"
+    echo "  release into build/release/<tag>/. Publishes nothing: it ends by printing the gh release"
+    echo "  create command. --skip-tests is for an emergency only."
     exit 1
 fi
 
@@ -57,6 +64,10 @@ ASSETS="$ROOT/scripts/scweg-release"
 LICENSE_FILE="$ROOT/LICENSE.md"
 ABOUT_FILE="$ASSETS/ABOUT-BIG-LOUIE.txt"
 DMG_SETTINGS="$ASSETS/dmg-settings.py"
+# The unit-test classes run before every release: the tests of what the fork changes.
+TEST_CLASSES_FILE="$ASSETS/test-classes.txt"
+# Kept between releases, like DERIVED_DATA, so the test build is incremental after the first.
+TEST_DERIVED_DATA="$ROOT/build/release/DerivedData-tests"
 SPARKLE_XCCONFIG="$MACOS_DIR/Configuration/App/Sparkle.xcconfig"
 # Kept between releases so Swift packages aren't fetched from scratch each time. The archive
 # step cleans the build products first, so every release is still a clean build.
@@ -146,7 +157,8 @@ ok "Clean tree on $WORK_BRANCH at ${RELEASE_SHA:0:10}"
     || fail "LICENSE.md is missing from the repository root, or isn't DuckDuckGo's Apache 2.0 license"
 [[ -f "$ABOUT_FILE" ]] || fail "Missing ${ABOUT_FILE#$ROOT/}"
 [[ -f "$DMG_SETTINGS" ]] || fail "Missing ${DMG_SETTINGS#$ROOT/}"
-ok "LICENSE.md and the DMG's files present"
+[[ -f "$TEST_CLASSES_FILE" ]] || fail "Missing ${TEST_CLASSES_FILE#$ROOT/}"
+ok "LICENSE.md, the DMG's files and the test list present"
 
 security find-identity -v -p codesigning | grep -qF "\"$IDENTITY\"" \
     || fail "No valid '$IDENTITY' certificate in the keychain"
@@ -295,6 +307,52 @@ if [[ -n "$ORIGIN_SHA" ]] && git cat-file -e "${ORIGIN_SHA}^{commit}" 2>/dev/nul
     ok "HEAD is on origin/$WORK_BRANCH"
 else
     warn "HEAD isn't on origin/$WORK_BRANCH yet: push it before running the gh command printed at the end"
+fi
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+# Actions is off in this repository (it carries upstream's workflows), so nothing else runs the
+# tests. This runs the tests of what the fork changes, before the long archive and notarization,
+# the way upstream's CI does: the CI configuration, with SPM_FORCE_DEBUG, unsigned. (Debug fails
+# to link the test host, and CI without SPM_FORCE_DEBUG fails to compile SyncUI's tests.)
+if (( SKIP_TESTS )); then
+    step "Tests"
+    warn "Skipped (--skip-tests): this release is untested"
+else
+    step "Testing what the fork changes (the first run builds from scratch)"
+    TEST_CLASSES=("${(@f)$(grep -v -E '^[[:space:]]*(#|$)' "$TEST_CLASSES_FILE" | tr -d '[:blank:]')}")
+    (( ${#TEST_CLASSES} > 0 )) || fail "No test classes listed in ${TEST_CLASSES_FILE#$ROOT/}"
+    TEST_LOG="$WORK/tests.log"
+    ONLY_TESTING=()
+    for class in "${TEST_CLASSES[@]}"; do
+        ONLY_TESTING+=(-only-testing:"Unit Tests/$class")
+    done
+    if ! SPM_FORCE_DEBUG=1 xcodebuild test \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration CI \
+            -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath "$TEST_DERIVED_DATA" \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO ENABLE_TESTABILITY=true ONLY_ACTIVE_ARCH=YES \
+            "${ONLY_TESTING[@]}" \
+            > "$TEST_LOG" 2>&1; then
+        grep -E "error:|Test Case .* failed|\*\* (TEST|BUILD) FAILED" "$TEST_LOG" | sort -u | head -30 >&2 || true
+        fail "Tests failed: see ${TEST_LOG#$ROOT/}. Nothing was built"
+    fi
+    # -only-testing runs nothing for a class that doesn't exist, without an error, so check that
+    # every listed class ran: upstream renaming or deleting one must not drop it silently.
+    MISSING_CLASSES=()
+    for class in "${TEST_CLASSES[@]}"; do
+        if ! grep -q -E "Test Suite '$class' (passed|failed)" "$TEST_LOG"; then
+            MISSING_CLASSES+=("$class")
+        fi
+    done
+    if (( ${#MISSING_CLASSES} )); then
+        fail "No tests ran for ${MISSING_CLASSES[*]}: update ${TEST_CLASSES_FILE#$ROOT/}"
+    fi
+    TEST_SUMMARY=$(grep -E "Executed [0-9]+ tests?" "$TEST_LOG" | tail -1 | sed -E 's/^[[:space:]]*//; s/ in [0-9.]+ \([0-9.]+\) seconds//' || true)
+    ok "${#TEST_CLASSES} test classes: ${TEST_SUMMARY:-passed}"
 fi
 
 # ── Build ─────────────────────────────────────────────────────────────────────

@@ -151,9 +151,10 @@ extension Preferences {
                     horizontalPageLogo
                 }
 
-                TextButton(UserText.moreAt(url: model.displayableAboutURL)) {
-                    model.openNewTab(with: .aboutDuckDuckGo)
-                }
+                // FORK(seven): no "More at duckduckgo.com/about" link; the attribution line credits DuckDuckGo
+                // TextButton(UserText.moreAt(url: model.displayableAboutURL)) {
+                //     model.openNewTab(with: .aboutDuckDuckGo)
+                // }
 
                 TextButton(UserText.privacyPolicy) {
                     model.openNewTab(with: .privacyPolicy)
@@ -193,9 +194,10 @@ extension Preferences {
                     }
                 }
 
-                Text(UserText.duckduckgoTagline).font(.privacySimplified)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .multilineTextAlignment(.leading)
+                // FORK(seven): no DuckDuckGo slogan under Big Louie's name
+                // Text(UserText.duckduckgoTagline).font(.privacySimplified)
+                //     .fixedSize(horizontal: false, vertical: true)
+                //     .multilineTextAlignment(.leading)
 
                 // FORK(seven): attribution and not-affiliated note (English only, deliberately not localized)
                 Text(verbatim: "A modified version of DuckDuckGo for Mac. © DuckDuckGo, Inc., licensed under Apache 2.0. Not affiliated with or endorsed by DuckDuckGo.")

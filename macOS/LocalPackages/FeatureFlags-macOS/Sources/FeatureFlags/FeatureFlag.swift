@@ -762,10 +762,27 @@ extension FeatureFlag: FeatureFlagDescribing {
         }
     }
 
-    // FORK(seven): Big Louie has no AI. Every AI flag resolves as disabled with local overriding
-    // off, so neither remote config nor the debug menu can turn one on. The list is explicit so a
-    // rebase that adds a flag is a visible decision; FORK.md's post-rebase checklist re-greps for them.
+    // FORK(seven): flags Big Louie forces off: every AI flag (it has no AI), then the nudges on the
+    // approved kill list. Each resolves as disabled with local overriding off, so neither remote
+    // config nor the debug menu can turn one on. The list is explicit so a rebase that adds a flag
+    // is a visible decision; FORK.md's post-rebase checklist re-greps for them.
     static let scwegForcedOff: Set<FeatureFlag> = [
+        // Nudges: quit survey, contextual onboarding and its Chrome-extension offer, win-back and
+        // seasonal campaigns, default-browser win-back, declared age, free PIR, cookie pop-up opt-in
+        .firstTimeQuitSurvey,
+        .firstTimeQuitSurveySkipNonUserQuit,
+        .websitesHistoryFirstTimeQuitSurvey,
+        .contextualOnboarding,
+        .onboardingChromeExtension,
+        .winBackOffer,
+        .blackFridayCampaign,
+        .partnershipsHub,
+        .defaultBrowserWinBackPromo,
+        .declaredAgeRange,
+        .declaredAgeRangeSparkle,
+        .freemiumDBP,
+        .cookiePopupOptInDialog,
+        // AI
         .aiChatPageContext,
         .aiChatSelectionContext,
         .aiChatKeepSession,

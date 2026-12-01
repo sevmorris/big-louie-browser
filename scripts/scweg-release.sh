@@ -416,15 +416,42 @@ for strings_file in "$APP"/Contents/Resources/*.lproj/InfoPlist.strings(N); do
     done
 done
 
-# Menu and About names, and the About pane's attribution, as compiled into the app.
+# Menu and About names, by key: the English values in UserText.swift (what was just built) and
+# every language's compiled table. Not by searching the binary: optimized Swift keeps strings of
+# 15 bytes or fewer, such as "Quit Big Louie", inline in the machine code, where strings(1)
+# can't see them.
+for key in about.app_name main-menu.app.hide-duck-duck-go main-menu.app.quit-duck-duck-go preferences.about.about-duckduckgo; do
+    english=$(sed -n "s|.*NSLocalizedString(\"$key\", value: \"\([^\"]*\)\".*|\1|p" "$MACOS_DIR/DuckDuckGo/Common/Localizables/UserText.swift")
+    if [[ "$english" != *"Big Louie"* || "$english" == *DuckDuckGo* ]]; then
+        BRAND_PROBLEMS+=("UserText.swift $key is '$english'")
+    fi
+done
+# plutil -extract reads the dots in these keys as a path, so the tables are read in Python.
+TABLE_PROBLEMS=$(python3 - "$APP/Contents/Resources" <<'EOF'
+import glob, json, os, subprocess, sys
+keys = ["about.app_name", "main-menu.app.hide-duck-duck-go", "main-menu.app.quit-duck-duck-go",
+        "preferences.about.about-duckduckgo"]
+tables = sorted(glob.glob(os.path.join(sys.argv[1], "*.lproj", "Localizable.strings")))
+if not tables:
+    print("no compiled Localizable.strings tables")
+for table in tables:
+    # UTF-16 XML, which plistlib refuses; plutil converts it.
+    data = json.loads(subprocess.run(["plutil", "-convert", "json", "-o", "-", table],
+                                     check=True, capture_output=True).stdout)
+    for key in keys:
+        value = data.get(key)
+        if value is not None and ("Big Louie" not in value or "DuckDuckGo" in value):
+            print(f"{os.path.relpath(table, sys.argv[1])} {key} is {value!r}")
+EOF
+)
+if [[ -n "$TABLE_PROBLEMS" ]]; then BRAND_PROBLEMS+=("${(f)TABLE_PROBLEMS}"); fi
+
+# The About pane's attribution is long enough to sit in the binary as plain text.
 APP_STRINGS="$WORK/app-strings.txt"
 strings -n 6 "$APP/Contents/MacOS/$APP_NAME" > "$APP_STRINGS"
-for wanted in "About Big Louie" "Hide Big Louie" "Quit Big Louie" "Not affiliated with or endorsed by DuckDuckGo"; do
-    if ! grep -qF "$wanted" "$APP_STRINGS"; then BRAND_PROBLEMS+=("the app binary lacks \"$wanted\""); fi
-done
-for unwanted in "About DuckDuckGo" "Hide DuckDuckGo" "Quit DuckDuckGo"; do
-    if grep -qxF "$unwanted" "$APP_STRINGS"; then BRAND_PROBLEMS+=("the app binary still says \"$unwanted\""); fi
-done
+if ! grep -qF "Not affiliated with or endorsed by DuckDuckGo" "$APP_STRINGS"; then
+    BRAND_PROBLEMS+=("the app binary lacks the About pane's not-affiliated note")
+fi
 
 # The bundled web pages' strings that name the browser (scweg_patch_web_pages.py's list).
 WEB_PROBLEMS=$(python3 - "$MACOS_DIR/scripts/scweg_patch_web_pages.py" "$APP/Contents/Resources" <<'EOF'

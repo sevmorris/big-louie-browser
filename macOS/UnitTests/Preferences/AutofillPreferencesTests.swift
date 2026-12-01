@@ -49,15 +49,37 @@ class AutofillPreferencesTests: XCTestCase {
         XCTAssertEqual(PasswordManager.bitwarden.transitioned(to: .duckduckgo, webExtensionsSupported: true), .duckduckgo)
     }
 
-    func testWhenWebExtensionsAreSupported_ThenBitwardenStaysBitwarden() {
+    func testWhenWebExtensionsAreSupported_ThenBitwardenStaysBitwarden() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie has no Bitwarden app integration (PasswordManager.scwegOffersNativeBitwarden)")
         XCTAssertEqual(PasswordManager.bitwarden.transitioned(to: .bitwarden, webExtensionsSupported: true), .bitwarden)
     }
 
-    func testWhenWebExtensionsAreNotSupported_ThenDuckDuckGoCanSwitchToBitwarden() {
+    func testWhenWebExtensionsAreNotSupported_ThenDuckDuckGoCanSwitchToBitwarden() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie has no Bitwarden app integration (PasswordManager.scwegOffersNativeBitwarden)")
         XCTAssertEqual(PasswordManager.duckduckgo.transitioned(to: .bitwarden, webExtensionsSupported: false), .bitwarden)
     }
 
     func testWhenWebExtensionsAreNotSupported_ThenBitwardenCanSwitchToDuckDuckGo() {
         XCTAssertEqual(PasswordManager.bitwarden.transitioned(to: .duckduckgo, webExtensionsSupported: false), .duckduckgo)
+    }
+
+    // FORK(seven): Big Louie has no Bitwarden app integration, whether or not web extensions are supported
+
+    func testScwegNeverSwitchesToBitwarden() {
+        for webExtensionsSupported in [true, false] {
+            XCTAssertEqual(PasswordManager.duckduckgo.transitioned(to: .bitwarden, webExtensionsSupported: webExtensionsSupported), .duckduckgo)
+            XCTAssertEqual(PasswordManager.bitwarden.transitioned(to: .bitwarden, webExtensionsSupported: webExtensionsSupported), .duckduckgo)
+        }
+    }
+
+    func testScwegReadsASavedBitwardenChoiceAsDuckDuckGo() {
+        // The unit-test run's own defaults suite, not the app's real domain (UserDefaultsWrapper.sharedDefaults)
+        let defaults = UserDefaultsWrapper<Any>.sharedDefaults
+        let key = UserDefaultsWrapper<Any>.DefaultsKey.selectedPasswordManager.rawValue
+        let previous = defaults.object(forKey: key)
+        defer { defaults.set(previous, forKey: key) }
+        defaults.set(PasswordManager.bitwarden.rawValue, forKey: key)
+
+        XCTAssertEqual(AutofillPreferences(statisticsStore: MockStatisticsStore()).passwordManager, .duckduckgo)
     }
 }

@@ -133,7 +133,9 @@ final class AutofillPreferencesModel: ObservableObject {
     /// Where web extensions are supported, only users who still have the native Bitwarden integration get a choice.
     @MainActor
     var isPasswordManagerChoiceVisible: Bool {
-        !isSandboxed && (passwordManager == .bitwarden || !areWebExtensionsSupported)
+        // FORK(seven): the built-in password manager is the only one, so there is no choice to show
+        guard PasswordManager.scwegOffersNativeBitwarden else { return false }
+        return !isSandboxed && (passwordManager == .bitwarden || !areWebExtensionsSupported)
     }
 
     @MainActor

@@ -66,9 +66,16 @@ enum PasswordManager: String, CaseIterable {
     /// Where web extensions are supported, the Bitwarden extension replaces the native Bitwarden integration:
     /// users who have the integration keep it until they leave it, and nobody else can turn it on.
     func transitioned(to requested: PasswordManager, webExtensionsSupported: Bool) -> PasswordManager {
+        // FORK(seven): nobody can turn the Bitwarden app integration on, or stay on it
+        if !Self.scwegOffersNativeBitwarden && requested == .bitwarden { return .duckduckgo }
         guard webExtensionsSupported, requested == .bitwarden else { return requested }
         return self
     }
+
+    // FORK(seven): Big Louie has no Bitwarden app integration. Bitwarden writes its connection file
+    // only into DuckDuckGo's folders (com.duckduckgo.macos.browser), never Big Louie's, so it could
+    // never connect. The Bitwarden browser extension still works.
+    static let scwegOffersNativeBitwarden = false
 
     static var areWebExtensionsSupported: Bool {
         if #available(macOS 15.4, *) {
@@ -197,7 +204,10 @@ final class AutofillPreferences: AutofillPreferencesPersistor {
     var passwordManager: PasswordManager {
         get {
             guard AppVersion.isAppStoreBuild else {
-                return PasswordManager(rawValue: selectedPasswordManager) ?? .duckduckgo
+                let stored = PasswordManager(rawValue: selectedPasswordManager) ?? .duckduckgo
+                // FORK(seven): a choice of Bitwarden saved by 1.219.0.1 reads as the built-in manager
+                guard PasswordManager.scwegOffersNativeBitwarden || stored != .bitwarden else { return .duckduckgo }
+                return stored
             }
             guard #available(macOS 15.4, *), WebExtensionManager.areExtensionsEnabled else {
                 // Roll back to original behavior if web extensions are not supported

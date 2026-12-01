@@ -216,6 +216,7 @@ final class AutofillPreferencesModelTests: XCTestCase {
 
     @MainActor
     func testPasswordManagerChoiceVisibility() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie has no Bitwarden app integration (PasswordManager.scwegOffersNativeBitwarden)")
         let cases: [(selected: PasswordManager, webExtensionsSupported: Bool, sandboxed: Bool, visible: Bool)] = [
             (.bitwarden, true, false, true),
             (.duckduckgo, true, false, false),
@@ -232,6 +233,21 @@ final class AutofillPreferencesModelTests: XCTestCase {
                                       areWebExtensionsSupported: testCase.webExtensionsSupported, isSandboxed: testCase.sandboxed)
 
             XCTAssertEqual(model.isPasswordManagerChoiceVisible, testCase.visible, "\(testCase)")
+        }
+    }
+
+    // FORK(seven): with no Bitwarden app integration there is never a password manager choice to show
+    @MainActor
+    func testScwegNeverShowsThePasswordManagerChoice() throws {
+        for selected in PasswordManager.allCases {
+            for webExtensionsSupported in [true, false] {
+                let persistor = AutofillPreferencesPersistorMock()
+                persistor.passwordManager = selected
+                let model = try makeModel(persistor: persistor, notificationCenter: NotificationCenter(),
+                                          areWebExtensionsSupported: webExtensionsSupported, isSandboxed: false)
+
+                XCTAssertFalse(model.isPasswordManagerChoiceVisible, "\(selected), web extensions \(webExtensionsSupported)")
+            }
         }
     }
 

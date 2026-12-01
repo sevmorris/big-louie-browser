@@ -257,7 +257,7 @@ final class DockCustomizer: DockCustomization {
                         "_CFURLString": "file://" + appPath + "/",
                         "_CFURLStringType": 15
                     ],
-                    "file-label": "DuckDuckGo" as AnyObject,
+                    "file-label": "Big Louie Browser" as AnyObject, // FORK(seven): the app's name in the Dock
                     "bundle-identifier": bundleIdentifier as AnyObject,
                     "is-beta": 0 as AnyObject
                 ] as AnyObject

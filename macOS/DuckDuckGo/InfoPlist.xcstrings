@@ -62,7 +62,7 @@
       }
     },
     "NSAppDataUsageDescription" : {
-      "comment" : "Privacy - Other Application Data Usage Description",
+      "comment" : "Privacy - Other Application Data Usage Description FORK(seven): names Big Louie, not DuckDuckGo (English)",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
@@ -74,7 +74,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo will securely access your Bitwarden vault to autofill your passwords. To prevent this dialog in the future, go to Mac System Settings > Privacy & Security > Full Disk Access and toggle DuckDuckGo on, or switch back to the built-in password manager."
+            "value" : "Big Louie will securely access your Bitwarden vault to autofill your passwords. To prevent this dialog in the future, go to Mac System Settings > Privacy & Security > Full Disk Access and toggle Big Louie Browser on, or switch back to the built-in password manager."
           }
         },
         "es" : {

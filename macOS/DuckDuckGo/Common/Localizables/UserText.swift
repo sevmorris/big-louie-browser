@@ -38,11 +38,13 @@ struct UserText {
     static let chromeWebStoreRemoveTitle = NSLocalizedString("webExtensions.store.remove.title", value: "Remove “%@”?", comment: "Remove extension title; placeholder is the name")
     static let chromeWebStoreErrorTitle = NSLocalizedString("webExtensions.store.error.title", value: "Couldn’t Complete Extension Request", comment: "Extension operation error title")
     static let chromeWebStoreErrorMessage = NSLocalizedString("webExtensions.store.error.message", value: "Please check your connection and try again.", comment: "Extension operation error message")
-    static let chromeWebStoreUnsupportedMessage = NSLocalizedString("webExtensions.store.error.unsupported", value: "This extension requires features that DuckDuckGo does not support.", comment: "Unsupported extension explanation")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let chromeWebStoreUnsupportedMessage = NSLocalizedString("webExtensions.store.error.unsupported", value: "This extension requires features that Big Louie does not support.", comment: "Unsupported extension explanation")
     static let chromeWebStoreInvalidPackageMessage = NSLocalizedString("webExtensions.store.error.invalid", value: "The extension’s identity or downloaded package could not be verified.", comment: "Extension verification failure explanation")
     static let betaBadge = NSLocalizedString("webExtensions.settings.beta-badge", value: "Beta", comment: "Copy of badge used to indicate the Extensions settings are in beta")
     static let autofillManagedByExtensionTitle = NSLocalizedString("webExtensions.autofill.managed-by-extension.title", value: "Extensions are managing your passwords", comment: "Title of the notice shown in Passwords & Autofill settings when a password manager extension has taken over autofill")
-    static let autofillManagedByExtensionMessage = NSLocalizedString("webExtensions.autofill.managed-by-extension.message", value: "DuckDuckGo's built-in autofill is turned off when password manager extensions are in use.", comment: "Body of the notice shown in Passwords & Autofill settings when a password manager extension has taken over autofill")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let autofillManagedByExtensionMessage = NSLocalizedString("webExtensions.autofill.managed-by-extension.message", value: "Big Louie's built-in autofill is turned off when password manager extensions are in use.", comment: "Body of the notice shown in Passwords & Autofill settings when a password manager extension has taken over autofill")
     static let autofillManagedByExtensionManageButton = NSLocalizedString("webExtensions.autofill.managed-by-extension.manage-button", value: "Manage Extensions", comment: "Button in Passwords & Autofill settings that opens the Extensions settings pane")
     static let extensionsSettingsTitle = NSLocalizedString("webExtensions.settings.title", value: "Password Manager Extensions", comment: "Title of the option to show the Extensions settings")
     static let extensionsSettingsDescription = NSLocalizedString("webExtensions.settings.description", value: "Customize your browsing experience with supported third-party extensions. %@", comment: "Description of the Extensions settings; the placeholder is a Learn more link")
@@ -93,14 +95,16 @@ struct UserText {
     static let extensionsSettingsRemoveButton = NSLocalizedString("webExtensions.settings.remove", value: "Remove Extension", comment: "Button that removes an installed extension from its details in the Extensions settings")
     static let extensionsSettingsGetButton = NSLocalizedString("webExtensions.settings.get", value: "Get", comment: "Button that installs an extension from the Extensions settings")
     static let extensionsSettingsDisclaimer = NSLocalizedString("webExtensions.settings.disclaimer", value: "The extensions on this list are provided by a third party. We provide links to select third-party password managers for your convenience only. Inclusion on this list does not constitute an endorsement, certification, or representation regarding a password manager’s security, privacy practices, or suitability for your needs. DuckDuckGo does not develop, monitor, or control these products and is not responsible for their performance, security, or content. Before installing or using any extension, you should review the provider’s terms, privacy policy, security practices, and other relevant information to determine whether it meets your needs.", comment: "Disclaimer at the bottom of the Extensions settings")
-    static let webExtensionRemoveMenuItem = NSLocalizedString("webExtensions.remove.menu-item", value: "Remove from DuckDuckGo", comment: "Context menu item of an extension's toolbar button that removes the extension")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let webExtensionRemoveMenuItem = NSLocalizedString("webExtensions.remove.menu-item", value: "Remove from Big Louie", comment: "Context menu item of an extension's toolbar button that removes the extension")
     static let webExtensionRemoveButton = NSLocalizedString("webExtensions.remove.button", value: "Remove", comment: "Confirm removing an extension from its toolbar button")
     static let webExtensionRemoveErrorMessage = NSLocalizedString("webExtensions.remove.error.message", value: "The extension couldn’t be removed. Please try again.", comment: "Error message when removing an extension fails")
     static let webExtensionInstallTitle = NSLocalizedString("webExtensions.install.title", value: "Add “%@”?", comment: "Extension installation title; placeholder is the extension name")
     static let webExtensionPermissionTitle = NSLocalizedString("webExtensions.permissions.title", value: "Allow “%@” additional access?", comment: "Extension permissions title; placeholder is the extension name")
     static let webExtensionUnnamedExtension = NSLocalizedString("webExtensions.unnamed", value: "Extension", comment: "Fallback for an unnamed web extension")
     static let webExtensionAddedTitle = NSLocalizedString("webExtensions.added.title", value: "“%@” added!", comment: "Popover title shown by a newly installed extension's toolbar button; placeholder is the extension name")
-    static let webExtensionAddedMessage = NSLocalizedString("webExtensions.added.message", value: "You can access this extension from here. We've also turned off DuckDuckGo's built-in autofill.", comment: "Popover message shown by a newly installed extension's toolbar button")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let webExtensionAddedMessage = NSLocalizedString("webExtensions.added.message", value: "You can access this extension from here. We've also turned off Big Louie's built-in autofill.", comment: "Popover message shown by a newly installed extension's toolbar button")
     static let webExtensionPermissionExplanation = NSLocalizedString("webExtensions.permissions.explanation", value: "It can:", comment: "Introduction to extension permission list")
     static let webExtensionNoPermissions = NSLocalizedString("webExtensions.permissions.none", value: "No additional permissions requested.", comment: "Extension requests no permissions")
     static let webExtensionInstall = NSLocalizedString("webExtensions.install.button", value: "Add Extension", comment: "Approve extension installation")
@@ -142,7 +146,8 @@ struct UserText {
     static let webExtensionReadingListPermission = NSLocalizedString("webExtensions.permissions.readingList", value: "Read and change entries in the reading list", comment: "Extension readingList permission")
     static let webExtensionTabGroupsPermission = NSLocalizedString("webExtensions.permissions.tabGroups", value: "View and manage your tab groups", comment: "Extension tabGroups permission")
     static let webExtensionTopSitesPermission = NSLocalizedString("webExtensions.permissions.topSites", value: "Read a list of your most frequently visited websites", comment: "Extension topSites permission")
-    static let webExtensionPrivacyPermission = NSLocalizedString("webExtensions.permissions.privacy", value: "Change privacy settings, including replacing DuckDuckGo’s password manager", comment: "Extension privacy permission")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let webExtensionPrivacyPermission = NSLocalizedString("webExtensions.permissions.privacy", value: "Change privacy settings, including replacing Big Louie’s password manager", comment: "Extension privacy permission")
 
     // Fire Dialog
     static let fireDialogFireproofSitesManage = NSLocalizedString("fire.dialog.manage", value: "Manage", comment: "Button title to manage Fireproof Sites or related settings")
@@ -518,7 +523,8 @@ struct UserText {
 
     // MARK: Error Pages
     static let tabErrorTitle = NSLocalizedString("tab.error.title", value: "Failed to open page", comment: "Tab error title")
-    static let errorPageHeader = NSLocalizedString("page.error.header", value: "DuckDuckGo can’t load this page.", comment: "Error page heading text")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let errorPageHeader = NSLocalizedString("page.error.header", value: "Big Louie can’t load this page.", comment: "Error page heading text")
     static let webProcessCrashPageHeader = NSLocalizedString("page.crash.header", value: "This webpage has crashed.", comment: "Error page heading text shown when a Web Page process had crashed")
     static let webProcessCrashPageMessage = NSLocalizedString("page.crash.message", value: "Try reloading the page or come back later.", comment: "Error page message text shown when a Web Page process had crashed")
     static let sslErrorPageTabTitle = NSLocalizedString("ssl.error.page.tab.title", value: "Warning: Site May Be Insecure", comment: "Title shown in an error page tab that warn users of security risks on a website due to SSL issues")
@@ -753,15 +759,19 @@ struct UserText {
                                                                 comment: "Fireproof confirmation message")
     static let webTrackingProtectionSettingsTitle = NSLocalizedString("web.tracking.protection.title", value: "Web Tracking Protection", comment: "Web tracking protection settings section title")
     public static let webTrackingProtectionSubtitle = NSLocalizedString("settings.web.tracking.protection.subtitle", value: "How We Protect You", comment: "The subtitle of the web tracking protection grid section")
-    static let webTrackingProtectionExplenation = NSLocalizedString("web.tracking.protection.subtitle", value: "DuckDuckGo automatically blocks hidden trackers as you browse the web.", comment: "Privacy feature explanation in the browser settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let webTrackingProtectionExplenation = NSLocalizedString("web.tracking.protection.subtitle", value: "Big Louie automatically blocks hidden trackers as you browse the web.", comment: "Privacy feature explanation in the browser settings")
     static let autoManageCookiePopupsTitle = NSLocalizedString("settings.cookie.auto-manage.title", value: "Reject optional cookies", comment: "Title for the auto-manage cookie pop-ups toggle in settings")
     static let autoManageCookiePopupsExplanation = NSLocalizedString("settings.cookie.auto-manage.explanation", value: "We’ll aim to reject as many cookies as possible for you, then close the pop-ups.", comment: "Explanation below the auto-manage cookie pop-ups toggle in settings")
     static let popUpsWithoutOptOutsTitle = NSLocalizedString("settings.cookie.popups-without-opt-outs.title", value: "Accept cookies that can’t be rejected", comment: "Title for the pop-ups without opt-outs toggle in settings")
     static let popUpsWithoutOptOutsExplanation = NSLocalizedString("settings.cookie.popups-without-opt-outs.explanation", value: "If there’s no reject option, we’ll save you a click, accept these cookies for you, and close the pop-ups.", comment: "Explanation below the pop-ups without opt-outs toggle in settings")
-    static let autoconsentExplanation = NSLocalizedString("autoconsent.explanation", value: "DuckDuckGo can auto-manage cookie pop-ups to maximize privacy and minimize cookies before you even see them.", comment: "Autoconsent feature explanation in settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let autoconsentExplanation = NSLocalizedString("autoconsent.explanation", value: "Big Louie can auto-manage cookie pop-ups to maximize privacy and minimize cookies before you even see them.", comment: "Autoconsent feature explanation in settings")
     static let privateSearchExplanation = NSLocalizedString("private.search.explenation", value: "DuckDuckGo Private Search is your default search engine, so you can search the web without being tracked.", comment: "feature explanation in settings")
-    static let webTrackingProtectionExplanation = NSLocalizedString("web.tracking.protection.explanation", value: "DuckDuckGo automatically blocks hidden trackers as you browse the web.", comment: "feature explanation in settings")
-    static let webTrackingProtectionUpdatedDescription = NSLocalizedString("web.tracking.protection.updated.description", value: "The DuckDuckGo browser provides tracking protections, which are always active.", comment: "Updated feature description in settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let webTrackingProtectionExplanation = NSLocalizedString("web.tracking.protection.explanation", value: "Big Louie automatically blocks hidden trackers as you browse the web.", comment: "feature explanation in settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let webTrackingProtectionUpdatedDescription = NSLocalizedString("web.tracking.protection.updated.description", value: "Big Louie provides tracking protections, which are always active.", comment: "Updated feature description in settings")
     static let webTrackingProtectionAlwaysOn = NSLocalizedString("Always On", comment: "Web tracking protection Always on title")
 
     // Tracking Protection Features
@@ -1240,7 +1250,8 @@ struct UserText {
     static let autofillOnboardingPopoverMessage = NSLocalizedString("autofill.onboarding.popover.message1", value: "You can manage your toolbar shortcuts at any time by right-clicking on the toolbar.", comment: "Autofill onboarding popover message")
 
     static let autofillPasswordManager = NSLocalizedString("autofill.password-manager", value: "Password Manager", comment: "Autofill settings section title")
-    static let autofillPasswordManagerDuckDuckGo = NSLocalizedString("autofill.password-manager.duckduckgo", value: "DuckDuckGo built-in password manager", comment: "Autofill password manager row title")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let autofillPasswordManagerDuckDuckGo = NSLocalizedString("autofill.password-manager.duckduckgo", value: "Big Louie built-in password manager", comment: "Autofill password manager row title")
     static let autofillPasswordManagerBitwarden = NSLocalizedString("autofill.password-manager.bitwarden", value: "Bitwarden", comment: "Autofill password manager row title")
     static let autofillPasswordManagerBitwardenExtension = NSLocalizedString("autofill.password-manager.bitwarden.extension", value: "Bitwarden Extension", comment: "Autofill password manager row title")
     static let autofillPasswordManagerBitwardenDisclaimer = NSLocalizedString("autofill.password-manager.bitwarden.disclaimer", value: "Setup requires installing the Bitwarden app.", comment: "Autofill password manager Bitwarden disclaimer")
@@ -1302,7 +1313,8 @@ struct UserText {
     static let settingsSuspended = NSLocalizedString("Settings…", comment: "Menu item")
     static let passwordManagerUnlockAutofill = NSLocalizedString("passsword.manager.unlock.autofill", value: "Unlock your Autofill info", comment: "In the password manager text of button to unlock autofill info")
     static let passwordManagerEmptyStateTitle = NSLocalizedString("passsword.manager.empty.state.title", value: "No logins or credit card info yet", comment: "In the password manager title when there are no items")
-    static let passwordManagerEmptyStateMessage = NSLocalizedString("passsword.manager.empty.state.message", value: "If your logins are saved in another browser, you can import them into DuckDuckGo.", comment: "In the password manager message when there are no items")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let passwordManagerEmptyStateMessage = NSLocalizedString("passsword.manager.empty.state.message", value: "If your logins are saved in another browser, you can import them into Big Louie.", comment: "In the password manager message when there are no items")
     static let passwordManagerAlertRemovePasswordConfirmation = NSLocalizedString("passsword.manager.alert.remove-password.confirmation", value: "Are you sure you want to delete this saved password", comment: "Text of the alert that asks the user to confirm they want to delete a password")
     static let passwordManagerAlertSaveChanges = NSLocalizedString("passsword.manager.alert.save-changes", value: "Save the changes you made?", comment: "Text of the alert that asks the user if the want to save the changes made")
     static let passwordManagerAlertDuplicatePassword = NSLocalizedString("passsword.manager.alert.duplicate.password", value: "Duplicate Password", comment: "Title of the alert that the password inserted already exists")
@@ -1616,7 +1628,8 @@ struct UserText {
     static let permissionSystemNotificationEnable = NSLocalizedString("permission.system.notification.enable", value: "Enable System Notifications", comment: "Button to enable system notifications")
     static let permissionSystemNotificationWaiting = NSLocalizedString("permission.system.notification.waiting", value: "Waiting for system permission…", comment: "Text shown while waiting for user to respond to system notification permission dialog")
     static let permissionSystemNotificationEnabled = NSLocalizedString("permission.system.notification.enabled", value: "System notifications enabled!", comment: "Text shown after system notification permission has been granted")
-    static let permissionRestartApp = NSLocalizedString("permission.restart.app", value: "Restart the DuckDuckGo application", comment: "Text shown when app restart is required for permission changes to take effect")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let permissionRestartApp = NSLocalizedString("permission.restart.app", value: "Restart Big Louie", comment: "Text shown when app restart is required for permission changes to take effect")
     static let permissionGeolocationPromptFormat = NSLocalizedString("permission.geolocation.prompt.format", value: "Allow “%@“ to use your current location once?", comment: "Prompt asking if domain %@ can use location once")
     static let permissionPopupNeverAllowButton = NSLocalizedString("permission.popup.never.allow.button", value: "Never Allow", comment: "Button that denies permission and remembers the decision for future requests")
 
@@ -1631,14 +1644,16 @@ struct UserText {
     static let permissionCenterSystemNotificationDisabled = NSLocalizedString("permission.center.system.notification.disabled", value: "To allow notifications, first enable them in", comment: "Warning shown when system notifications are disabled but user has allowed the site")
     static let permissionCenterSystemNotificationNotDetermined = NSLocalizedString("permission.center.system.notification.not.determined", value: "System notifications disabled.", comment: "Warning shown when system notification permission has not been requested yet")
     static let permissionCenterTurnOnNotifications = NSLocalizedString("permission.center.turn.on.notifications", value: "Turn them on", comment: "Link text to request system notification permission")
-    static let permissionCenterSystemSettingsNotifications = NSLocalizedString("permission.center.system.settings.notifications", value: "System Settings → Notifications → DuckDuckGo", comment: "Link text to open System Settings Notifications panel")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let permissionCenterSystemSettingsNotifications = NSLocalizedString("permission.center.system.settings.notifications", value: "System Settings → Notifications → Big Louie Browser", comment: "Link text to open System Settings Notifications panel")
     static let permissionPopoverSystemNotificationDisabled = NSLocalizedString("permission.popover.system.notification.disabled", value: "First, you need to turn on browser notifications in", comment: "Warning shown in permission popover when system notifications are disabled")
     static let permissionPopoverSystemNotificationDisabledStandalone = NSLocalizedString("permission.popover.system.notification.disabled.standalone", value: "System notifications disabled. Turn them on in", comment: "Warning shown in standalone system-disabled permission view")
     static let permissionCenterResetTooltip = NSLocalizedString("permission.center.reset.tooltip", value: "Remove permission", comment: "Tooltip for the remove permission button in permission center")
     static let permissionCenterReloadMessage = NSLocalizedString("permission.center.reload.message", value: "Reload for changes to take effect", comment: "Message shown in permission center when permissions have been changed and reload is needed")
     static let permissionCenterReloadButton = NSLocalizedString("permission.center.reload.button", value: "Reload", comment: "Button to reload the page to apply permission changes")
     static let permissionCenterAutoplayDisclaimerTitle = NSLocalizedString("permission.center.autoplay.disclaimer.title", value: "Video autoplay", comment: "Title of the informational card explaining autoplay blocking in the Permission Center")
-    static let permissionCenterAutoplayDisclaimerMessage = NSLocalizedString("permission.center.autoplay.disclaimer.message", value: "DuckDuckGo stops videos with sound from autoplaying on most sites. You can change settings for this site here, and for all sites in", comment: "Explains the Autoplay behavior the Permission Center")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let permissionCenterAutoplayDisclaimerMessage = NSLocalizedString("permission.center.autoplay.disclaimer.message", value: "Big Louie stops videos with sound from autoplaying on most sites. You can change settings for this site here, and for all sites in", comment: "Explains the Autoplay behavior the Permission Center")
     static let permissionCenterAutoplayDisclaimerSettingsLink = NSLocalizedString("permission.center.autoplay.disclaimer.settings.link", value: "Settings → General → Permissions.", comment: "Clickable label in the autoplay disclaimer UI that opens the General settings pane")
     static let permissionCenterAutoplayDisclaimerWebsitePermissionsLink = NSLocalizedString("permission.center.autoplay.disclaimer.website-permissions.link", value: "Settings → Website Permissions → Autoplay.", comment: "Clickable label in the autoplay disclaimer UI that opens the Website Permissions settings pane")
 
@@ -1690,7 +1705,8 @@ struct UserText {
     static let syncIdentitiesPausedAlertDescription = NSLocalizedString("alert.sync-identities-paused-description", value: "You've reached the maximum number of identities. Please delete some to resume sync.", comment: "Description for alert shown when sync identities paused for too many items")
     static let syncPausedTitle = NSLocalizedString("alert.sync.warning.sync-paused", value: "Sync & Backup is Paused", comment: "Title of the warning message")
     static let syncUnavailableMessage = NSLocalizedString("alert.sync.warning.sync-unavailable-message", value: "Sorry, but Sync & Backup is currently unavailable. Please try again later.", comment: "Data syncing unavailable warning message")
-    static let syncUnavailableMessageUpgradeRequired = NSLocalizedString("alert.sync.warning.data-syncing-disabled-upgrade-required", value: "Sorry, but Sync & Backup is no longer available in this app version. Please update DuckDuckGo to the latest version to continue.", comment: "Data syncing unavailable warning message")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let syncUnavailableMessageUpgradeRequired = NSLocalizedString("alert.sync.warning.data-syncing-disabled-upgrade-required", value: "Sorry, but Sync & Backup is no longer available in this app version. Please update Big Louie to the latest version to continue.", comment: "Data syncing unavailable warning message")
     static let syncErrorAlertTitle = NSLocalizedString("alert.sync-error-title", value: "Sync Error", comment: "Title for alert shown when sync error occurs")
     static let syncPausedAlertTitle = NSLocalizedString("alert.sync-paused-title", value: "Sync is Paused", comment: "Title for alert shown when sync paused for an error")
     static let syncInvalidLoginAlertDescription = NSLocalizedString("alert.sync-invalid-login-error-description", value: "Sync has been paused. If you want to continue syncing this device, reconnect using another device or your recovery code.", comment: "Description for alert shown when sync error occurs because of invalid login credentials")
@@ -1840,21 +1856,31 @@ struct UserText {
     static let websitePermissionsPromptLocationFormat = NSLocalizedString("permission.prompt.location.format", value: "“%@” wants to know your location", comment: "Permission prompt title, %@ is the domain asking for the user's location")
     static let websitePermissionsPromptDeviceFormat = NSLocalizedString("permission.prompt.device.format", value: "“%1$@” wants to use your %2$@", comment: "Permission prompt title, %1$@ is the domain and %2$@ is camera, microphone, or camera and microphone")
     static let websitePermissionsPromptNotificationsFormat = NSLocalizedString("permission.prompt.notifications.format", value: "“%@” wants to send you notifications", comment: "Permission prompt title, %@ is the domain asking to send notifications")
-    static let websitePermissionsPromptSystemCameraRequired = NSLocalizedString("permission.prompt.system.camera.required", value: "DuckDuckGo needs your system's permission to share your camera with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for camera access yet")
-    static let websitePermissionsPromptSystemMicrophoneRequired = NSLocalizedString("permission.prompt.system.microphone.required", value: "DuckDuckGo needs your system's permission to share your microphone with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for microphone access yet")
-    static let websitePermissionsPromptSystemCameraAndMicrophoneRequired = NSLocalizedString("permission.prompt.system.camera-and-microphone.required", value: "DuckDuckGo needs your system's permission to share your camera and microphone with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for camera or microphone access yet")
-    static let websitePermissionsPromptSystemCameraOff = NSLocalizedString("permission.prompt.system.camera.off", value: "Camera is turned off for DuckDuckGo in System Settings.", comment: "Permission prompt message shown after allowing a site when camera access is off in macOS System Settings")
-    static let websitePermissionsPromptSystemMicrophoneOff = NSLocalizedString("permission.prompt.system.microphone.off", value: "Microphone is turned off for DuckDuckGo in System Settings.", comment: "Permission prompt message shown after allowing a site when microphone access is off in macOS System Settings")
-    static let websitePermissionsPromptSystemLocationRequired = NSLocalizedString("permission.prompt.system.location.required", value: "DuckDuckGo needs your system's permission to share your location with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for location access yet")
-    static let websitePermissionsPromptSystemNotificationsRequired = NSLocalizedString("permission.prompt.system.notifications.required", value: "DuckDuckGo needs your system's permission to show notifications from sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for notification access yet")
-    static let websitePermissionsPromptSystemLocationOff = NSLocalizedString("permission.prompt.system.location.off", value: "Location is turned off for DuckDuckGo in System Settings.", comment: "Permission prompt message shown after allowing a site when location access is off in macOS System Settings")
-    static let websitePermissionsPromptSystemNotificationsOff = NSLocalizedString("permission.prompt.system.notifications.off", value: "Notifications are turned off for DuckDuckGo in System Settings.", comment: "Permission prompt message shown after allowing a site when notifications are off in macOS System Settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemCameraRequired = NSLocalizedString("permission.prompt.system.camera.required", value: "Big Louie needs your system's permission to share your camera with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for camera access yet")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemMicrophoneRequired = NSLocalizedString("permission.prompt.system.microphone.required", value: "Big Louie needs your system's permission to share your microphone with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for microphone access yet")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemCameraAndMicrophoneRequired = NSLocalizedString("permission.prompt.system.camera-and-microphone.required", value: "Big Louie needs your system's permission to share your camera and microphone with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for camera or microphone access yet")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemCameraOff = NSLocalizedString("permission.prompt.system.camera.off", value: "Camera is turned off for Big Louie Browser in System Settings.", comment: "Permission prompt message shown after allowing a site when camera access is off in macOS System Settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemMicrophoneOff = NSLocalizedString("permission.prompt.system.microphone.off", value: "Microphone is turned off for Big Louie Browser in System Settings.", comment: "Permission prompt message shown after allowing a site when microphone access is off in macOS System Settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemLocationRequired = NSLocalizedString("permission.prompt.system.location.required", value: "Big Louie needs your system's permission to share your location with sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for location access yet")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemNotificationsRequired = NSLocalizedString("permission.prompt.system.notifications.required", value: "Big Louie needs your system's permission to show notifications from sites.", comment: "Permission prompt message shown after allowing a site when macOS hasn't asked for notification access yet")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemLocationOff = NSLocalizedString("permission.prompt.system.location.off", value: "Location is turned off for Big Louie Browser in System Settings.", comment: "Permission prompt message shown after allowing a site when location access is off in macOS System Settings")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let websitePermissionsPromptSystemNotificationsOff = NSLocalizedString("permission.prompt.system.notifications.off", value: "Notifications are turned off for Big Louie Browser in System Settings.", comment: "Permission prompt message shown after allowing a site when notifications are off in macOS System Settings")
     static let websitePermissionsPromptRequestSystemPermission = NSLocalizedString("permission.prompt.system.request", value: "Request Permission", comment: "Permission prompt button that shows the macOS permission prompt")
     static let websitePermissionsPromptWaitingForSystemPermission = NSLocalizedString("permission.prompt.system.waiting", value: "Waiting for request…", comment: "Disabled permission prompt button shown while the macOS permission prompt is open")
     static let websitePermissionsPromptOpenSystemSettings = NSLocalizedString("permission.prompt.system.open-settings", value: "Open Settings", comment: "Permission prompt button that opens macOS System Settings")
     static let webTrackingProtection = NSLocalizedString("preferences.web-tracking-protection", value: "Web Tracking Protection", comment: "Title of the option to show the Web Tracking Protection preferences")
     static let threatProtection = NSLocalizedString("preferences.threat-protection", value: "Threat Protection", comment: "Title of the option to show the Threat Protection preferences")
-    static let threatProtectionCaption = NSLocalizedString("preferences.threat-protection.caption", value: "DuckDuckGo's enhanced protections stop common threats while keeping your connection secure.", comment: "Caption of the option to show the Threat Protection preferences")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let threatProtectionCaption = NSLocalizedString("preferences.threat-protection.caption", value: "Big Louie's enhanced protections stop common threats while keeping your connection secure.", comment: "Caption of the option to show the Threat Protection preferences")
     static let scamBlockerTitle = NSLocalizedString("preferences.scam-blocker.title", value: "Scam Blocker", comment: "Title of the section of a setting page that shows Scam Blocking preferences (weather warning in case of scam sites)")
     static let scamBlockerToggleLabel = NSLocalizedString("preferences.scam-blocker.toggle-label", value: "Warn on sites flagged for scams, phishing, or malware", comment: "Label for toggle that enables or disables scam, phishing, and malware site warnings")
     static let scamBlockerToggleCaption = NSLocalizedString("preferences.scam-blocker.toggle-caption", value: "Disabling this feature can put your personal information at risk.", comment: "Caption explaining the risk of disabling scam blocker protection")
@@ -1874,7 +1900,8 @@ struct UserText {
     static let youTubeAdBlocking = NSLocalizedString("preferences.youtube-ad-blocking", value: "Ad Blocking", comment: "Title of the option to show the Ad Blocking preferences")
     static let adBlockingDescription = NSLocalizedString("preferences.ad-blocking.description", value: "Blocks invasive trackers before they load, effectively eliminating ads that rely on tracking.", comment: "Description of the Ad Blocking feature in preferences")
     static let adBlockingYouTubeSectionHeader = NSLocalizedString("preferences.ad-blocking.youtube-section-header", value: "YouTube Ad Blocking", comment: "Section header for YouTube-specific ad blocking settings")
-    static let youTubeAdBlockingExplanation = NSLocalizedString("preferences.youtube-ad-blocking.explanation", value: "DuckDuckGo blocks video ads on YouTube, so you can watch videos without interruption.", comment: "Explanation of the YouTube Ad Blocking feature")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let youTubeAdBlockingExplanation = NSLocalizedString("preferences.youtube-ad-blocking.explanation", value: "Big Louie blocks video ads on YouTube, so you can watch videos without interruption.", comment: "Explanation of the YouTube Ad Blocking feature")
     static let youTubeAdBlockingToggle = NSLocalizedString("preferences.youtube-ad-blocking.toggle", value: "Block ads on YouTube", comment: "Toggle label for enabling YouTube ad blocking")
     static let youTubeAdBlockingDisabledUntilRelaunch = NSLocalizedString("preferences.youtube-ad-blocking.disabled-until-relaunch", value: "Disabled until relaunch.", comment: "Sub-line shown below the YouTube Ad Blocking toggle when the user has temporarily disabled ad blocking for the current app session")
     static let youTubeAdBlockUnavailableTitle = NSLocalizedString("preferences.youtube-ad-blocking.unavailable.title", value: "YouTube Ad Blocking Unavailable", comment: "Title of the message shown when YouTube Ad Blocking is currently unavailable due to remote changes")
@@ -1898,18 +1925,26 @@ struct UserText {
     static let downloads = NSLocalizedString("preferences.downloads", value: "Downloads", comment: "Title of the downloads browser preferences")
     static let support = NSLocalizedString("preferences.support", value: "Support", comment: "Open support page")
 
-    static let isDefaultBrowser = NSLocalizedString("preferences.default-browser.active", value: "DuckDuckGo is your default browser", comment: "Indicate that the browser is the default")
-    static let isNotDefaultBrowser = NSLocalizedString("preferences.default-browser.inactive", value: "DuckDuckGo is not your default browser.", comment: "Indicate that the browser is not the default")
-    static let makeDefaultBrowser = NSLocalizedString("preferences.default-browser.button.make-default", value: "Make DuckDuckGo Default…", comment: "represents a prompt message asking the user to make DuckDuckGo their default browser.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let isDefaultBrowser = NSLocalizedString("preferences.default-browser.active", value: "Big Louie is your default browser", comment: "Indicate that the browser is the default")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let isNotDefaultBrowser = NSLocalizedString("preferences.default-browser.inactive", value: "Big Louie is not your default browser.", comment: "Indicate that the browser is not the default")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let makeDefaultBrowser = NSLocalizedString("preferences.default-browser.button.make-default", value: "Make Big Louie Default…", comment: "represents a prompt message asking the user to make DuckDuckGo their default browser.")
     static let shortcuts = NSLocalizedString("preferences.shortcuts", value: "Shortcuts", comment: "Name of the preferences section related to shortcuts")
-    static let isAddedToDock = NSLocalizedString("preferences.is-added-to-dock", value: "DuckDuckGo is added to the Dock.", comment: "Indicates that the browser is added to the macOS system Dock")
-    static let isNotAddedToDock = NSLocalizedString("preferences.not-added-to-dock", value: "DuckDuckGo is not added to the Dock.", comment: "Indicate that the browser is not added to macOS system Dock")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let isAddedToDock = NSLocalizedString("preferences.is-added-to-dock", value: "Big Louie is added to the Dock.", comment: "Indicates that the browser is added to the macOS system Dock")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let isNotAddedToDock = NSLocalizedString("preferences.not-added-to-dock", value: "Big Louie is not added to the Dock.", comment: "Indicate that the browser is not added to macOS system Dock")
     static let addToDock = NSLocalizedString("preferences.add-to-dock", value: "Add to Dock", comment: "Action button to add the app to the Dock")
-    static let addDuckDuckGoToDock = NSLocalizedString("preferences.add-DuckDuckGo-to-dock", value: "Add DuckDuckGo To Dock", comment: "Action button to add the app to the Dock")
-    static let addToDockInstructions = NSLocalizedString("preferences.add-to-dock.instructions", value: "Get quick access to protected browsing. Add DuckDuckGo to your Dock.", comment: "Instructions for adding the app to the Dock")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let addDuckDuckGoToDock = NSLocalizedString("preferences.add-DuckDuckGo-to-dock", value: "Add Big Louie To Dock", comment: "Action button to add the app to the Dock")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let addToDockInstructions = NSLocalizedString("preferences.add-to-dock.instructions", value: "Get quick access to protected browsing. Add Big Louie to your Dock.", comment: "Instructions for adding the app to the Dock")
     static var addToDockInstructionsCaption: String {
+        // FORK(seven): names Big Louie, not DuckDuckGo
         NSLocalizedString("preferences.add-to-dock.instructions-caption.markdown",
-                          value: "Hold control and click the DuckDuckGo icon, then choose **Options > Keep in Dock**.",
+                          value: "Hold control and click the Big Louie Browser icon, then choose **Options > Keep in Dock**.",
                           comment: "Instructions for adding the app to the Dock. Contains markdown for bold text.")
     }
     static let addToDockShowMeHow = NSLocalizedString("preferences.add-to-dock.show-me-how", value: "Show Me How", comment: "Opens a short video demonstrating how to add the app to the Dock")
@@ -2004,7 +2039,8 @@ struct UserText {
     // FORK(seven): the About menu item and pane title use the short name, Big Louie
     static let aboutDuckDuckGo = NSLocalizedString("preferences.about.about-duckduckgo", value: "About Big Louie", comment: "About screen")
     static let duckduckgoTagline = NSLocalizedString("preferences.about.duckduckgo-tagline-new", value: "Protection. Privacy. Peace of Mind.", comment: "About screen")
-    static let setAsDefaultBrowser = NSLocalizedString("preferences.set-as-default", value: "Set DuckDuckGo As Default Browser", comment: "Menu option to set the browser as default")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let setAsDefaultBrowser = NSLocalizedString("preferences.set-as-default", value: "Set Big Louie As Default Browser", comment: "Menu option to set the browser as default")
 
     // MARK: - macOS Version is unsupported
 
@@ -2054,8 +2090,9 @@ struct UserText {
     // MARK: - Login Import & Export
 
     static func importBrowserDataAccessPanelMessage(for source: DataImport.Source) -> String {
+        // FORK(seven): names Big Louie, not DuckDuckGo
         let localized = NSLocalizedString("import.access-panel.message",
-                                          value: "Grant access to the %1$@ data folder to allow DuckDuckGo to import your data",
+                                          value: "Grant access to the %1$@ data folder to allow Big Louie to import your data",
                                           comment: "Access Panel that grants permissions to import data from another browser")
         return String(format: localized, source.importSourceName)
     }
@@ -2063,8 +2100,9 @@ struct UserText {
     static let importBrowserDataAccessPanelPrompt = NSLocalizedString("import.access-panel.prompt", value: "Grant Access", comment: "Confirmation button in the folder picker used to grant DuckDuckGo access to another browser's data folder")
 
     static func importBrowserDataRequestAccessTitle(for source: DataImport.Source) -> String {
+        // FORK(seven): names Big Louie, not DuckDuckGo
         let localized = NSLocalizedString("import.request-access.title",
-                                          value: "DuckDuckGo needs access to your %1$@ data to finish importing.",
+                                          value: "Big Louie needs access to your %1$@ data to finish importing.",
                                           comment: "Title of the screen asking the user to grant DuckDuckGo access to another browser's data folder (%1$@ is the browser name)")
         return String(format: localized, source.importSourceName)
     }
@@ -2084,8 +2122,9 @@ struct UserText {
     }
 
     static func importBrowserDataRequestAccessDeniedTitle(for source: DataImport.Source) -> String {
+        // FORK(seven): names Big Louie, not DuckDuckGo
         let localized = NSLocalizedString("import.request-access-denied.title",
-                                          value: "Want to try again? DuckDuckGo needs access to your %1$@ data to finish importing.",
+                                          value: "Want to try again? Big Louie needs access to your %1$@ data to finish importing.",
                                           comment: "Title of the screen shown after the user declined to grant DuckDuckGo access to another browser's data folder, asking them to try again (%1$@ is the browser name)")
         return String(format: localized, source.importSourceName)
     }
@@ -2093,8 +2132,9 @@ struct UserText {
     static let importBrowserDataRequestAccessDeniedCancelTitle = NSLocalizedString("import.request-access-denied.cancel.title", value: "Cancel", comment: "Button that aborts the data import flow and closes the import dialog")
 
     static func importBrowserDataRequestAccessErrorTitle(for source: DataImport.Source) -> String {
+        // FORK(seven): names Big Louie, not DuckDuckGo
         let localized = NSLocalizedString("import.request-access-error.title",
-                                          value: "Something went wrong. DuckDuckGo can’t access your %1$@ Data folder.",
+                                          value: "Something went wrong. Big Louie can’t access your %1$@ Data folder.",
                                           comment: "Title of the screen shown when DuckDuckGo still can't read the browser data folder after the user picked one, asking them to try again (%1$@ is the browser name)")
         return String(format: localized, source.importSourceName)
     }
@@ -2134,7 +2174,8 @@ struct UserText {
     static let importTypeSelectionTitlePasswordsAndHistory = NSLocalizedString("import.type-selection.title.passwords-and-history", value: "Import Passwords and History", comment: "Title text for the button to select the type of data to import when passwords and history are selected")
     static let importTypeSelectionTitleHistory = NSLocalizedString("import.type-selection.title.history", value: "Import History", comment: "Title text for the button to select the type of data to import when history selected")
 
-    static let importChromeAllowKeychainIntructions = NSLocalizedString("import.chrome.allow-keychain.instructions", value: "Enter your device password and click **Allow** to complete the import. DuckDuckGo won't see your password.", comment: "Instructions shown to the user when Chrome needs to access their Keychain. Contains markdown for bold text.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let importChromeAllowKeychainIntructions = NSLocalizedString("import.chrome.allow-keychain.instructions", value: "Enter your device password and click **Allow** to complete the import. Big Louie won't see your password.", comment: "Instructions shown to the user when Chrome needs to access their Keychain. Contains markdown for bold text.")
     static let importChromeAllowButtonTitle = NSLocalizedString("import.chrome.allow-keychain.allow.button.title", value: "Allow", comment: "Button title of example dialog demonstrating to the user what to click when the system needs to access their Keychain.")
 
     static let importLoginsCSV = NSLocalizedString("import.logins.csv.title", value: "CSV Passwords File (for other browsers)", comment: "Title text for the CSV importer")
@@ -2145,8 +2186,10 @@ struct UserText {
     static let importDragAndDropFile = NSLocalizedString("import.drag-and-drop-file", value: "Drop your file here", comment: "Drag-and-drop instruction for importing a file")
 
     static let importLoginsPasswords = NSLocalizedString("import.logins.passwords", value: "Passwords", comment: "Title text for the Passwords import option")
-    static let importLoginsPasswordsExplainer = NSLocalizedString("import.logins.passwords.explainer2", value: "Passwords are encrypted. Nobody but you can see your passwords, not even us. Find Passwords in DuckDuckGo Settings > Passwords & Autofill.", comment: "Explanatory text for the Passwords import option to alleviate security concerns and explain usage.")
-    static let importLoginsPasswordsExplainerAutolockOff = NSLocalizedString("import.logins.passwords.explainer.autolock.off", value: "Passwords are encrypted. We recommend setting up Auto-lock to keep your passwords even more secure. Set it up in DuckDuckGo Settings > Passwords & Autofill.", comment: "Explanatory text for the Passwords import option to alleviate security concerns and explain usage when autolock is disabled")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let importLoginsPasswordsExplainer = NSLocalizedString("import.logins.passwords.explainer2", value: "Passwords are encrypted. Nobody but you can see your passwords, not even us. Find Passwords in Big Louie Settings > Passwords & Autofill.", comment: "Explanatory text for the Passwords import option to alleviate security concerns and explain usage.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let importLoginsPasswordsExplainerAutolockOff = NSLocalizedString("import.logins.passwords.explainer.autolock.off", value: "Passwords are encrypted. We recommend setting up Auto-lock to keep your passwords even more secure. Set it up in Big Louie Settings > Passwords & Autofill.", comment: "Explanatory text for the Passwords import option to alleviate security concerns and explain usage when autolock is disabled")
     static let importLoginsPasswordsExplainerEncrypted = NSLocalizedString("import.logins.passwords.explainer.encrypted", value: "Encrypted", comment: "Explanatory label stating that the passwords are encrypted")
 
     static let importCreditCards = NSLocalizedString("import.credit-cards", value: "Credit Cards", comment: "Title text for the Credit Card import option")
@@ -2171,8 +2214,9 @@ struct UserText {
     }
 
     static func dataImportRequiresPasswordBody(_ source: DataImport.Source) -> String {
+        // FORK(seven): names Big Louie, not DuckDuckGo
         let localized = NSLocalizedString("import.data.requires-password.body",
-                                          value: "DuckDuckGo won't save or share your %1$@ Primary Password, but DuckDuckGo needs it to access and import passwords from %1$@.",
+                                          value: "Big Louie won't save or share your %1$@ Primary Password, but Big Louie needs it to access and import passwords from %1$@.",
                                           comment: "Alert body text when the data import needs a password")
         return String(format: localized, source.importSourceName)
     }
@@ -2181,7 +2225,8 @@ struct UserText {
     static let passwordEntryHelpTitle = NSLocalizedString("import.password.entry.help.title", value: "Want to try again? macOS needs your permission to finish importing.", comment: "Title for the password entry help screen")
     static let passwordEntryHelpInstructions = NSLocalizedString("import.password.entry.help.instructions", value: "Click **Show macOS Message** and select **Allow** when the macOS message appears.", comment: "Instructions for password entry help")
     static let passwordEntryHelpShowMacOSMessageButton = NSLocalizedString("import.password.entry.help.show.macos.message.button", value: "Show macOS Message", comment: "Button text to trigger the macOS keychain prompt")
-    static let passwordEntryHelpDialogExampleText = NSLocalizedString("import.password.entry.help.dialog.example.text", value: "DuckDuckGo wants to use your confidential information stored in your keychain.", comment: "Explanatory text shown on an example of a system prompt that asks for the user's password.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let passwordEntryHelpDialogExampleText = NSLocalizedString("import.password.entry.help.dialog.example.text", value: "Big Louie Browser wants to use your confidential information stored in your keychain.", comment: "Explanatory text shown on an example of a system prompt that asks for the user's password.")
 
     static let bookmarkImportSafariRequestPermissionButtonTitle = NSLocalizedString("import.bookmarks.safari.permission-button.title", value: "Select Safari Folder…", comment: "Text for the Safari data import permission button")
 
@@ -2322,12 +2367,14 @@ struct UserText {
     static let revealToolTip = NSLocalizedString("downloads.tooltip.reveal", value: "Show in Finder", comment: "Mouse-over tooltip for Show in Finder button")
 
     static let downloadsActiveAlertTitle = NSLocalizedString("downloads.active.alert.title", value: "A download is in progress.", comment: "Alert title when trying to quit application while files are being downloaded")
-    static let downloadsActiveAlertMessageFormat = NSLocalizedString("downloads.active.alert.message.format", value: "Are you sure you want to quit?\n\nDuckDuckGo is currently downloading “%@”%@. If you quit now, DuckDuckGo won‘t finish downloading %@.", comment: "Alert text format when trying to quit application while file “filename (%@)”[, and others (%@)] are being downloaded; If you quit now, DuckDuckGo won‘t finish downloading [this file|these files](%@).")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let downloadsActiveAlertMessageFormat = NSLocalizedString("downloads.active.alert.message.format", value: "Are you sure you want to quit?\n\nBig Louie is currently downloading “%@”%@. If you quit now, Big Louie won‘t finish downloading %@.", comment: "Alert text format when trying to quit application while file “filename (%@)”[, and others (%@)] are being downloaded; If you quit now, DuckDuckGo won‘t finish downloading [this file|these files](%@).")
     static let downloadsActiveAlertMessageAndOthers = NSLocalizedString("downloads.active.alert.message.and.others", value: ", and other files", comment: "Alert text format element for “, and other files”")
     static let downloadsActiveAlertMessageThisFile = NSLocalizedString("downloads.active.alert.message.this.file", value: "this file", comment: "Alert text format element for “DuckDuckGo won‘t finish downloading ->this file<-”")
     static let downloadsActiveAlertMessageTheseFiles = NSLocalizedString("downloads.active.alert.message.these.files", value: "these files", comment: "Alert text format element for “DuckDuckGo won‘t finish downloading ->these file<-”")
 
-    static let downloadsActiveInFireWindowAlertMessageFormat = NSLocalizedString("fire-window.downloads.active.alert.message.format", value: "Are you sure you want to close the Fire Window?\n\nDuckDuckGo is currently downloading “%@”%@. If you close the Fire Window, DuckDuckGo will delete %@.", comment: "Alert text format when trying to close a Fire Window while file “filename (%@)”[, and others (%@)] are being downloaded in it. If you close the Fire Window, DuckDuckGo will delete [this file|these files](%@).")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let downloadsActiveInFireWindowAlertMessageFormat = NSLocalizedString("fire-window.downloads.active.alert.message.format", value: "Are you sure you want to close the Fire Window?\n\nBig Louie is currently downloading “%@”%@. If you close the Fire Window, Big Louie will delete %@.", comment: "Alert text format when trying to close a Fire Window while file “filename (%@)”[, and others (%@)] are being downloaded in it. If you close the Fire Window, DuckDuckGo will delete [this file|these files](%@).")
 
     static let exportLoginsFailedMessage = NSLocalizedString("export.logins.failed.message", value: "Failed to Export Passwords", comment: "Alert title when exporting login data fails")
     static let exportLoginsFailedInformative = NSLocalizedString("export.logins.failed.informative", value: "Please check that no file exists at the location you selected.", comment: "Alert message when exporting login data fails")
@@ -2661,7 +2708,8 @@ struct UserText {
         return String(format: localized, domain)
     }
 
-    static let noAccessToDownloadsFolderHeader = NSLocalizedString("no.access.to.downloads.folder.header", value: "DuckDuckGo needs permission to access your Downloads folder", comment: "Header of the alert dialog warning the user they need to give the browser permission to access the Downloads folder")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let noAccessToDownloadsFolderHeader = NSLocalizedString("no.access.to.downloads.folder.header", value: "Big Louie needs permission to access your Downloads folder", comment: "Header of the alert dialog warning the user they need to give the browser permission to access the Downloads folder")
 
     private static let noAccessToDownloadsFolderLegacy = NSLocalizedString("no.access.to.downloads.folder.legacy", value: "Grant access in Security & Privacy preferences in System Settings.", comment: "Alert presented to user if the app doesn't have rights to access Downloads folder. This is used for macOS version 12 and below")
     private static let noAccessToDownloadsFolderModern = NSLocalizedString("no.access.to.downloads.folder.modern", value: "Grant access in Privacy & Security preferences in System Settings.", comment: "Alert presented to user if the app doesn't have rights to access Downloads folder. This is used for macOS version 13 and above")
@@ -2756,7 +2804,8 @@ struct UserText {
     static let manageFireproofSites = NSLocalizedString("fireproof.manage-sites", value: "Manage Fireproof Sites…", comment: "Fireproof settings button caption")
 
     static let autoClear = NSLocalizedString("auto.delete", value: "Automatically Delete Data", comment: "Header of a section in Settings. The setting configures deleting data automatically after quitting the app.")
-    static let automaticallyClearData = NSLocalizedString("automatically.clear.data", value: "Automatically delete tabs and browsing data when DuckDuckGo quits", comment: "Label after the checkbox in Settings which configures clearing data automatically after quitting the app.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let automaticallyClearData = NSLocalizedString("automatically.clear.data", value: "Automatically delete tabs and browsing data when Big Louie quits", comment: "Label after the checkbox in Settings which configures clearing data automatically after quitting the app.")
     static let autoClearAIChatHistory = NSLocalizedString("automatically.clear.chats", value: "Delete Duck.ai chat history when DuckDuckGo quits", comment: "Label after the checkbox in Settings which configures clearing Duck.ai chat history automatically after quitting the app.")
     static func warnBeforeQuit(_ clearChats: Bool) -> String {
         if clearChats {
@@ -2769,7 +2818,8 @@ struct UserText {
         if clearChats {
             return NSLocalizedString("warn.before.quit.clearChats.dialog.header", value: "Clear tabs, browsing data, and chats and quit DuckDuckGo?", comment: "A header of warning before clearing data and chats on the application termination.")
         } else {
-            return NSLocalizedString("warn.before.quit.dialog.header", value: "Clear tabs and browsing data and quit DuckDuckGo?", comment: "A header of warning before clearing data on the application termination.")
+            // FORK(seven): names Big Louie, not DuckDuckGo
+            return NSLocalizedString("warn.before.quit.dialog.header", value: "Clear tabs and browsing data and quit Big Louie?", comment: "A header of warning before clearing data on the application termination.")
         }
     }
     static let warnBeforeQuitDialogCheckboxMessage = NSLocalizedString("warn.before.quit.dialog.checkbox.message", value: "Warn me every time", comment: "A label after checkbox to configure the warning before clearing data on the application termination.")
@@ -2821,7 +2871,8 @@ struct UserText {
     static let downloadsOpenDownloadsFolder = NSLocalizedString("downloads.open-downloads-folder", value: "Open Downloads Folder", comment: "Button in the downloads manager that allows the user to open the downloads folder")
 
     // MARK: Updates
-    static let updateNewVersionAvailableMenuItem = NSLocalizedString("update.new.version.available.menu.item", value: "New version available - Update DuckDuckGo", comment: "Title of the menu item that informs user that a new update is available. Clicking on the menu item installs the update")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let updateNewVersionAvailableMenuItem = NSLocalizedString("update.new.version.available.menu.item", value: "New version available - Update Big Louie", comment: "Title of the menu item that informs user that a new update is available. Clicking on the menu item installs the update")
     static let updateAvailableMenuItemAppStore = NSLocalizedString("update.available.menu.item.app.store", value: "Update Available - Update in the App Store", comment: "Title of the menu item that informs user that a new update is available in the App Store. Clicking on the menu item takes the user to the App Store")
     static let updateReadyMenuItem = NSLocalizedString("update.ready.menu.item", value: "Update Ready - Restart to Update", comment: "Title of the menu item that informs user that a new update has been downloaded and the user should restart the app to update. Clicking on the menu item restarts the app")
     static let updateBannerRowReadyTitle = NSLocalizedString("update.banner.row.title", value: "Update ready", comment: "Title of the compact banner at the top of the browser menu that tells the user an update is ready to install")
@@ -2841,12 +2892,14 @@ struct UserText {
     static let downloadingUpdate = NSLocalizedString("settings.downloading.update", value: "Downloading update %@", comment: "Label informing users the app is currently downloading the update. This will contain a percentage")
     static let preparingUpdate = NSLocalizedString("settings.preparing.update", value: "Preparing update", comment: "Label informing users the app is preparing to update.")
     static let updateFailed = NSLocalizedString("settings.update.failed", value: "Update failed", comment: "Label informing users the app is unable to update.")
-    static let upToDate = NSLocalizedString("settings.up.to.date", value: "DuckDuckGo is up to date", comment: "Label informing users the app is currently up to date and no update is required.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let upToDate = NSLocalizedString("settings.up.to.date", value: "Big Louie is up to date", comment: "Label informing users the app is currently up to date and no update is required.")
     static let newerVersionAvailable = NSLocalizedString("settings.newer.version.available", value: "Newer version available", comment: "Label informing users the newer version of the app is available to install.")
     static let newerCriticalUpdateAvailable = NSLocalizedString("settings.newer.critical.update.available", value: "Critical update needed", comment: "Label informing users the critical update of the app is available to install.")
     static let lastChecked = NSLocalizedString("settings.last.checked", value: "Last checked", comment: "Label informing users what is the last time the app checked for the update.")
     static let restartToUpdate = NSLocalizedString("settings.restart.to.update", value: "Restart To Update", comment: "Button label triggering restart and update of the application.")
-    static let runUpdate = NSLocalizedString("settings.run.update", value: "Update DuckDuckGo", comment: "Button label triggering update of the application.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let runUpdate = NSLocalizedString("settings.run.update", value: "Update Big Louie", comment: "Button label triggering update of the application.")
     static let retryUpdate = NSLocalizedString("settings.retry.update", value: "Retry Update", comment: "Button label triggering a retry of the update.")
     static let browserUpdatedNotification = NSLocalizedString("notification.browser.updated", value: "Browser Updated", comment: "Notification informing user the app has been updated")
     static let browserDowngradedNotification = NSLocalizedString("notification.browser.downgraded", value: "Browser Downgraded", comment: "Notification informing user the app has been downgraded")
@@ -3079,7 +3132,8 @@ struct UserText {
                                           comment: "Part 2 of an alert asking users whether to share cookies: If you pick “Don’t Allow” some site features may not work as expected, but it will reduce tracking by [requestingdomain].")
         return String(format: localized, entity)
     }
-    static let storageAccessPromptLabel3 = NSLocalizedString("storage.access.prompt.label.3", value: "DuckDuckGo protections still apply either way.", comment: "Part 3 of an alert asking users whether to share cookies: DuckDuckGo protections still apply either way.")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let storageAccessPromptLabel3 = NSLocalizedString("storage.access.prompt.label.3", value: "Big Louie's protections still apply either way.", comment: "Part 3 of an alert asking users whether to share cookies: DuckDuckGo protections still apply either way.")
 
     // MARK - Win-back Campaign
     static let winBackCampaignModalTitle = NSLocalizedString("win-back.campaign.modal.title", value: "We want you back! Get 25% off.", comment: "Title of the modal dialog promoting the win-back campaign")

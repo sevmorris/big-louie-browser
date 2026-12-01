@@ -13640,7 +13640,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Sorry, but Sync & Backup is no longer available in this app version. Please update DuckDuckGo to the latest version to continue."
+            "value" : "Sorry, but Sync & Backup is no longer available in this app version. Please update Big Louie to the latest version to continue."
           }
         },
         "es" : {
@@ -14685,7 +14685,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo can auto-manage cookie pop-ups to maximize privacy and minimize cookies before you even see them."
+            "value" : "Big Louie can auto-manage cookie pop-ups to maximize privacy and minimize cookies before you even see them."
           }
         },
         "es" : {
@@ -17625,7 +17625,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo built-in password manager"
+            "value" : "Big Louie built-in password manager"
           }
         },
         "es" : {
@@ -18705,7 +18705,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Automatically delete tabs and browsing data when DuckDuckGo quits"
+            "value" : "Automatically delete tabs and browsing data when Big Louie quits"
           }
         },
         "es" : {
@@ -36036,7 +36036,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Are you sure you want to quit?\n\nDuckDuckGo is currently downloading “%1$@”%2$@. If you quit now, DuckDuckGo won‘t finish downloading %3$@."
+            "value" : "Are you sure you want to quit?\n\nBig Louie is currently downloading “%1$@”%2$@. If you quit now, Big Louie won‘t finish downloading %3$@."
           }
         },
         "es" : {
@@ -49851,7 +49851,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Are you sure you want to close the Fire Window?\n\nDuckDuckGo is currently downloading “%1$@”%2$@. If you close the Fire Window, DuckDuckGo will delete %3$@."
+            "value" : "Are you sure you want to close the Fire Window?\n\nBig Louie is currently downloading “%1$@”%2$@. If you close the Fire Window, Big Louie will delete %3$@."
           }
         },
         "es" : {
@@ -61576,7 +61576,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Grant access to the %1$@ data folder to allow DuckDuckGo to import your data"
+            "value" : "Grant access to the %1$@ data folder to allow Big Louie to import your data"
           }
         },
         "es" : {
@@ -62776,7 +62776,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Enter your device password and click **Allow** to complete the import. DuckDuckGo won't see your password."
+            "value" : "Enter your device password and click **Allow** to complete the import. Big Louie won't see your password."
           }
         },
         "es" : {
@@ -64576,7 +64576,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo won't save or share your %1$@ Primary Password, but DuckDuckGo needs it to access and import passwords from %1$@."
+            "value" : "Big Louie won't save or share your %1$@ Primary Password, but Big Louie needs it to access and import passwords from %1$@."
           }
         },
         "es" : {
@@ -65956,7 +65956,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Passwords are encrypted. We recommend setting up Auto-lock to keep your passwords even more secure. Set it up in DuckDuckGo Settings > Passwords & Autofill."
+            "value" : "Passwords are encrypted. We recommend setting up Auto-lock to keep your passwords even more secure. Set it up in Big Louie Settings > Passwords & Autofill."
           }
         },
         "es" : {
@@ -66076,7 +66076,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Passwords are encrypted. Nobody but you can see your passwords, not even us. Find Passwords in DuckDuckGo Settings > Passwords & Autofill."
+            "value" : "Passwords are encrypted. Nobody but you can see your passwords, not even us. Find Passwords in Big Louie Settings > Passwords & Autofill."
           }
         },
         "es" : {
@@ -66196,7 +66196,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo wants to use your confidential information stored in your keychain."
+            "value" : "Big Louie Browser wants to use your confidential information stored in your keychain."
           }
         },
         "es" : {
@@ -66736,7 +66736,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Want to try again? DuckDuckGo needs access to your %1$@ data to finish importing."
+            "value" : "Want to try again? Big Louie needs access to your %1$@ data to finish importing."
           }
         },
         "es" : {
@@ -66976,7 +66976,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Something went wrong. DuckDuckGo can’t access your %1$@ Data folder."
+            "value" : "Something went wrong. Big Louie can’t access your %1$@ Data folder."
           }
         },
         "es" : {
@@ -67156,7 +67156,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs access to your %1$@ data to finish importing."
+            "value" : "Big Louie needs access to your %1$@ data to finish importing."
           }
         },
         "es" : {
@@ -77123,7 +77123,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs permission to access your Downloads folder"
+            "value" : "Big Louie needs permission to access your Downloads folder"
           }
         },
         "es" : {
@@ -80799,7 +80799,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo can’t load this page."
+            "value" : "Big Louie can’t load this page."
           }
         },
         "es" : {
@@ -82359,7 +82359,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "If your logins are saved in another browser, you can import them into DuckDuckGo."
+            "value" : "If your logins are saved in another browser, you can import them into Big Louie."
           }
         },
         "es" : {
@@ -84039,7 +84039,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo stops videos with sound from autoplaying on most sites. You can change settings for this site here, and for all sites in"
+            "value" : "Big Louie stops videos with sound from autoplaying on most sites. You can change settings for this site here, and for all sites in"
           }
         },
         "es" : {
@@ -84819,7 +84819,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "System Settings → Notifications → DuckDuckGo"
+            "value" : "System Settings → Notifications → Big Louie Browser"
           }
         },
         "es" : {
@@ -86960,7 +86960,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs your system's permission to share your camera and microphone with sites."
+            "value" : "Big Louie needs your system's permission to share your camera and microphone with sites."
           }
         },
         "es" : {
@@ -87020,7 +87020,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Camera is turned off for DuckDuckGo in System Settings."
+            "value" : "Camera is turned off for Big Louie Browser in System Settings."
           }
         },
         "es" : {
@@ -87080,7 +87080,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs your system's permission to share your camera with sites."
+            "value" : "Big Louie needs your system's permission to share your camera with sites."
           }
         },
         "es" : {
@@ -87140,7 +87140,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Location is turned off for DuckDuckGo in System Settings."
+            "value" : "Location is turned off for Big Louie Browser in System Settings."
           }
         },
         "es" : {
@@ -87200,7 +87200,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs your system's permission to share your location with sites."
+            "value" : "Big Louie needs your system's permission to share your location with sites."
           }
         },
         "es" : {
@@ -87260,7 +87260,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Microphone is turned off for DuckDuckGo in System Settings."
+            "value" : "Microphone is turned off for Big Louie Browser in System Settings."
           }
         },
         "es" : {
@@ -87320,7 +87320,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs your system's permission to share your microphone with sites."
+            "value" : "Big Louie needs your system's permission to share your microphone with sites."
           }
         },
         "es" : {
@@ -87380,7 +87380,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Notifications are turned off for DuckDuckGo in System Settings."
+            "value" : "Notifications are turned off for Big Louie Browser in System Settings."
           }
         },
         "es" : {
@@ -87440,7 +87440,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo needs your system's permission to show notifications from sites."
+            "value" : "Big Louie needs your system's permission to show notifications from sites."
           }
         },
         "es" : {
@@ -87740,7 +87740,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Restart the DuckDuckGo application"
+            "value" : "Restart Big Louie"
           }
         },
         "es" : {
@@ -99739,7 +99739,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Add DuckDuckGo To Dock"
+            "value" : "Add Big Louie To Dock"
           }
         },
         "es" : {
@@ -99859,7 +99859,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Get quick access to protected browsing. Add DuckDuckGo to your Dock."
+            "value" : "Get quick access to protected browsing. Add Big Louie to your Dock."
           }
         },
         "es" : {
@@ -99919,7 +99919,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Hold control and click the DuckDuckGo icon, then choose **Options > Keep in Dock**."
+            "value" : "Hold control and click the Big Louie Browser icon, then choose **Options > Keep in Dock**."
           }
         },
         "es" : {
@@ -101779,7 +101779,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo is your default browser"
+            "value" : "Big Louie is your default browser"
           }
         },
         "es" : {
@@ -101839,7 +101839,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Make DuckDuckGo Default…"
+            "value" : "Make Big Louie Default…"
           }
         },
         "es" : {
@@ -101899,7 +101899,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo is not your default browser."
+            "value" : "Big Louie is not your default browser."
           }
         },
         "es" : {
@@ -102439,7 +102439,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo is added to the Dock."
+            "value" : "Big Louie is added to the Dock."
           }
         },
         "es" : {
@@ -102559,7 +102559,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo is not added to the Dock."
+            "value" : "Big Louie is not added to the Dock."
           }
         },
         "es" : {
@@ -103339,7 +103339,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Set DuckDuckGo As Default Browser"
+            "value" : "Set Big Louie As Default Browser"
           }
         },
         "es" : {
@@ -104179,7 +104179,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo's enhanced protections stop common threats while keeping your connection secure."
+            "value" : "Big Louie's enhanced protections stop common threats while keeping your connection secure."
           }
         },
         "es" : {
@@ -105439,7 +105439,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo blocks video ads on YouTube, so you can watch videos without interruption."
+            "value" : "Big Louie blocks video ads on YouTube, so you can watch videos without interruption."
           }
         },
         "es" : {
@@ -114643,7 +114643,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Update DuckDuckGo"
+            "value" : "Update Big Louie"
           }
         },
         "es" : {
@@ -114703,7 +114703,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo is up to date"
+            "value" : "Big Louie is up to date"
           }
         },
         "es" : {
@@ -116677,7 +116677,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo protections still apply either way."
+            "value" : "Big Louie's protections still apply either way."
           }
         },
         "es" : {
@@ -124629,7 +124629,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "New version available - Update DuckDuckGo"
+            "value" : "New version available - Update Big Louie"
           }
         },
         "es" : {
@@ -130614,7 +130614,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Clear tabs and browsing data and quit DuckDuckGo?"
+            "value" : "Clear tabs and browsing data and quit Big Louie?"
           }
         },
         "es" : {
@@ -130674,7 +130674,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo automatically blocks hidden trackers as you browse the web."
+            "value" : "Big Louie automatically blocks hidden trackers as you browse the web."
           }
         },
         "es" : {
@@ -130734,7 +130734,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo automatically blocks hidden trackers as you browse the web."
+            "value" : "Big Louie automatically blocks hidden trackers as you browse the web."
           }
         },
         "es" : {
@@ -130854,7 +130854,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The DuckDuckGo browser provides tracking protections, which are always active."
+            "value" : "Big Louie provides tracking protections, which are always active."
           }
         },
         "es" : {
@@ -130914,7 +130914,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "You can access this extension from here. We've also turned off DuckDuckGo's built-in autofill."
+            "value" : "You can access this extension from here. We've also turned off Big Louie's built-in autofill."
           }
         },
         "es" : {
@@ -131094,7 +131094,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo's built-in autofill is turned off when password manager extensions are in use."
+            "value" : "Big Louie's built-in autofill is turned off when password manager extensions are in use."
           }
         },
         "es" : {
@@ -132954,7 +132954,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Change privacy settings, including replacing DuckDuckGo’s password manager"
+            "value" : "Change privacy settings, including replacing Big Louie’s password manager"
           }
         },
         "es" : {
@@ -133434,7 +133434,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Remove from DuckDuckGo"
+            "value" : "Remove from Big Louie"
           }
         },
         "es" : {
@@ -136854,7 +136854,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "This extension requires features that DuckDuckGo does not support."
+            "value" : "This extension requires features that Big Louie does not support."
           }
         },
         "es" : {

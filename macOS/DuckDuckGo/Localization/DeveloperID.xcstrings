@@ -8,7 +8,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die DuckDuckGo-App muss sich im Ordner Anwendungen befinden, damit einige Funktionen richtig funktionieren."
+            "value" : "Die Big Louie Browser-App muss sich im Ordner Anwendungen befinden, damit einige Funktionen richtig funktionieren."
           }
         },
         "en" : {
@@ -20,43 +20,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La aplicación DuckDuckGo debe estar en la carpeta Aplicaciones para que algunas características funcionen correctamente."
+            "value" : "La aplicación Big Louie Browser debe estar en la carpeta Aplicaciones para que algunas características funcionen correctamente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'application DuckDuckGo doit se trouver dans le dossier Applications pour que certaines fonctionnalités marchent correctement."
+            "value" : "L'application Big Louie Browser doit se trouver dans le dossier Applications pour que certaines fonctionnalités marchent correctement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Affinché alcune funzionalità funzionino correttamente, l'app DuckDuckGo deve essere nella cartella Applicazioni."
+            "value" : "Affinché alcune funzionalità funzionino correttamente, l'app Big Louie Browser deve essere nella cartella Applicazioni."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sommige functies in de DuckDuckGo-app werken alleen goed als de app in de map 'Applications' staat."
+            "value" : "Sommige functies in de Big Louie Browser-app werken alleen goed als de app in de map 'Applications' staat."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja DuckDuckGo musi znajdować się w folderze Aplikacje, aby zapewnić prawidłowe działanie określonych funkcji."
+            "value" : "Aplikacja Big Louie Browser musi znajdować się w folderze Aplikacje, aby zapewnić prawidłowe działanie określonych funkcji."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A aplicação DuckDuckGo tem de estar na pasta Aplicações para que algumas funcionalidades funcionem corretamente."
+            "value" : "A aplicação Big Louie Browser tem de estar na pasta Aplicações para que algumas funcionalidades funcionem corretamente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для нормальной работы некоторых функций нужно, чтобы приложение DuckDuckGo находилось в папке «Приложения»."
+            "value" : "Для нормальной работы некоторых функций нужно, чтобы приложение Big Louie Browser находилось в папке «Приложения»."
           }
         }
       }

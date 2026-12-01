@@ -478,7 +478,9 @@ final class PreferencesSidebarModel: ObservableObject {
 
     private func refreshSubscriptionStateAndSectionsIfNeeded() {
         Task { @MainActor in
-            let shouldHideSubscriptionPurchase = subscriptionManager.currentEnvironment.purchasePlatform == .appStore && subscriptionManager.hasAppStoreProductsAvailable == false
+            // FORK(seven): Big Louie never offers DuckDuckGo's subscription, so without one the Settings
+            // sidebar shows no subscription, VPN or Personal Information Removal panes.
+            let shouldHideSubscriptionPurchase = true || (subscriptionManager.currentEnvironment.purchasePlatform == .appStore && subscriptionManager.hasAppStoreProductsAvailable == false)
 
             var updatedState: PreferencesSidebarSubscriptionState
             if subscriptionManager.isUserAuthenticated {

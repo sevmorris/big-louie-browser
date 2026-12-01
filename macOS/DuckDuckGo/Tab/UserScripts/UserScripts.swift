@@ -335,6 +335,8 @@ final class UserScripts: UserScriptsProvider, ReleaseNotesUserScriptProvider {
             userScripts.append(specialPages)
         }
 
+        userScripts.append(ScwegHideReleaseNotesLogoUserScript()) // FORK(seven)
+
         var delegate: Subfeature
         let subscriptionManager = Application.appDelegate.subscriptionManager
         let stripePurchaseFlow = DefaultStripePurchaseFlow(subscriptionManager: subscriptionManager)
@@ -470,4 +472,24 @@ struct HomepageSearchModeSeedUserDefaultsPersistor: HomepageSearchModeSeedPersis
             }
         }
     }
+}
+
+// FORK(seven): the Release Notes page (content-scope-scripts' pages/release-notes, at
+// duck://release-notes) shows DuckDuckGo's horizontal logo. On that page only, one injected rule
+// hides it by its stable CSS class, DuckDuckGoLogo_logo, without patching the vendored bundle.
+// FORK.md's post-rebase checklist re-checks the class name after content-scope-scripts bumps.
+final class ScwegHideReleaseNotesLogoUserScript: NSObject, UserScript {
+    let source = """
+    (function () {
+        if (location.protocol !== 'duck:' || location.host !== 'release-notes') { return; }
+        var style = document.createElement('style');
+        style.textContent = '.DuckDuckGoLogo_logo { display: none !important; }';
+        (document.head || document.documentElement).appendChild(style);
+    })();
+    """
+    let injectionTime: WKUserScriptInjectionTime = .atDocumentStart
+    let forMainFrameOnly = true
+    let messageNames: [String] = []
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {}
 }

@@ -180,9 +180,16 @@ final class NetworkProtectionNavBarButtonModel: NSObject, ObservableObject {
             .store(in: &cancellables)
     }
 
+    // FORK(seven): Big Louie ships no VPN, so the toolbar never shows a VPN button or its upsell.
+    private static let showsVPNButton = false
+
     @MainActor
     func updateVisibility() {
         Task { @MainActor in
+            guard Self.showsVPNButton else { // FORK(seven)
+                showVPNButton = false
+                return
+            }
             guard !shouldShowUpsell else {
                 pinNetworkProtectionToNavBarIfNeverPinnedBefore()
                 showVPNButton = true

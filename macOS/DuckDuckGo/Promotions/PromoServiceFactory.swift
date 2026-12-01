@@ -58,6 +58,30 @@ struct PromoServiceFactory {
         )
     }
 
+    // FORK(seven): Big Louie's approved kill list (FORK.md). Promos the queue shows itself are
+    // dropped here; external promos (remote messages, Next Steps, Site not working?, the quit
+    // survey, the Fire-window subscription promo) show themselves and are switched off at source.
+    // Kept: session restore, update available, browser updated, cookie pop-ups blocked, sync
+    // favicons, Duck Player overlay, autofill import and the empty states.
+    static let scwegKilledPromoIDs: Set<String> = [
+        "declared-age",
+        "freemium-dbp-ntp-banner",
+        "autofill-toolbar-pinning",
+        "default-browser-and-dock-win-back-modal",
+        "default-browser-and-dock-popover",
+        "default-browser-and-dock-banner",
+        "default-browser-and-dock-inactive-modal",
+        "cookie-popup-protection-opt-in",
+        "bookmark-toolbar",
+        "autoplay-discoverability",
+        "vpn-upsell-toolbar-button",
+        "vpn-upsell-dot-badge",
+        "sync-setup-bookmarks",
+        "sync-setup-autofill",
+        "bookmarks-bar-sync",
+        "bookmark-added-sync"
+    ]
+
     @MainActor
     static func makeAllPromos(dependencies: PromoDependencies) -> [Promo] {
         let orderedPromos: [Promo?] = [
@@ -94,6 +118,7 @@ struct PromoServiceFactory {
             autofillEmptyStateImportSync(dependencies: dependencies)
         ]
         var promos = orderedPromos.compactMap { $0 }
+            .filter { !scwegKilledPromoIDs.contains($0.id) } // FORK(seven)
 
         if includeTestPromos {
             promos.append(contentsOf: testPromos)

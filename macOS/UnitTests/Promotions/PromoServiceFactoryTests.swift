@@ -150,7 +150,8 @@ final class PromoServiceFactoryTests: XCTestCase {
         XCTAssertNotNil(promo.delegate)
     }
 
-    func testDeclaredAgePromoHasTopPriority() async {
+    func testDeclaredAgePromoHasTopPriority() async throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie drops the declared-age promo (PromoServiceFactory.scwegKilledPromoIDs)")
         let promos = await PromoServiceFactory.makeAllPromos(dependencies: dependencies)
 
         XCTAssertEqual(promos.first?.id, "declared-age")

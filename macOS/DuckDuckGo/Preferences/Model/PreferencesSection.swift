@@ -28,6 +28,8 @@ struct PreferencesSection: Hashable, Identifiable {
     let id: PreferencesSectionIdentifier
     let panes: [PreferencePaneIdentifier]
 
+    private static let scwegShowsOtherPlatforms = false // FORK(seven)
+
     @MainActor
     static func defaultSections(includingDuckPlayer: Bool,
                                 includingSync: Bool,
@@ -78,7 +80,8 @@ struct PreferencesSection: Hashable, Identifiable {
 
         // App Store guidelines don't allow references to other platforms, so the Mac App Store build omits the otherPlatforms section.
         var otherPanes: [PreferencePaneIdentifier] = [.about]
-        if !NSApp.isSandboxed {
+        // FORK(seven): no "DuckDuckGo on Other Platforms" pane advertising DuckDuckGo's other apps
+        if !NSApp.isSandboxed, Self.scwegShowsOtherPlatforms {
             otherPanes.append(.otherPlatforms)
         }
 

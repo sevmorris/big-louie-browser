@@ -22,10 +22,14 @@ import PrivacyConfig
 
 extension ContentScopeFeatureToggles {
 
+    // FORK(seven): Big Louie doesn't offer DuckDuckGo's Email Protection: no Duck Address autofill
+    // in forms and no in-page sign-up, whatever the incontextSignup privacy-config feature says.
+    private static let scwegOffersEmailProtection = false
+
     static func supportedFeaturesOnMacOS(_ privacyConfig: PrivacyConfiguration) -> ContentScopeFeatureToggles {
         let autofillPrefs = AutofillPreferences()
-        return ContentScopeFeatureToggles(emailProtection: true,
-                                          emailProtectionIncontextSignup: privacyConfig.isEnabled(featureKey: .incontextSignup),
+        return ContentScopeFeatureToggles(emailProtection: Self.scwegOffersEmailProtection, // FORK(seven)
+                                          emailProtectionIncontextSignup: Self.scwegOffersEmailProtection && privacyConfig.isEnabled(featureKey: .incontextSignup),
                                           credentialsAutofill: autofillPrefs.isUsernamesAndPasswordsAutofillActive,
                                           identitiesAutofill: autofillPrefs.isAddressesAutofillActive,
                                           creditCardsAutofill: autofillPrefs.isPaymentMethodsAutofillActive,

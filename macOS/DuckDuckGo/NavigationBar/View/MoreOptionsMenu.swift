@@ -257,12 +257,13 @@ final class MoreOptionsMenu: NSMenu, NSMenuDelegate {
 
         addUtilityItems()
 
-        addItem(withTitle: UserText.emailOptionsMenuItem, action: nil, keyEquivalent: "")
+        let emailProtectionItem = addItem(withTitle: UserText.emailOptionsMenuItem, action: nil, keyEquivalent: "")
             .withImage(moreOptionsMenuIconsProvider.emailProtectionIcon, visibleOnMacOS27: true)
             .withSubmenu(EmailOptionsButtonSubMenu(tabCollectionViewModel: tabCollectionViewModel,
                                                    emailManager: emailManager,
                                                    subscriptionManager: subscriptionManager,
                                                    moreOptionsMenuIconsProvider: moreOptionsMenuIconsProvider))
+        emailProtectionItem.isHidden = true // FORK(seven): Big Louie doesn't offer DuckDuckGo's Email Protection
 
         addItem(NSMenuItem.separator())
 

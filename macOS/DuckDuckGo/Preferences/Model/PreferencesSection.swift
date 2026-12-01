@@ -39,7 +39,8 @@ struct PreferencesSection: Hashable, Identifiable {
                                 includingExtensions: Bool,
                                 subscriptionState: PreferencesSidebarSubscriptionState) -> [PreferencesSection] {
         var privacyPanes: [PreferencePaneIdentifier] = [
-            .defaultBrowser, .privateSearch, .webTrackingProtection, .threatProtection, .cookiePopupProtection, .emailProtection
+            .defaultBrowser, .privateSearch, .webTrackingProtection, .threatProtection, .cookiePopupProtection
+            // FORK(seven): no Email Protection pane; Big Louie doesn't offer DuckDuckGo's Email Protection
         ]
 
         if includingYouTubeAdBlocking {

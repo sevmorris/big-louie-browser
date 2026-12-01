@@ -25,8 +25,8 @@ possible. Settings go in `.xcconfig` files rather than the Xcode project.
 | **No telemetry** | PixelKit always runs in dry run (`AppDelegate.sendsNoPixels`), and its request handler refuses to send. Wide events default to mock requests (`WideEvent.swift`). `StatisticsLoader.requestInstallStatistics` never requests an ATB, so no retention request can be built. `CrashReporter.start` returns at once: no crash pixels, no consent prompt, no upload. |
 | **No AI** | `AIChatPreferencesStorage`'s `isAIFeaturesEnabled` is always false, and the setter is ignored. Every AI surface checks remote config *and* this switch, so remote config can't bring AI back. `FeatureFlag.scwegForcedOff` forces the 75 AI flags off, which also covers the surfaces that ignore the switch. The Duck.ai settings pane is gone. `embed_llama_framework.sh` no longer bundles llama.cpp (13 MB). On first launch, `AppDelegate.applySearchPageNoAIDefaultsOnce` sets DuckDuckGo search's Search Assist to never (`kbe=0`) and hides AI images (`kbj=1`). |
 | **No nudges** | `PromoServiceFactory.scwegKilledPromoIDs` removes 16 queued promos. Promos that show themselves are switched off at the source: remote messages (`RemoteMessagingClient`), "Site not working?" (`NavigationBarViewController`), the Fire-window subscription promo, the VPN toolbar button, and all but two New Tab Page Next Steps cards (`scwegKeptCards`). `scwegForcedOff` also holds 13 nudge flags (quit surveys, contextual onboarding, win-back and seasonal campaigns, declared age, free PIR, the cookie pop-up opt-in) plus `newSyncEntryPoints`. Onboarding is skipped (`MainWindowController.scwegSkipsOnboarding`). Subscription purchase, Send Feedback, What's New and the dashboard's report links are hidden. **Kept:** the update-available and browser-updated promos, session restore, the cookie pop-up animation, and the sync-favicons and autofill-import prompts. |
-| **No DuckDuckGo services that need an account or are its products** | Sync & Backup (`SyncFeatureFlags` is always `.unavailable`), Email Protection (`ContentScopeFeatureFlagging`, the Settings pane, the More Options item), Duck Player (`DuckPlayer.scwegHasDuckPlayer`, the Settings section) and the VPN/PIR helpers (not embedded; their XPC clients don't reconnect). |
-| **No DuckDuckGo branding of the browser** | New icon (`AppIcons/AppIcon.icon`, from `~/Projects/scweg-assets`), fixed so themes can't change it (`AppIconChanger.keepsBundleIcon`). Logo assets are replaced. About shows the attribution in place of the slogan and links. 58 browser-naming `UserText` strings say Big Louie, and so do the Info.plist names in all nine languages. Web pages: `scweg_patch_web_pages.py` renames strings in the New Tab, Release Notes and error pages at build time, and injected CSS hides the logos those pages draw inline. **Left alone on purpose:** the user agent, and wording that names DuckDuckGo's services (search, the privacy dashboard's text). **Not yet renamed:** about ten Bitwarden-integration strings in `UserText.swift` still call the browser DuckDuckGo ("After installing, return to DuckDuckGo…"). They show only while connecting Bitwarden. |
+| **No DuckDuckGo services that need an account or are its products** | Sync & Backup (`SyncFeatureFlags` is always `.unavailable`), Email Protection (`ContentScopeFeatureFlagging`, the Settings pane, the More Options item), Duck Player (`DuckPlayer.scwegHasDuckPlayer`, the Settings section), the VPN/PIR helpers (not embedded; their XPC clients don't reconnect) and the Bitwarden app integration (`PasswordManager.scwegOffersNativeBitwarden`). That one couldn't work: Bitwarden writes its connection file only into DuckDuckGo's folders, never Big Louie's. With it gone the built-in password manager is the only one, so Settings shows no choice; a Bitwarden choice saved by 1.219.0.1 reads as the built-in one. The Bitwarden browser extension (macOS 15.4+) is unaffected. |
+| **No DuckDuckGo branding of the browser** | New icon (`AppIcons/AppIcon.icon`, from `~/Projects/scweg-assets`), fixed so themes can't change it (`AppIconChanger.keepsBundleIcon`). Logo assets are replaced. About shows the attribution in place of the slogan and links. 58 browser-naming `UserText` strings say Big Louie, and so do the Info.plist names in all nine languages. Web pages: `scweg_patch_web_pages.py` renames strings in the New Tab, Release Notes and error pages at build time, and injected CSS hides the logos those pages draw inline. **Left alone on purpose:** the user agent, and wording that names DuckDuckGo's services (search, the privacy dashboard's text). The Bitwarden app integration's strings still say DuckDuckGo, but nothing shows them now that the integration is gone, and several quote Bitwarden's own setting, "Allow integration with DuckDuckGo". |
 | **Attribution in every build** | `NSHumanReadableCopyright` and the About pane say: "modified version of DuckDuckGo for Mac … Not affiliated with or endorsed by DuckDuckGo". Every DMG carries `LICENSE.md` and `ABOUT-BIG-LOUIE.txt`. |
 
 **Kept on purpose**, because these fetches make the protections work:
@@ -94,6 +94,7 @@ The command lists about 170 markers in about 65 files: `// FORK(seven): <why>` i
   - `YoutubePlayer/DuckPlayer.swift`
   - `Preferences/View/PreferencesYouTubeAdBlockingView.swift`
   - the VPN and PIR XPC clients (`VPNControllerXPCClient`, `DataBrokerProtectionIPCClient`)
+  - `Preferences/Model/AutofillPreferences.swift` and `AutofillPreferencesModel.swift` (Bitwarden app integration)
 - **Brand:**
   - `Common/Localizables/UserText.swift` (58 strings)
   - `Application/AppIconChanger.swift`
@@ -148,7 +149,7 @@ These come from the vendored `content-scope-scripts` package, pinned in
 
 ### Tests skipped because the behaviour is gone
 
-Each skip is an `XCTSkip("FORK(seven): …")` placed at the end of `setUp`, so `tearDown` still runs:
+Each skip is an `XCTSkip("FORK(seven): …")`, placed at the end of `setUp` so `tearDown` still runs, or at the top of a test that has no `setUp`:
 
 | Test class | Skipped |
 |---|---|
@@ -160,6 +161,8 @@ Each skip is an `XCTSkip("FORK(seven): …")` placed at the end of `setUp`, so `
 | `DuckPlayerTests` | 5 |
 | `NewTabPageAIChatShortcutSettingProviderTests` | 2 |
 | `PromoServiceFactoryTests` | 1 |
+| `AutofillPreferencesTests` | 2 |
+| `AutofillPreferencesModelTests` | 1 |
 
 ## Release procedure
 

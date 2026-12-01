@@ -29,6 +29,35 @@ final class SubscriptionPromoViewModelTests: XCTestCase {
     var subscriptionManager: SubscriptionManagerMock!
     var persistor: MockSubscriptionPromoPersisting!
 
+    // FORK(seven): Big Louie never shows the Fire window subscription promo (SubscriptionPromoViewModel.offersFireWindowPromo). These tests of that removed behaviour no longer apply.
+    private static let testsOfRemovedNudges: Set<String> = [
+        "testDismissHidesPromoAndSetsDismissedDate",
+        "testEachCallToUpdatePromoVisibilityIncrementsDisplayCount",
+        "testOnPromoButtonTappedKeepsPromoVisibleAndSetsDismissedDate",
+        "testWhenAllConditionsMet_ThenShowsPromo",
+        "testWhenAppStoreProductsAvailable_ThenShowsPromoAfterPublisher",
+        "testWhenDateProviderOverridesExpiredDisplayWindow_ThenResetsCount",
+        "testWhenDateProviderOverridesPastCooldown_ThenShowsPromo",
+        "testWhenDismissedAfterCooldown_ThenShowsPromo",
+        "testWhenDismissedOnFourthDisplay_DisplayLimitBlocks",
+        "testWhenDisplayCountBelowLimit_ThenShowsPromo",
+        "testWhenDisplayCountExceedsLimitButWindowExpired_ThenShowsPromo",
+        "testWhenDisplayWindowExpiredAfterDismiss_ThenShowsPromo",
+        "testWhenDisplayWindowExpires_ThenResetsCountAndStartsNewWindow",
+        "testWhenEligibleForFreeTrial_ThenSetsFlag",
+        "testWhenPlatformIsStripe_ThenPurchaseAlwaysEligible",
+        "testWhenPromoDismissed_ThenDelegateVisibilityUpdatedToFalse",
+        "testWhenPromoShows_ThenDelegateVisibilityUpdatedToTrue"
+    ]
+
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        let testName = name.split(separator: " ").last.map { String($0.dropLast()) } ?? name
+        if Self.testsOfRemovedNudges.contains(testName) {
+            throw XCTSkip("FORK(seven): removed in Big Louie")
+        }
+    }
+
     override func setUp() {
         super.setUp()
         subscriptionManager = SubscriptionManagerMock()

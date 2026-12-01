@@ -1,15 +1,18 @@
 {
   "images" : [
     {
-      "filename" : "HomePageLogo.pdf",
-      "idiom" : "universal"
+      "filename" : "BigLouie.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "BigLouie@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
     }
   ],
   "info" : {
     "author" : "xcode",
     "version" : 1
-  },
-  "properties" : {
-    "preserves-vector-representation" : true
   }
 }

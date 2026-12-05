@@ -290,8 +290,13 @@ Upstream adds features, promos and art all the time. After every rebase:
    three CSS selectors above still hide the logos and the report link.
 8. **Entitlements and the Xcode project:** no new entitlement the Developer ID profile doesn't
    grant, and no new embedded helper app or login item.
-9. **The release's test list:** `scripts/scweg-release/test-classes.txt` holds the test class
-   of every file with a `FORK(seven)` marker. Add the class for any newly tagged file, and fix
-   any upstream renamed: the release stops when a listed class runs no tests.
-10. **Release dry run:** `scripts/scweg-release.sh` runs the tests, then the brand gate, before
+9. **New iOS lockfiles:** the repository's Dependabot rule "iOS/ isn't built by the fork"
+   (Settings → Advanced Security → Dependabot rules) dismisses alerts for `iOS/` by exact path,
+   because GitHub's `manifest:` filter takes no wildcards. Compare
+   `git ls-files iOS | grep -E '(Gemfile\.lock|package-lock\.json|Package\.resolved)$'` with the
+   rule's list and add any new file, or its alerts come through.
+10. **The release's test list:** `scripts/scweg-release/test-classes.txt` holds the test class
+    of every file with a `FORK(seven)` marker. Add the class for any newly tagged file, and fix
+    any upstream renamed: the release stops when a listed class runs no tests.
+11. **Release dry run:** `scripts/scweg-release.sh` runs the tests, then the brand gate, before
     it notarizes anything, so a build that broke a fork change or lost its branding stops there.

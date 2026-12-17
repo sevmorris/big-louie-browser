@@ -2207,6 +2207,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor
     private func initializeUpdateController() {
         guard AppVersion.runType.allowsUpdates else { return }
+        // FORK(seven): the unit-test host is a real build that would check this fork's live feed,
+        // download the newest release and, with no notice delay, put its update item into menus
+        // the tests count. Tests that need an update controller build their own.
+        guard AppVersion.runType != .unitTests else { return }
 
         let buildType = StandardApplicationBuildType()
         let notificationPresenter = UpdateNotificationPromoBridge()

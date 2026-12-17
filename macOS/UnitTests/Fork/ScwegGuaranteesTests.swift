@@ -125,6 +125,11 @@ final class ScwegGuaranteesTests: XCTestCase {
         XCTAssertEqual(info["SUPublicEDKey"] as? String, "EQHf+RYCqhNecNUA5hTKg07L8BrV3MqqPFaeGec4kO8=")
     }
 
+    /// The update-available popover isn't held back by upstream's 48-hour prompt ramp.
+    func testUpdatePromptRampIsForcedOff() {
+        XCTAssertTrue(Self.isForcedOff(.moreProminentUpdates), "moreProminentUpdates should be forced off (FeatureFlag.scwegForcedOff)")
+    }
+
     // MARK: - Helpers
 
     private static func isForcedOff(_ flag: FeatureFlag) -> Bool {

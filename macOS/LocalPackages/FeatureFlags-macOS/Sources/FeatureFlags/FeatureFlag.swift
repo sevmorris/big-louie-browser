@@ -768,7 +768,8 @@ extension FeatureFlag: FeatureFlagDescribing {
     // is a visible decision; FORK.md's post-rebase checklist re-greps for them.
     static let scwegForcedOff: Set<FeatureFlag> = [
         // Nudges: quit survey, contextual onboarding and its Chrome-extension offer, win-back and
-        // seasonal campaigns, default-browser win-back, declared age, free PIR, cookie pop-up opt-in
+        // seasonal campaigns, default-browser win-back, declared age, free PIR, cookie pop-up opt-in,
+        // password manager extension promos
         .firstTimeQuitSurvey,
         .firstTimeQuitSurveySkipNonUserQuit,
         .websitesHistoryFirstTimeQuitSurvey,
@@ -782,6 +783,7 @@ extension FeatureFlag: FeatureFlagDescribing {
         .declaredAgeRangeSparkle,
         .freemiumDBP,
         .cookiePopupOptInDialog,
+        .passwordManagerExtensionPromos,
         // Sync & Backup entry points outside Settings (import window, bookmarks)
         .newSyncEntryPoints,
         // AI
@@ -790,7 +792,6 @@ extension FeatureFlag: FeatureFlagDescribing {
         .aiChatKeepSession,
         .aiChatSuggestions,
         .aiChatOmnibarTools,
-        .aiChatOnboardingToggleAffectsNtpAndDdg,
         .aiChatSync,
         .aiChatMultiplePageContexts,
         .aiChatPdfPageContext,
@@ -799,7 +800,6 @@ extension FeatureFlag: FeatureFlagDescribing {
         .aiChatPageContextAutoAttach,
         .aiChatOmnibarImageGeneration,
         .aiChatOmnibarWebSearch,
-        .aiChatOmnibarReasoningEffort,
         .aiChatOmnibarSubscriptionUpsell,
         .aiChatOmnibarVoiceChatAccess,
         .aiChatSidebarAttachMoreTabs,
@@ -823,22 +823,16 @@ extension FeatureFlag: FeatureFlagDescribing {
         .aiChatSidebarFloating,
         .aiChatChromeSidebar,
         .aiChatChromeMenuButton,
-        .aiChatChromeMenuChats,
         .aiChatMainMenuShortcut,
         .aiChatMoreOptionsMenuShortcut,
         .aiChatSidebarAboutSchemeNavigationFix,
-        .aiChatViewAllChatsNativeOmnibar,
         .aiChatNativeStorage,
         .aiChatNativeDataAccess,
         .aiChatHomepageChatSuggestions,
-        .aiChatCustomizeResponses,
         .aiChatNativeVoicePermissionFlow,
-        .aiChatSettingsLinkInAiFeatures,
-        .aiChatAttachmentPrivacyDisclosure,
         .aiChatUsageWarnings,
         .aiChatLauncherPromo,
         .aiChatNativeTermsOfService,
-        .aiChatDragPromptBar,
         .aiChatLocalModels,
         .aiChatBrowserTools,
         .aiChatBrowserToolListOpenTabs,
@@ -857,9 +851,14 @@ extension FeatureFlag: FeatureFlagDescribing {
         .aiChatLimitExtensionPromo,
         .aiChatNewChatDefaultModel,
         .aiChatOfferTranslationAndSummarize,
+        .aiChatPasteText,
+        .aiChatChipRedesign,
+        .aiChatPromptSuggestions,
+        .aiChatPageContextErrors,
+        .aiChatDefaultModelNudge,
+        .aiChatSelectionTools,
         .standaloneMigration,
         .onboardingSearchOrChat,
-        .sidebarSuggestedPrompts,
         .updatedCreateImage
     ]
 

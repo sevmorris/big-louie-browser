@@ -47,7 +47,7 @@ a real user base.
 git grep -n "FORK(seven)"
 ```
 
-The command lists about 195 markers in about 70 files: `// FORK(seven): <why>` in code,
+The command lists about 205 markers in about 72 files: `// FORK(seven): <why>` in code,
 `<!-- FORK(seven) -->` in plists, and `/* FORK(seven) */` in `project.pbxproj`. By area:
 
 - **Build settings:**
@@ -194,7 +194,10 @@ Each skip is an `XCTSkip("FORK(seven): …")`, placed at the end of `setUp` so `
    - runs the tests of what the fork changes: the classes in
      `scripts/scweg-release/test-classes.txt`, with the CI configuration, about four minutes on
      a cold build. It stops on a failure, or when a listed class runs no tests. Actions is off
-     here, so this is the only place the tests run. `--skip-tests` is for an emergency
+     here, so this is the only place the tests run. `--skip-tests` is for an emergency.
+     `PreferencesSidebarModelTests` can crash now and then at `PixelDataStore.swift:57` (an
+     upstream background task reaching the app database, which unit tests don't have); it
+     passes alone, so run the script again once before looking further (it did for 1.221.0.2)
    - archives and exports for Developer ID
    - runs the brand gate
    - notarizes and staples the app

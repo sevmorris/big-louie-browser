@@ -71,7 +71,9 @@ The command lists about 195 markers in about 70 files: `// FORK(seven): <why>` i
 - **Promo choke point:** `DuckDuckGo/Promotions/PromoServiceFactory.swift`.
 - **Updates:** `LocalPackages/AppUpdater/.../SparkleUpdateController.swift` (no delay before the
   update-available popover), with two upstream tests of that delay disabled in
-  `SparkleUpdateControllerPromptStageTests.swift`.
+  `SparkleUpdateControllerPromptStageTests.swift`. `AppDelegate.initializeUpdateController` starts
+  no updater in the unit-test host, which would otherwise download the live release and show its
+  update item in the menus the tests count.
 - **Telemetry:**
   - `Application/AppDelegate.swift`
   - `SharedPackages/WideEvent/.../WideEvent.swift`

@@ -59,6 +59,7 @@ final class ScwegGuaranteesTests: XCTestCase {
             .declaredAgeRange,
             .freemiumDBP,
             .cookiePopupOptInDialog,
+            .passwordManagerExtensionPromos,
             .newSyncEntryPoints,
             .onboardingSearchOrChat
         ]

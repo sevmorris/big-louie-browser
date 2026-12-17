@@ -79,7 +79,9 @@ struct PromoServiceFactory {
         "sync-setup-bookmarks",
         "sync-setup-autofill",
         "bookmarks-bar-sync",
-        "bookmark-added-sync"
+        "bookmark-added-sync",
+        "extensions-password-settings",
+        "extensions-import-flow"
     ]
 
     @MainActor

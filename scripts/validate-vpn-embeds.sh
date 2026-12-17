@@ -30,6 +30,14 @@ validate_bundle() {
 }
 
 variant=${1:-}
+# FORK(seven): Big Louie embeds no VPN login item (see project.pbxproj), so there is nothing
+# to validate on macOS.
+case "${variant}" in
+    macos|macos-app-store)
+        echo "VPN embed validation skipped (${variant}): Big Louie embeds no VPN"
+        exit 0
+        ;;
+esac
 case "${variant}" in
     ios)
         # Experimental deliberately does not embed PacketTunnelProvider.

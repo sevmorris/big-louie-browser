@@ -134,7 +134,8 @@ final class SparkleUpdateControllerPromptStageTests {
     }
 
     @available(iOS 16, macOS 13, *)
-    @Test("Turning the flag off while an update waits for its first prompt starts the notification delay", .timeLimit(.minutes(1)))
+    @Test("Turning the flag off while an update waits for its first prompt starts the notification delay", .timeLimit(.minutes(1)),
+          .disabled("FORK(seven): Big Louie has no notification delay (NotificationDelay.externalRegular is 0)"))
     func flagOffStartsNotificationDelay() {
         let controller = makeController()
         findUpdate(controller)
@@ -167,7 +168,8 @@ final class SparkleUpdateControllerPromptStageTests {
     }
 
     @available(iOS 16, macOS 13, *)
-    @Test("Turning the flag on cancels the notification delay until the first prompt", .timeLimit(.minutes(1)))
+    @Test("Turning the flag on cancels the notification delay until the first prompt", .timeLimit(.minutes(1)),
+          .disabled("FORK(seven): Big Louie has no notification delay (NotificationDelay.externalRegular is 0)"))
     func flagOnCancelsNotificationDelay() {
         featureFlagger.featuresStub[FeatureFlag.moreProminentUpdates.rawValue] = false
         let controller = makeController()

@@ -49,7 +49,8 @@ public final class SparkleUpdateController: NSObject, SparkleUpdateControlling {
     enum NotificationDelay {
         static let critical: TimeInterval = 0
         static let internalRegular: TimeInterval = .hours(2)
-        static let externalRegular: TimeInterval = .days(2)
+        // FORK(seven): Big Louie says an update is ready as soon as it has downloaded, not two days later.
+        static let externalRegular: TimeInterval = 0
 
         static func delay(for updateType: Update.UpdateType, isInternalUser: Bool) -> TimeInterval {
             if updateType == .critical {

@@ -33,7 +33,15 @@ final class FeedbackSender: FeedbackSenderImplementing {
 
     static let feedbackURL = URL.feedbackForm
 
+    // FORK(seven): Big Louie sends no feedback to DuckDuckGo. This request doesn't go through
+    // PixelKit, so it needs its own lock. The import window reads this too and offers no report.
+    static let sendsNoFeedback = true
+
     func sendFeedback(_ feedback: Feedback, completionHandler: (() -> Void)? = nil) {
+        guard !Self.sendsNoFeedback else { // FORK(seven)
+            completionHandler?()
+            return
+        }
 #if DEBUG
         Logger.general.debug("FeedbackSender: Skipping feedback submission in DEBUG build. Feedback: \(feedback)")
         completionHandler?()

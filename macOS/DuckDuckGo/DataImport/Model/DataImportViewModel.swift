@@ -910,7 +910,7 @@ extension DataImportViewModel {
             return summary.isEmpty ? nil : .skip
         case .summary(let summary):
             guard summary.values.filter({ !$0.isSuccess }).isEmpty else {
-                return .submit
+                return FeedbackSender.sendsNoFeedback ? nil : .submit // FORK(seven): no report to send, so only Done
             }
             // History isn't synced, so there's nothing to offer when it's all that was imported.
             guard summary.keys.contains(where: { $0 != .history }) else {

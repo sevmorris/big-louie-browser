@@ -26115,55 +26115,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importiere Lesezeichen aus einem anderen Browser oder synchronisiere sie auf DuckDuckGo auf all deinen Geräten."
+            "value" : "Importiere Lesezeichen aus einem anderen Browser."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Import bookmarks from another browser or sync them on DuckDuckGo across your devices."
+            "value" : "Import bookmarks from another browser."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importa marcadores de otro navegador o sincronízalos en DuckDuckGo en todos tus dispositivos."
+            "value" : "Importa marcadores de otro navegador."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importez des favoris depuis un autre navigateur ou synchronisez-les sur DuckDuckGo sur vos appareils."
+            "value" : "Importez des favoris depuis un autre navigateur."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importa i segnalibri da un altro browser o sincronizzali su DuckDuckGo su tutti i tuoi dispositivi."
+            "value" : "Importa i segnalibri da un altro browser."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importeer bladwijzers uit een andere browser of synchroniseer ze op DuckDuckGo op al je apparaten."
+            "value" : "Importeer bladwijzers uit een andere browser."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importuj zakładki z innej przeglądarki lub synchronizuj je w DuckDuckGo pomiędzy urządzeniami."
+            "value" : "Importuj zakładki z innej przeglądarki."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importa os teus marcadores de outro navegador ou sincroniza-os no DuckDuckGo nos teus dispositivos."
+            "value" : "Importa os teus marcadores de outro navegador."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закладки можно импортировать из другого браузера или синхронизировать в DuckDuckGo между разными устройствами."
+            "value" : "Закладки можно импортировать из другого браузера."
           }
         }
       }

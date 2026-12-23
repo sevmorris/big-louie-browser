@@ -6,7 +6,8 @@
 # deletes shows up at the next release instead of silently dropping out. After a rebase, and
 # whenever a FORK(seven) change lands in a file that has a test class, update this list.
 
-# The fork's promises as a whole: no AI, no crash reports, updates only from this fork
+# The fork's promises as a whole: no AI, no telemetry, no feedback or crash reports, updates only
+# from this fork
 ScwegGuaranteesTests
 
 # Autofill and the Bitwarden app integration
@@ -32,6 +33,11 @@ NetworkProtectionNavBarButtonModelTests
 NewTabPageAIChatShortcutSettingProviderTests
 PreferencesSidebarModelTests
 PreferencesSectionTests
+
+# No reports to DuckDuckGo: failed imports, the tab-crash page, YouTube ad blocking
+DataImportViewModelTests
+ErrorPageHTMLFactoryTests
+YouTubeAdBlockingPreferencesTests
 
 # Removed services and branding
 DuckPlayerTests

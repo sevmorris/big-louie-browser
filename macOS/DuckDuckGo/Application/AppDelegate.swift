@@ -1256,7 +1256,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notificationService = UserNotificationAuthorizationService()
 
         webCacheManager = WebCacheManager(fireproofDomains: fireproofDomains,
-                                          isOfflineGamesEnabled: { [featureFlagger] in featureFlagger.isFeatureOn(.offlineGames) })
+                                          // FORK(seven): the games are off, but 1.221.0.1 and 1.221.0.2 had them, so
+                                          // clearing data still erases the scores they saved
+                                          isOfflineGamesEnabled: { true })
 
         if featureFlagger.isFeatureOn(.aiChatNativeStorage),
            let appSupportURL = Self.duckAiNativeStorageBaseURL() {
@@ -2685,14 +2687,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // FORK(seven): Scweg sends no pixels. PixelKit always runs in dry run (it never calls the
     // request handler then), and the handler itself refuses to send as a second lock.
-    private static let sendsNoPixels = true
+    static let sendsNoPixels = true
 
     static func configurePixelKit(isInternalUser: Bool) {
         Self.setUpPixelKit(dryRun: sendsNoPixels || PixelKitConfig.isDryRun(isProductionBuild: BuildFlags.isProductionBuild),
                            isInternalUser: isInternalUser)
     }
 
-    private static func setUpPixelKit(dryRun: Bool, isInternalUser: Bool) {
+    // FORK(seven): not private, and takes its defaults, so ScwegGuaranteesTests can fire through the handler
+    static func setUpPixelKit(dryRun: Bool, isInternalUser: Bool, defaults: UserDefaults = .netP) {
         let source = NSApp.isSandboxed ? "browser-appstore" : "browser-dmg"
         let channel = StandardApplicationBuildType().channelName(isInternalUser: isInternalUser)
         let userAgent = UserAgent.duckDuckGoUserAgent()
@@ -2703,7 +2706,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                        session: "macos-browser",
                        channel: channel,
                        defaultHeaders: [:],
-                       defaults: UserDefaults.netP) { (pixelName: String, headers: [String: String], parameters: [String: String], _, _, onComplete: @escaping PixelKit.CompletionBlock) in
+                       defaults: defaults) { (pixelName: String, headers: [String: String], parameters: [String: String], _, _, onComplete: @escaping PixelKit.CompletionBlock) in
 
             guard !sendsNoPixels else { // FORK(seven): never send a pixel to DuckDuckGo
                 onComplete(true, nil)

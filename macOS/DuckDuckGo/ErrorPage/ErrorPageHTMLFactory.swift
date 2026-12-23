@@ -36,6 +36,10 @@ enum ErrorPageHTMLFactory {
 
 private extension ErrorPageHTMLFactory {
 
+    // FORK(seven): no "Send Feedback" link on the tab-crash page. It opens the broken-site form,
+    // whose report PixelKit drops (AppDelegate.sendsNoPixels).
+    static let scwegOffersCrashReport = false
+
     static func buildHTML(for error: WKError, header: String?, offersGames: Bool) -> String {
         switch error as NSError {
         case is MaliciousSiteError:
@@ -45,7 +49,7 @@ private extension ErrorPageHTMLFactory {
             return SpecialErrorPageHTMLTemplate.htmlFromTemplate
 
         default:
-            let configuration: ErrorPageHTMLConfiguration? = error.isWebContentProcessTerminated ? .reportBrokenSite : nil
+            let configuration: ErrorPageHTMLConfiguration? = scwegOffersCrashReport && error.isWebContentProcessTerminated ? .reportBrokenSite : nil
             let html = ErrorPageHTMLTemplate(error: WKError(_nsError: error as NSError),
                                              header: header ?? UserText.errorPageHeader,
                                              configuration: configuration)

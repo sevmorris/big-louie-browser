@@ -47,7 +47,7 @@ extension Preferences {
             } set: { newValue in
                 model.clearDisableUntilRelaunch()
                 let isTurningOn = newValue && !model.youTubeAdBlockingEnabled
-                let disclosureVisibleAtToggle = !model.isDisclosureHidden
+                let disclosureVisibleAtToggle = YouTubeAdBlockingPreferences.scwegShowsReportingDisclosures && !model.isDisclosureHidden // FORK(seven)
                 model.youTubeAdBlockingEnabled = newValue
                 if isTurningOn, disclosureVisibleAtToggle {
                     model.youTubeAnalyticsEnabled = true
@@ -187,7 +187,7 @@ extension Preferences {
                             .accessibilityIdentifier("Preferences.YouTubeAdBlocking.enabledToggle")
                     }
 
-                    if !model.isDisclosureHidden {
+                    if YouTubeAdBlockingPreferences.scwegShowsReportingDisclosures, !model.isDisclosureHidden { // FORK(seven)
                         VStack(alignment: .leading, spacing: 1) {
                             TextMenuItemCaption(UserText.youTubeAdBlockingToggleFooter)
                             TextButton(UserText.youTubeAdBlockingLearnMoreButton) {

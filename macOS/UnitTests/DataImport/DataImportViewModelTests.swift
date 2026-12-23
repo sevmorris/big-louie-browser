@@ -636,7 +636,8 @@ final class DataImportViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func testActionButton_submitForSummaryScreenWithErrors() {
+    func testActionButton_submitForSummaryScreenWithErrors() throws {
+        throw XCTSkip("FORK(seven): Big Louie sends no import report (FeedbackSender.sendsNoFeedback)")
         // GIVEN
         let summary: DataImportSummary = [.bookmarks: .failure(Failure(.bookmarks, .dataCorrupted))]
         model = DataImportViewModel(importSource: .chrome, screen: .summary(summary), syncFeatureVisibility: .hide)

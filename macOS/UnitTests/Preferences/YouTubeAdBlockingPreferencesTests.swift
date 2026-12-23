@@ -292,7 +292,18 @@ final class YouTubeAdBlockingPreferencesTests: XCTestCase {
         XCTAssertEqual(SegmentSkipPreferences(store: defaults).setting, .askToSkip, "The last mode is not remembered")
     }
 
-    func testCheckingTheBoxWhileTheDisclaimerIsShownGrantsConsentAndUncheckingWithdrawsIt() {
+    // FORK(seven): Big Louie reports nothing, so there is no disclaimer and no consent to grant
+    func testTurningSponsorSkippingOnGrantsNoConsent() {
+        sut = makeSegmentSkipSUT(flagOn: true)
+        sut.pinSegmentSkipDisclosure()
+        XCTAssertFalse(sut.isSegmentSkipDisclaimerVisible)
+
+        sut.segmentSkipEnabled = true
+        XCTAssertFalse(SegmentSkipPreferences(store: defaults).isAnalyticsGranted)
+    }
+
+    func testCheckingTheBoxWhileTheDisclaimerIsShownGrantsConsentAndUncheckingWithdrawsIt() throws {
+        throw XCTSkip("FORK(seven): Big Louie shows no disclaimer (YouTubeAdBlockingPreferences.scwegShowsReportingDisclosures)")
         sut = makeSegmentSkipSUT(flagOn: true)
         sut.pinSegmentSkipDisclosure()
         XCTAssertTrue(sut.isSegmentSkipDisclaimerVisible)

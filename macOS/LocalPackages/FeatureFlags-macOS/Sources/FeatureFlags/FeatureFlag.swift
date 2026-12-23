@@ -822,6 +822,9 @@ extension FeatureFlag: FeatureFlagDescribing {
         // dot. Off, the update-available popover shows as soon as the update has downloaded
         // (SparkleUpdateController.NotificationDelay.externalRegular).
         .moreProminentUpdates,
+        // Offline games: "Games from DuckDuckGo", with Dax on the no-connection page and in every
+        // game. Off, the page has no games link and duck://games serves nothing.
+        .offlineGames,
         // AI
         .aiChatPageContext,
         .aiChatSelectionContext,

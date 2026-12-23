@@ -135,6 +135,10 @@ final class YouTubeAdBlockViewModel: ObservableObject {
         }
     }
 
+    // FORK(seven): no "YouTube Ad Blocking not working?" banner. Its Send Report opens the
+    // broken-site form, whose report PixelKit drops (AppDelegate.sendsNoPixels).
+    static let scwegOffersBreakageReport = false
+
     @Published var showBreakageReportBanner: Bool = false
     @Published var backgroundColor: NSColor = .clear
 
@@ -204,7 +208,7 @@ final class YouTubeAdBlockViewModel: ObservableObject {
             // Show the breakage banner whenever the user has actively disabled ad blocking
             // (either persistently or just for this session) — iOS surfaces a breakage report
             // sheet in both cases too.
-            showBreakageReportBanner = !isEnabled
+            showBreakageReportBanner = Self.scwegOffersBreakageReport && !isEnabled // FORK(seven)
             // Re-enabling ad blocking is a terminal action for the popover — auto-dismiss so the
             // user gets immediate visual confirmation rather than having to click outside.
             if setting == .alwaysOn {

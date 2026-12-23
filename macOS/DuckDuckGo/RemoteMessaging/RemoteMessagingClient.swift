@@ -214,7 +214,7 @@ final class RemoteMessagingClient: RemoteMessagingProcessing {
      */
     // FORK(seven): Big Louie shows no remote messages (New Tab Page and tab-bar cards, surveys):
     // it never fetches or processes the remote messaging config, so none can arrive.
-    private static let showsNoRemoteMessages = true
+    static let showsNoRemoteMessages = true
 
     func startRefreshingRemoteMessages(force: Bool = false) {
         guard !Self.showsNoRemoteMessages, force || remoteMessagingAvailabilityProvider.isRemoteMessagingAvailable else {

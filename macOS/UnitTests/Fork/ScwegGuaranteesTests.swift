@@ -17,7 +17,7 @@
 //
 
 // FORK(seven): the promises Big Louie makes, checked from outside the patches that keep them:
-// no AI, no crash reports, updates only from this fork. Upstream has no such file, so a rebase
+// no AI, no telemetry, no feedback or crash reports, updates only from this fork. Upstream has no such file, so a rebase
 // never conflicts here, and a rebase that adds an AI flag or loses a patch fails this class.
 
 import AIChat
@@ -26,13 +26,38 @@ import Common
 import Crashes
 import CrashReportingShared
 import FeatureFlags_macOS
+import OHHTTPStubs
+import OHHTTPStubsSwift
 @_spi(Testing) import Persistence
 import PrivacyConfig
+import PrivacyConfigTestsUtils
+import WebKit
 import XCTest
+@testable import BrowserServicesKit
 @testable import CrashReporting
+@testable import DDGSync
 @testable import DuckDuckGo_Privacy_Browser
+@testable import PixelKit
+@testable import WideEvent
 
 final class ScwegGuaranteesTests: XCTestCase {
+
+    /// Holds this test's scratch defaults: a suite named by a path in here leaves nothing in
+    /// ~/Library/Preferences.
+    private var scratchFolder: URL!
+
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        scratchFolder = FileManager.default.temporaryDirectory.appendingPathComponent("scweg-guarantees-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: scratchFolder, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        HTTPStubs.removeAllStubs()
+        try FileManager.default.removeItem(at: scratchFolder)
+        scratchFolder = nil
+        try super.tearDownWithError()
+    }
 
     // MARK: - No AI
 
@@ -61,6 +86,7 @@ final class ScwegGuaranteesTests: XCTestCase {
             .cookiePopupOptInDialog,
             .passwordManagerExtensionPromos,
             .newSyncEntryPoints,
+            .offlineGames,
             .onboardingSearchOrChat
         ]
 
@@ -71,9 +97,7 @@ final class ScwegGuaranteesTests: XCTestCase {
 
     /// The AI master switch is off, ignores a stored "on" and can't be turned on.
     func testAIMasterSwitchStaysOff() {
-        let suiteName = "scweg-guarantees-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suiteName)!
-        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let defaults = scratchDefaults()
 
         defaults.set(true, forKey: "aichat.enabled")
         var storage = DefaultAIChatPreferencesStorage(userDefaults: defaults, notificationCenter: NotificationCenter())
@@ -86,6 +110,121 @@ final class ScwegGuaranteesTests: XCTestCase {
         let cancellable = storage.isAIFeaturesEnabledPublisher.sink { published.append($0) }
         cancellable.cancel()
         XCTAssertEqual(published, [false])
+    }
+
+    // MARK: - No telemetry
+
+    /// Even with PixelKit out of dry run, the app's request handler sends nothing. Dry run itself,
+    /// the first lock, is `sendsNoPixels`.
+    @MainActor
+    func testPixelsAreNeverSent() {
+        XCTAssertTrue(AppDelegate.sendsNoPixels)
+
+        let original = PixelKit.shared
+        defer {
+            if let original { PixelKit.setSharedForTesting(pixelKit: original) } else { PixelKit.tearDown() }
+        }
+        AppDelegate.setUpPixelKit(dryRun: false, isInternalUser: false, defaults: scratchDefaults())
+
+        let completed = expectation(description: "The pixel completed")
+        assertNoRequests {
+            PixelKit.fire(GeneralPixel.duckPlayerContingencySettingsDisplayed, frequency: .standard) { _, _ in completed.fulfill() }
+        }
+        wait(for: [completed], timeout: 5)
+    }
+
+    /// A wide event made the way the app makes them completes without a request.
+    func testWideEventsAreNeverSent() {
+        let wideEvent = WideEvent(storage: WideEventUserDefaultsStorage(userDefaults: scratchDefaults()),
+                                  failureEventMapping: nil,
+                                  featureFlagProvider: NoWideEventFlags())
+        let data = GuaranteeWideEventData()
+
+        assertNoRequests {
+            wideEvent.startFlow(data)
+            wideEvent.completeFlow(data, status: .success)
+        }
+    }
+
+    /// Loading statistics and searching ask for no install or retention ATB, and none is stored.
+    @MainActor
+    func testATBIsNeverRequested() {
+        let store = MockStatisticsStore()
+        let loader = StatisticsLoader(statisticsStore: store,
+                                      attributionPixelHandler: MockAttributionsPixelHandler(),
+                                      dockCustomization: DockCustomizerMock())
+
+        assertNoRequests {
+            loader.load()
+            loader.refreshRetentionAtbOnNavigation(isSearch: true, isDuckAI: false)
+            loader.refreshRetentionAtbOnNavigation(isSearch: false, isDuckAI: false)
+        }
+        XCTAssertNil(store.atb)
+    }
+
+    /// Nothing the app counts goes into a file DuckDuckGo's own app reads: installed side by side,
+    /// that app would send it.
+    func testTelemetryStoresAreNotSharedWithDuckDuckGo() {
+        for name in [WideEventUserDefaultsStorage.suiteName, AdClickAttributionCounterStore.suiteName, FailedCompilationsStore.suiteName] {
+            XCTAssertFalse(name.hasPrefix("com.duckduckgo."), "\(name) is shared with DuckDuckGo's app")
+        }
+    }
+
+    /// Remote messages (cards and surveys) are never fetched.
+    func testRemoteMessagesAreNeverFetched() {
+        XCTAssertTrue(RemoteMessagingClient.showsNoRemoteMessages)
+    }
+
+    // MARK: - No feedback or reports
+
+    /// Feedback isn't sent, but the caller still hears that it finished. Upstream sends none from a
+    /// DEBUG build, which this is, so the switch is checked too.
+    func testFeedbackIsNeverSent() {
+        XCTAssertTrue(FeedbackSender.sendsNoFeedback)
+
+        let completed = expectation(description: "Feedback completed")
+        assertNoRequests {
+            FeedbackSender().sendFeedback(Feedback(category: .other, comment: "test", appVersion: "1", osVersion: "1")) { completed.fulfill() }
+        }
+        wait(for: [completed], timeout: 1)
+    }
+
+    /// A failed import offers Done alone, not Submit Report.
+    @MainActor
+    func testFailedImportOffersNoReport() {
+        let error = DataImportViewModel.TestImportError(action: .bookmarks, errorType: .dataCorrupted)
+        let model = DataImportViewModel(importSource: .chrome, screen: .summary([.bookmarks: .failure(error)]), syncFeatureVisibility: .hide)
+
+        XCTAssertEqual(model.buttons, [.done])
+    }
+
+    /// The tab-crash page has no link to a report that would never be sent.
+    func testTabCrashPageOffersNoReport() {
+        let html = ErrorPageHTMLFactory.html(for: WKError(.webContentProcessTerminated), themeName: .default)
+
+        XCTAssertFalse(html.contains("window.configureErrorPageLink({"))
+        XCTAssertFalse(html.contains(URL.errorPageReportBrokenSite.absoluteString))
+    }
+
+    /// Nor does the YouTube ad blocking popover, and no setting says that errors are reported.
+    func testYouTubeAdBlockingOffersNoReport() {
+        XCTAssertFalse(YouTubeAdBlockViewModel.scwegOffersBreakageReport)
+        XCTAssertFalse(YouTubeAdBlockingPreferences.scwegShowsReportingDisclosures)
+    }
+
+    // MARK: - No DuckDuckGo account services
+
+    /// Sync stays unavailable, and Email Protection off, with every feature on in the config.
+    func testSyncAndEmailProtectionStayOff() {
+        let config = MockPrivacyConfiguration()
+        config.isFeatureEnabledCheck = { _, _ in true }
+        config.isSubfeatureEnabledCheck = { _, _ in true }
+
+        XCTAssertEqual(SyncFeatureFlags(privacyConfig: config), .unavailable)
+
+        let toggles = ContentScopeFeatureToggles.supportedFeaturesOnMacOS(config)
+        XCTAssertFalse(toggles.emailProtection)
+        XCTAssertFalse(toggles.emailProtectionIncontextSignup)
     }
 
     // MARK: - No crash reports
@@ -132,10 +271,57 @@ final class ScwegGuaranteesTests: XCTestCase {
 
     // MARK: - Helpers
 
+    private func scratchDefaults() -> UserDefaults {
+        UserDefaults(suiteName: scratchFolder.appendingPathComponent(UUID().uuidString).path)!
+    }
+
+    /// Runs `action` and fails if any request to a DuckDuckGo host starts within a second. The stub
+    /// answers such a request itself, so a failing test sends nothing either.
+    private func assertNoRequests(file: StaticString = #filePath, line: UInt = #line, _ action: () -> Void) {
+        let requested = expectation(description: "No request to DuckDuckGo")
+        requested.isInverted = true
+        requested.assertForOverFulfill = false
+        var urls: [URL] = []
+        let lock = NSLock()
+        stub(condition: { request in
+            guard let url = request.url, let host = url.host, host == "duckduckgo.com" || host.hasSuffix(".duckduckgo.com") else { return false }
+            lock.withLock { urls.append(url) }
+            requested.fulfill()
+            return true
+        }, response: { _ in
+            HTTPStubsResponse(data: Data(), statusCode: 200, headers: nil)
+        })
+
+        action()
+        wait(for: [requested], timeout: 1)
+        lock.withLock {
+            XCTAssertTrue(urls.isEmpty, "Requested \(urls)", file: file, line: line)
+        }
+    }
+
     private static func isForcedOff(_ flag: FeatureFlag) -> Bool {
         guard case .disabled = flag.source, case .disabled = flag.defaultValue else { return false }
         return !flag.supportsLocalOverriding
     }
+}
+
+private struct NoWideEventFlags: WideEventFeatureFlagProviding {
+    func isEnabled(_ flag: WideEventFeatureFlag) -> Bool { false }
+}
+
+private final class GuaranteeWideEventData: WideEventData {
+    static let metadata = WideEventMetadata(pixelName: "scweg-guarantee",
+                                            featureName: "scweg-guarantee",
+                                            mobileMetaType: "ios-scweg-guarantee",
+                                            desktopMetaType: "macos-scweg-guarantee",
+                                            version: "1.0.0")
+
+    var errorData: WideEventErrorData?
+    var contextData = WideEventContextData()
+    var appData = WideEventAppData()
+    var globalData = WideEventGlobalData(platform: "macOS", sampleRate: 1)
+
+    func jsonParameters() -> [String: Encodable] { [:] }
 }
 
 private final class RecordingCrashReportSender: CrashReportSending {

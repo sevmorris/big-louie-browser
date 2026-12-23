@@ -70,7 +70,7 @@ struct NewImportSummaryView: View {
             if case .install(let listing, let browser) = viewModel.extensionsPromoOffer {
                 ExtensionsImportFlowPromoView(listing: listing, browser: browser) { onAddExtension(listing) }
             }
-            if viewModel.shouldShowFeedbackView {
+            if !FeedbackSender.sendsNoFeedback, viewModel.shouldShowFeedbackView { // FORK(seven)
                 NewReportFeedbackView(model: $reportModel)
             }
         }

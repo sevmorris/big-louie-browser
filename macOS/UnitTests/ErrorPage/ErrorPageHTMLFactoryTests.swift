@@ -84,7 +84,8 @@ class ErrorPageHTMLFactoryTests: XCTestCase {
         XCTAssertFalse(html.contains("$THEME_VARIANT$"))
     }
 
-    func testWhenErrorIsWebContentProcessTerminatedThenReportBrokenSiteLinkIsConfigured() {
+    func testWhenErrorIsWebContentProcessTerminatedThenReportBrokenSiteLinkIsConfigured() throws {
+        throw XCTSkip("FORK(seven): Big Louie's tab-crash page has no Send Feedback link")
         let error = WKError(.webContentProcessTerminated)
         let html = ErrorPageHTMLFactory.html(for: error, themeName: .violet)
 

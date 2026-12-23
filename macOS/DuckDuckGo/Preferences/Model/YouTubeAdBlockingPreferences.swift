@@ -79,6 +79,11 @@ final class YouTubeAdBlockingPreferences: ObservableObject {
         set { settings.youTubeAnalyticsEnabled = newValue }
     }
 
+    // FORK(seven): upstream says here that DuckDuckGo anonymously detects YouTube errors and sponsor
+    // blocking interference, and turning a feature on while it says so grants consent. Big Louie
+    // reports nothing (AppDelegate.sendsNoPixels), so it shows neither note and records no consent.
+    static let scwegShowsReportingDisclosures = false
+
     /// `nil` = never set; `true` = disclosure should be hidden; `false` = explicitly shown.
     @Published private(set) var isDisclosureHidden: Bool
 
@@ -112,12 +117,16 @@ final class YouTubeAdBlockingPreferences: ObservableObject {
 
     /// Turning Segment Skip on while this is shown grants its analytics consent.
     var isSegmentSkipDisclaimerVisible: Bool {
-        segmentSkipPreferences.isDisclaimerVisible
+        Self.scwegShowsReportingDisclosures && segmentSkipPreferences.isDisclaimerVisible // FORK(seven)
     }
 
     /// Call before showing the Segment Skip disclaimer, like `markDisclosureHiddenIfExistingUser()`.
     func pinSegmentSkipDisclosure() {
         guard isSegmentSkipAvailable else { return }
+        guard Self.scwegShowsReportingDisclosures else { // FORK(seven): hidden, so turning it on grants no consent
+            segmentSkipPreferences.shouldHideDisclosure = true
+            return
+        }
         segmentSkipPreferences.pinDisclosure()
     }
 

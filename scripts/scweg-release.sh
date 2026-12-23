@@ -461,6 +461,12 @@ for marker in keepsBundleIcon scwegHideNewTabPageLogo ScwegHideReleaseNotesLogoU
     if ! git grep -q "$marker" -- macOS/DuckDuckGo; then BRAND_PROBLEMS+=("$marker is gone from macOS/DuckDuckGo"); fi
 done
 
+# DuckDuckGo's offline games (Dax on the no-connection page, "Games from DuckDuckGo") are off.
+if ! sed -n '/static let scwegForcedOff/,/^    \]/p' "$MACOS_DIR/LocalPackages/FeatureFlags-macOS/Sources/FeatureFlags/FeatureFlag.swift" \
+    | grep -qE '^ +\.offlineGames,?$'; then
+    BRAND_PROBLEMS+=("offlineGames isn't in FeatureFlag.scwegForcedOff")
+fi
+
 # Names in Info.plist, in every language.
 if ! [[ "$(plist_value "$INFO" CFBundleName)" == "Big Louie" ]]; then BRAND_PROBLEMS+=("CFBundleName is '$(plist_value "$INFO" CFBundleName)'"); fi
 if ! [[ "$(plist_value "$INFO" CFBundleDisplayName)" == "$APP_NAME" ]]; then BRAND_PROBLEMS+=("CFBundleDisplayName is '$(plist_value "$INFO" CFBundleDisplayName)'"); fi

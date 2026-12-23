@@ -22,11 +22,11 @@ possible. Settings go in `.xcconfig` files rather than the Xcode project.
 |---|---|
 | **Updates only from this fork** | `Sparkle.xcconfig` points every configuration at `releases/latest/download/appcast.xml` on this repository and trusts only the `scweg` EdDSA key. Automatic checks stay on (upstream forces them on), so the update-available notice works. It shows as soon as the update has downloaded: `scwegForcedOff` holds `moreProminentUpdates`, whose ramp showed nothing for 48 hours, and `SparkleUpdateController.NotificationDelay.externalRegular` is 0 rather than two days. |
 | **Its own identity** | The bundle ID, team and Developer ID profile are set in the xcconfigs. `PRODUCT_NAME_PREFIX` makes the app `Big Louie Browser.app`. In Info.plist, `CFBundleName` is "Big Louie" (the menu bar) and `CFBundleDisplayName` is "Big Louie Browser". The encryption key's keychain account is Scweg's own, so it never reads DuckDuckGo's database key. The app groups and keychain groups all carry Scweg names too (`DeveloperID.xcconfig`); the VPN's IPC group stays short (`com.scweg.ipc`) because its Unix socket path is capped at 104 bytes. |
-| **No telemetry** | PixelKit always runs in dry run (`AppDelegate.sendsNoPixels`), and its request handler refuses to send. Wide events default to mock requests (`WideEvent.swift`). `StatisticsLoader.requestInstallStatistics` never requests an ATB, so no retention request can be built. `CrashReporter.start` returns at once: no crash pixels, no consent prompt, no upload. |
+| **No telemetry** | PixelKit always runs in dry run (`AppDelegate.sendsNoPixels`), and its request handler refuses to send. Wide events default to mock requests (`WideEvent.swift`). `StatisticsLoader.requestInstallStatistics` never requests an ATB, so no retention request can be built. `CrashReporter.start` returns at once: no crash pixels, no consent prompt, no upload. `FeedbackSender.sendsNoFeedback` stops the feedback form's own request, which doesn't go through PixelKit. The wide-event, ad-click and failed-compilation stores use files named after Big Louie's bundle ID: upstream's fixed `com.duckduckgo.…` names are shared with DuckDuckGo's app, which would send what Big Louie left there. |
 | **No AI** | `AIChatPreferencesStorage`'s `isAIFeaturesEnabled` is always false, and the setter is ignored. Every AI surface checks remote config *and* this switch, so remote config can't bring AI back. `FeatureFlag.scwegForcedOff` forces the 73 AI flags off, which also covers the surfaces that ignore the switch. `ScwegGuaranteesTests` fails if any Duck.ai flag, including one a rebase adds, isn't forced off. The Duck.ai settings pane is gone. `embed_llama_framework.sh` no longer bundles llama.cpp (13 MB). On first launch, `AppDelegate.applySearchPageNoAIDefaultsOnce` sets DuckDuckGo search's Search Assist to never (`kbe=0`) and hides AI images (`kbj=1`). |
-| **No nudges** | `PromoServiceFactory.scwegKilledPromoIDs` removes 18 queued promos. Promos that show themselves are switched off at the source: remote messages (`RemoteMessagingClient`), "Site not working?" (`NavigationBarViewController`), the Fire-window subscription promo, the VPN toolbar button, and all but two New Tab Page Next Steps cards (`scwegKeptCards`). `scwegForcedOff` also holds 14 nudge flags (quit surveys, contextual onboarding, win-back and seasonal campaigns, declared age, free PIR, the cookie pop-up opt-in, password manager extension promos) plus `newSyncEntryPoints`, and `moreProminentUpdates` (see Updates above). Onboarding is skipped (`MainWindowController.scwegSkipsOnboarding`). Subscription purchase, Send Feedback, What's New and the dashboard's report links are hidden. **Kept:** the update-available and browser-updated promos, session restore, the cookie pop-up animation, and the sync-favicons and autofill-import prompts. |
+| **No nudges** | `PromoServiceFactory.scwegKilledPromoIDs` removes 18 queued promos. Promos that show themselves are switched off at the source: remote messages (`RemoteMessagingClient`), "Site not working?" (`NavigationBarViewController`), the Fire-window subscription promo, the VPN toolbar button, and all but two New Tab Page Next Steps cards (`scwegKeptCards`). `scwegForcedOff` also holds 14 nudge flags (quit surveys, contextual onboarding, win-back and seasonal campaigns, declared age, free PIR, the cookie pop-up opt-in, password manager extension promos) plus `newSyncEntryPoints`, and `moreProminentUpdates` (see Updates above). Onboarding is skipped (`MainWindowController.scwegSkipsOnboarding`). Subscription purchase, Send Feedback, What's New and the dashboard's report links are hidden, and so is every report that would go nowhere: after a failed import, on the tab-crash page and in the YouTube ad blocking popover. The YouTube settings' notes that errors are detected anonymously are hidden too, since nothing is reported. **Kept:** the update-available and browser-updated promos, session restore, the cookie pop-up animation, and the sync-favicons and autofill-import prompts. |
 | **No DuckDuckGo services that need an account or are its products** | Sync & Backup (`SyncFeatureFlags` is always `.unavailable`), Email Protection (`ContentScopeFeatureFlagging`, the Settings pane, the More Options item), Duck Player (`DuckPlayer.scwegHasDuckPlayer`, the Settings section), the VPN/PIR helpers (not embedded; their XPC clients don't reconnect) and the Bitwarden app integration (`PasswordManager.scwegOffersNativeBitwarden`). That one couldn't work: Bitwarden writes its connection file only into DuckDuckGo's folders, never Big Louie's. With it gone the built-in password manager is the only one, so Settings shows no choice; a Bitwarden choice saved by 1.219.0.1 reads as the built-in one. The Bitwarden browser extension (macOS 15.4+) is unaffected. |
-| **No DuckDuckGo branding of the browser** | New icon (`AppIcons/AppIcon.icon`, from `~/Projects/scweg-assets`), fixed so themes can't change it (`AppIconChanger.keepsBundleIcon`). Logo assets are replaced. About shows the attribution in place of the slogan and links. 61 browser-naming `UserText` strings say Big Louie, and so do the Info.plist names in all nine languages. Web pages: `scweg_patch_web_pages.py` renames strings in the New Tab, Release Notes and error pages at build time, and injected CSS hides the logos those pages draw inline. **Left alone on purpose:** the user agent, and wording that names DuckDuckGo's services (search, the privacy dashboard's text). The Bitwarden app integration's strings still say DuckDuckGo, but nothing shows them now that the integration is gone, and several quote Bitwarden's own setting, "Allow integration with DuckDuckGo". |
+| **No DuckDuckGo branding of the browser** | New icon (`AppIcons/AppIcon.icon`, from `~/Projects/scweg-assets`), fixed so themes can't change it (`AppIconChanger.keepsBundleIcon`). Logo assets are replaced. DuckDuckGo's offline games, new in 1.221.0 and full of Dax, are off (`offlineGames` in `scwegForcedOff`); clearing data still erases scores saved by 1.221.0.1 and 1.221.0.2. About shows the attribution in place of the slogan and links. 61 browser-naming `UserText` strings say Big Louie, and so do the Info.plist names in all nine languages. Web pages: `scweg_patch_web_pages.py` renames strings in the New Tab, Release Notes and error pages at build time, and injected CSS hides the logos those pages draw inline. **Left alone on purpose:** the user agent, and wording that names DuckDuckGo's services (search, the privacy dashboard's text). The Bitwarden app integration's strings still say DuckDuckGo, but nothing shows them now that the integration is gone, and several quote Bitwarden's own setting, "Allow integration with DuckDuckGo". |
 | **Attribution in every build** | `NSHumanReadableCopyright` and the About pane say: "modified version of DuckDuckGo for Mac … Not affiliated with or endorsed by DuckDuckGo". Every DMG carries `LICENSE.md` and `ABOUT-BIG-LOUIE.txt`. |
 
 **Kept on purpose**, because these fetches make the protections work:
@@ -47,7 +47,7 @@ a real user base.
 git grep -n "FORK(seven)"
 ```
 
-The command lists about 205 markers in about 72 files: `// FORK(seven): <why>` in code,
+The command lists about 220 markers in about 85 files: `// FORK(seven): <why>` in code,
 `<!-- FORK(seven) -->` in plists, and `/* FORK(seven) */` in `project.pbxproj`. By area:
 
 - **Build settings:**
@@ -79,6 +79,10 @@ The command lists about 205 markers in about 72 files: `// FORK(seven): <why>` i
   - `SharedPackages/WideEvent/.../WideEvent.swift`
   - `Statistics/ATB/StatisticsLoader.swift`
   - `LocalPackages/CrashReporting/.../CrashReporter.swift`
+  - `Feedback/Model/FeedbackSender.swift`, with the import window's `DataImportViewModel.swift` and
+    `NewImportSummaryView.swift`
+  - the stores' file names: `SharedPackages/WideEvent/.../WideEventStoring.swift`, and
+    `AdClickAttributionCounterStore.swift` and `FailedCompilationsStore.swift` in BrowserServicesKit
 - **AI:**
   - `SharedPackages/AIChat/.../AIChatPreferencesStorage.swift`
   - `Preferences/Model/PreferencesSidebarModel.swift`
@@ -96,6 +100,8 @@ The command lists about 205 markers in about 72 files: `// FORK(seven): <why>` i
   - `PrivacyDashboard/View/PrivacyDashboardViewController.swift`
   - `Preferences/Model/PreferencesSection.swift`
   - `Preferences/View/PreferencesAboutView.swift`
+  - `ErrorPage/ErrorPageHTMLFactory.swift` (tab-crash page) and `AdBlocking/YouTubeAdBlockPopover.swift`
+  - `Preferences/Model/YouTubeAdBlockingPreferences.swift` (no reporting notes, no consent)
 - **Removed services:**
   - `SharedPackages/BrowserServicesKit/Sources/DDGSync/{DDGSync,SyncFeatureFlags}.swift`
   - `Tab/Model/ContentScopeFeatureFlagging.swift`
@@ -118,7 +124,10 @@ The command lists about 205 markers in about 72 files: `// FORK(seven): <why>` i
 - **Tests of the promises as a whole:** `macOS/UnitTests/Fork/ScwegGuaranteesTests.swift` checks
   from outside the patches that every AI flag is forced off, the AI switch can't turn on, the crash
   reporter does nothing, a sample of the killed nudge flags stays off, the update prompt ramp is off,
-  and the update feed and key are this fork's.
+  and the update feed and key are this fork's. It also checks that pixels, wide events, ATB and
+  feedback make no request to a DuckDuckGo host, that no report is offered, that no telemetry store
+  is shared with DuckDuckGo's app, and that Sync and Email Protection stay off with every feature on
+  in the config.
 
 ### Changes that can't carry a tag
 
@@ -175,6 +184,9 @@ Each skip is an `XCTSkip("FORK(seven): …")`, placed at the end of `setUp` so `
 | `PromoServiceFactoryTests` | 1 |
 | `AutofillPreferencesTests` | 2 |
 | `AutofillPreferencesModelTests` | 1 |
+| `DataImportViewModelTests` | 1 |
+| `ErrorPageHTMLFactoryTests` | 1 |
+| `YouTubeAdBlockingPreferencesTests` | 1 |
 
 ## Release procedure
 
@@ -287,13 +299,15 @@ Upstream adds features, promos and art all the time. After every rebase:
    switch. Check new Next Steps cards, new remote-messaging surfaces and new flags for surveys,
    campaigns or onboarding.
 4. **New telemetry senders:** grep for new `URLSession`/`APIRequest` targets at
-   `improving.duckduckgo.com`, `duckduckgo.com/atb`, `/exti`, `/crash` and `/t/`. Make sure new
-   pixel or wide-event code still goes through PixelKit and `WideEvent`.
+   `improving.duckduckgo.com`, `duckduckgo.com/atb`, `/exti`, `/crash`, `/feedback.js` and `/t/`.
+   Make sure new pixel or wide-event code still goes through PixelKit and `WideEvent`. Also grep for
+   `suiteName: "com.duckduckgo` in new stores: a fixed name is shared with DuckDuckGo's app.
 5. **New brand art or strings:**
    - new image sets with DuckDuckGo's logo or the Dax mascot
    - new `UserText` values that name the browser "DuckDuckGo"
    - new Info.plist strings
    - new content-scope-scripts pages
+   - new built-in pages with their own art, as the offline games were
 6. **Upstream touched Seven's files:** if `AppIcon.icon`, `AppIconChanger.swift` or
    `Sparkle.xcconfig` changed upstream, keep Seven's version.
 7. **The web pages after a content-scope-scripts bump:** the build fails if a patched key moved.

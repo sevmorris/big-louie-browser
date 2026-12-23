@@ -51,22 +51,26 @@ final class DuckAiVoiceChatShieldScopeTests: XCTestCase {
 
     // MARK: - Positive cases (only mic, or nothing)
 
-    func testWhenDuckAiAndNoPermissionsThenReturnsTrue() {
+    func testWhenDuckAiAndNoPermissionsThenReturnsTrue() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         XCTAssertTrue(isOnlyMicInPlay())
     }
 
-    func testWhenDuckAiAndOnlyMicUsedThenReturnsTrue() {
+    func testWhenDuckAiAndOnlyMicUsedThenReturnsTrue() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         var used = Permissions()
         used[.microphone] = .active
 
         XCTAssertTrue(isOnlyMicInPlay(used: used))
     }
 
-    func testWhenDuckAiAndOnlyMicPersistedThenReturnsTrue() {
+    func testWhenDuckAiAndOnlyMicPersistedThenReturnsTrue() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         XCTAssertTrue(isOnlyMicInPlay(persisted: [.microphone]))
     }
 
-    func testWhenDuckAiAndMicUsedAndPersistedThenReturnsTrue() {
+    func testWhenDuckAiAndMicUsedAndPersistedThenReturnsTrue() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         var used = Permissions()
         used[.microphone] = .active
 

@@ -2553,7 +2553,7 @@ struct AIChatUserScriptHandlerTests {
     }
 
     @available(iOS 16, macOS 13, *)
-    @Test("supportsNativeVoicePermissionHandler is true", .timeLimit(.minutes(1)))
+    @Test("supportsNativeVoicePermissionHandler is true", .disabled("FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)"), .timeLimit(.minutes(1)))
     func testSupportsNativeVoicePermissionHandlerIsTrue() {
         let featureFlagger = makeFeatureFlagger()
         let handler = AIChatMessageHandler(featureFlagger: featureFlagger,

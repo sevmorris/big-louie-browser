@@ -1287,10 +1287,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // dependency used to clear the legacy in-app voice-mode consent for users who had a
         // persisted `.deny`; the cleanup nil-checks it internally. The override is already
         // installed above — the cleanup just reconciles the FE-side stale flag.
-        DuckAiVoiceChatLegacyConsentCleanup(
-            permissionManager: permissionManager,
-            storageHandler: duckAiNativeStorageHandler
-        ).runIfNeeded()
+        if DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone { // FORK(seven)
+            DuckAiVoiceChatLegacyConsentCleanup(
+                permissionManager: permissionManager,
+                storageHandler: duckAiNativeStorageHandler
+            ).runIfNeeded()
+        }
 
         aiChatHistoryCleaner = AIChatHistoryCleaner(featureFlagger: featureFlagger,
                                                         aiChatMenuConfiguration: aiChatMenuConfiguration,

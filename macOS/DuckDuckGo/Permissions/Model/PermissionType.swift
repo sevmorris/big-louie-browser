@@ -87,7 +87,8 @@ extension PermissionType {
     /// Duck.ai's native voice flow overrides microphone decisions at read time, so permission
     /// editors hide that row. The saved decision is left untouched.
     func isUserEditable(forDomain domain: String) -> Bool {
-        !isBrowserTool && !(self == .microphone && domain == URL.duckAi.host)
+        // FORK(seven): duck.ai's microphone is a normal permission, so it can be edited
+        !isBrowserTool && !(DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone && self == .microphone && domain == URL.duckAi.host)
     }
 
     static var permissionsUpdatedExternally: [PermissionType] {

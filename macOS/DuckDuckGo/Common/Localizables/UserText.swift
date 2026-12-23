@@ -49,27 +49,34 @@ struct UserText {
     static let extensionsPromoPasswordSettingsTitle = NSLocalizedString("webExtensions.promo.passwordSettings.title", value: "Add a password manager", comment: "Title of the password manager extension promo in Passwords & Autofill settings")
     static let extensionsPromoPasswordSettingsButton = NSLocalizedString("webExtensions.promo.passwordSettings.button", value: "View Extensions", comment: "Primary button in the password manager extension promo in Passwords & Autofill settings")
     static let extensionsPromoPasswordSettingsDismissButton = NSLocalizedString("webExtensions.promo.passwordSettings.dismissButton", value: "No thanks", comment: "Button that dismisses the password manager extension promo in Passwords & Autofill settings")
-    static let extensionsPromoPasswordSettingsDiscoverMessage = NSLocalizedString("webExtensions.promo.passwordSettings.discover.message", value: "Extensions like 1Password now work in DuckDuckGo", comment: "Body of the discovery promo in Passwords & Autofill settings. 1Password is a product name")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let extensionsPromoPasswordSettingsDiscoverMessage = NSLocalizedString("webExtensions.promo.passwordSettings.discover.message", value: "Extensions like 1Password now work in Big Louie", comment: "Body of the discovery promo in Passwords & Autofill settings. 1Password is a product name")
     static func extensionsPromoPasswordSettingsInstallMessage(extensionName: String) -> String {
-        let format = NSLocalizedString("webExtensions.promo.passwordSettings.install.message", value: "Extensions like %@ now work in DuckDuckGo", comment: "Body of the promo in Passwords & Autofill settings. %@ is the name of a password manager, e.g. 1Password")
+        // FORK(seven): names Big Louie, not DuckDuckGo
+        let format = NSLocalizedString("webExtensions.promo.passwordSettings.install.message", value: "Extensions like %@ now work in Big Louie", comment: "Body of the promo in Passwords & Autofill settings. %@ is the name of a password manager, e.g. 1Password")
         return String.localizedStringWithFormat(format, extensionName)
     }
     static func extensionsPromoImportSummaryTitle(extensionName: String) -> String {
-        let format = NSLocalizedString("webExtensions.promo.importSummary.title", value: "Keep using %@ in DuckDuckGo?", comment: "Title of the Import Summary promo. %@ is the password manager detected in the imported browser, e.g. 1Password")
+        // FORK(seven): names Big Louie, not DuckDuckGo
+        let format = NSLocalizedString("webExtensions.promo.importSummary.title", value: "Keep using %@ in Big Louie?", comment: "Title of the Import Summary promo. %@ is the password manager detected in the imported browser, e.g. 1Password")
         return String.localizedStringWithFormat(format, extensionName)
     }
-    static let extensionsPromoImportSummaryMessage = NSLocalizedString("webExtensions.promo.importSummary.message", value: "DuckDuckGo now supports password manager extensions.", comment: "Body of the Import Summary promo that links to the detected password manager’s install page")
-    static let extensionsPromoDiscoverMessage = NSLocalizedString("webExtensions.promo.discover.message", value: "Extensions like 1Password now work in DuckDuckGo.", comment: "Body of the promo that points to the password manager extensions DuckDuckGo supports. 1Password is a product name")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let extensionsPromoImportSummaryMessage = NSLocalizedString("webExtensions.promo.importSummary.message", value: "Big Louie now supports password manager extensions.", comment: "Body of the Import Summary promo that links to the detected password manager’s install page")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let extensionsPromoDiscoverMessage = NSLocalizedString("webExtensions.promo.discover.message", value: "Extensions like 1Password now work in Big Louie.", comment: "Body of the promo that points to the password manager extensions DuckDuckGo supports. 1Password is a product name")
     static let extensionsPromoEmptyStateButton = NSLocalizedString("webExtensions.promo.emptyState.button", value: "Add a Password Manager", comment: "Button under the Passwords panel empty state for adding a password manager extension")
     static func extensionsPromoEmptyStateInstallCaption(extensionName: String) -> String {
-        let format = NSLocalizedString("webExtensions.promo.emptyState.install.caption", value: "Extensions like %@ now work in DuckDuckGo.", comment: "Caption under the Passwords panel empty state. %@ is the name of the detected password manager, e.g. 1Password")
+        // FORK(seven): names Big Louie, not DuckDuckGo
+        let format = NSLocalizedString("webExtensions.promo.emptyState.install.caption", value: "Extensions like %@ now work in Big Louie.", comment: "Caption under the Passwords panel empty state. %@ is the name of the detected password manager, e.g. 1Password")
         return String.localizedStringWithFormat(format, extensionName)
     }
     static func extensionsPromoAddressBarTitle(extensionName: String) -> String {
         let format = NSLocalizedString("webExtensions.promo.addressBar.title", value: "Add the %@ Extension", comment: "Title of the promo row above the address bar suggestions that opens the Chrome Web Store page of a password manager extension. %@ is the extension name, e.g. 1Password")
         return String.localizedStringWithFormat(format, extensionName)
     }
-    static let extensionsPromoAddressBarSubtitle = NSLocalizedString("webExtensions.promo.addressBar.subtitle", value: "DuckDuckGo now supports password manager extensions", comment: "Subtitle of the promo row above the address bar suggestions that offers to add a password manager extension")
+    // FORK(seven): names Big Louie, not DuckDuckGo
+    static let extensionsPromoAddressBarSubtitle = NSLocalizedString("webExtensions.promo.addressBar.subtitle", value: "Big Louie now supports password manager extensions", comment: "Subtitle of the promo row above the address bar suggestions that offers to add a password manager extension")
     static let extensionsSettingsTitle = NSLocalizedString("webExtensions.settings.title", value: "Password Manager Extensions", comment: "Title of the option to show the Extensions settings")
     static let extensionsSettingsDescription = NSLocalizedString("webExtensions.settings.description", value: "Customize your browsing experience with supported third-party extensions. %@", comment: "Description of the Extensions settings; the placeholder is a Learn more link")
     static let extensionsSettingsLearnMore = NSLocalizedString("webExtensions.settings.learn-more", value: "Learn more", comment: "Link in the Extensions settings description")

@@ -42,3 +42,12 @@ YouTubeAdBlockingPreferencesTests
 # Removed services and branding
 DuckPlayerTests
 DockCustomizerTests
+
+# duck.ai asks for the microphone like any other site
+DuckAiVoiceChatPermissionOverrideTests
+DuckAiVoiceChatShieldScopeTests
+PermissionTypeTests
+PermissionManagerTests
+PermissionCenterViewModelTests
+WebsitePermissionDetailViewModelTests
+WebsitePermissionsViewModelTests

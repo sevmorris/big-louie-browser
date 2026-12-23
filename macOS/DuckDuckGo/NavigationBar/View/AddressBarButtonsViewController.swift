@@ -1238,7 +1238,8 @@ final class AddressBarButtonsViewController: NSViewController {
     /// current OS state (no stored flag), so it clears the moment the user grants access in
     /// System Settings or navigates away from duck.ai.
     private func isDuckAiVoiceChatSystemMicDenied(forDomain domain: String) -> Bool {
-        guard domain == URL.duckAi.host else {
+        guard DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone, // FORK(seven)
+              domain == URL.duckAi.host else {
             return false
         }
         switch AVCaptureDevice.authorizationStatus(for: .audio) {

@@ -206,6 +206,15 @@ final class ScwegGuaranteesTests: XCTestCase {
         XCTAssertFalse(html.contains(URL.errorPageReportBrokenSite.absoluteString))
     }
 
+    /// duck.ai asks for the microphone like any other site, and the answer can be changed in the site's
+    /// permissions. Upstream grants it without asking and hides it there.
+    func testDuckAiIsNotGrantedTheMicrophone() throws {
+        let host = try XCTUnwrap(URL.duckAi.host)
+
+        XCTAssertNil(DuckAiVoiceChatPermissionOverride().decision(forDomain: host, permissionType: .microphone))
+        XCTAssertTrue(PermissionType.microphone.isUserEditable(forDomain: host))
+    }
+
     /// The page for a crashed tab or a site that can't be loaded has no DuckDuckGo logo. The build
     /// takes it out of the bundled page (scripts/scweg_patch_web_pages.py).
     func testErrorPagesShowNoDuckDuckGoLogo() {

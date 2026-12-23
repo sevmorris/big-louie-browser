@@ -340,7 +340,8 @@ final class WebsitePermissionsViewModelTests: XCTestCase {
 
     // MARK: - Duck.ai Native Voice Permissions
 
-    func testWhenDuckAiMicrophoneIsPersistedThenItIsHiddenAndKeptInStorage() {
+    func testWhenDuckAiMicrophoneIsPersistedThenItIsHiddenAndKeptInStorage() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         let timestamp = Date()
         let entries = [
             WebsitePermissionEntry(domain: "duck.ai", permissionType: .microphone, decision: .deny, lastModified: timestamp),

@@ -22,6 +22,10 @@ import Foundation
 /// to storage. Keeping the grant out of storage means no migration and fresh installs stay clean.
 final class DuckAiVoiceChatPermissionOverride: PermissionDecisionOverriding {
 
+    // FORK(seven): duck.ai is a website like any other here, so it asks for the microphone and shows
+    // in the site's permissions. Upstream removed the flag that turned the automatic grant off.
+    static let scwegGrantsDuckAiMicrophone = false
+
     private let aiChatHost: String?
 
     init(aiChatURL: URL = .duckAi) {
@@ -29,7 +33,8 @@ final class DuckAiVoiceChatPermissionOverride: PermissionDecisionOverriding {
     }
 
     func decision(forDomain domain: String, permissionType: PermissionType) -> PersistedPermissionDecision? {
-        guard permissionType == .microphone,
+        guard Self.scwegGrantsDuckAiMicrophone, // FORK(seven)
+              permissionType == .microphone,
               let aiChatHost,
               domain == aiChatHost else {
             return nil

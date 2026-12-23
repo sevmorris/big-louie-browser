@@ -319,6 +319,7 @@ final class NewTabPageNextStepsSingleCardProviderTests: XCTestCase {
 
     @MainActor
     func testWhenNewTabPageWebViewAppearsThenTimesShownIsIncrementedForFirstCard() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't show the password manager extension cards (scwegKeptCards)")
         // GIVEN
         passwordManagerPromoOfferDecider.offer = .install(try onePasswordListing(), detectedIn: .chrome)
         let firstCard = NewTabPageNextStepsSingleCardProvider.defaultAdvancedCards[0]
@@ -1126,7 +1127,8 @@ final class NewTabPageNextStepsSingleCardProviderTests: XCTestCase {
     }
 
     @MainActor
-    func testWhenThereIsADiscoverOfferThenOnlyTheDiscoverCardIsVisible() {
+    func testWhenThereIsADiscoverOfferThenOnlyTheDiscoverCardIsVisible() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't show the password manager extension cards (scwegKeptCards)")
         passwordManagerPromoOfferDecider.offer = .discover
         persistor.orderedCardIDs = [.passwordManagerDiscover, .passwordManagerInstall]
         let testProvider = createProvider(syncConnected: true)
@@ -1140,6 +1142,7 @@ final class NewTabPageNextStepsSingleCardProviderTests: XCTestCase {
 
     @MainActor
     func testWhenThereIsAnInstallOfferThenOnlyTheInstallCardIsVisibleAndNamesTheExtension() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't show the password manager extension cards (scwegKeptCards)")
         passwordManagerPromoOfferDecider.offer = .install(try onePasswordListing(), detectedIn: .chrome)
         persistor.orderedCardIDs = [.passwordManagerDiscover, .passwordManagerInstall]
         let testProvider = createProvider()
@@ -1153,7 +1156,8 @@ final class NewTabPageNextStepsSingleCardProviderTests: XCTestCase {
     }
 
     @MainActor
-    func testWhenTheOfferGoesAwayThenThePasswordManagerCardIsRemoved() {
+    func testWhenTheOfferGoesAwayThenThePasswordManagerCardIsRemoved() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't show the password manager extension cards (scwegKeptCards)")
         passwordManagerPromoOfferDecider.offer = .discover
         persistor.orderedCardIDs = [.passwordManagerDiscover, .passwordManagerInstall]
         let testProvider = createProvider(syncConnected: true)
@@ -1175,7 +1179,8 @@ final class NewTabPageNextStepsSingleCardProviderTests: XCTestCase {
     }
 
     @MainActor
-    func testWhenSyncIsDisconnectedAndThereIsADiscoverOfferThenBothCardsAreVisible() {
+    func testWhenSyncIsDisconnectedAndThereIsADiscoverOfferThenBothCardsAreVisible() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't show the password manager extension cards (scwegKeptCards)")
         passwordManagerPromoOfferDecider.offer = .discover
         persistor.orderedCardIDs = [.bringStuff, .sync]
         let testProvider = createProvider(syncConnected: false)

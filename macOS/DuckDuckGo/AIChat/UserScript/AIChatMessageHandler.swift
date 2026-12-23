@@ -152,7 +152,7 @@ extension AIChatMessageHandler {
             supportsTabPicker: featureFlagger.isFeatureOn(.aiChatPageContext) && featureFlagger.isFeatureOn(.aiChatSidebarAttachMoreTabs),
             supportsNativeStorage: featureFlagger.isFeatureOn(.aiChatNativeStorage) && isNativeStorageBridgeAvailable,
             supportsSuggestions: featureFlagger.isFeatureOn(.aiChatPageContext),
-            supportsNativeVoicePermissionHandler: true,
+            supportsNativeVoicePermissionHandler: DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone, // FORK(seven)
             supportsNativeDictationPermissionHandler: true,
             supportsBlobSafeDataClearing: true,
             installType: installTypeProvider(),

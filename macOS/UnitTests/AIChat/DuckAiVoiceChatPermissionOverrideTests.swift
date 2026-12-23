@@ -29,7 +29,8 @@ final class DuckAiVoiceChatPermissionOverrideTests: XCTestCase {
 
     // MARK: - Positive case
 
-    func testWhenDuckAiHostAndMicrophoneThenReturnsAllow() {
+    func testWhenDuckAiHostAndMicrophoneThenReturnsAllow() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         let sut = makeOverride()
 
         XCTAssertEqual(sut.decision(forDomain: URL.duckAi.host!, permissionType: .microphone), .allow)

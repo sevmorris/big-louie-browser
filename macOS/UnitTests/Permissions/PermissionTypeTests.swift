@@ -20,7 +20,8 @@ import XCTest
 @testable import DuckDuckGo_Privacy_Browser
 
 final class PermissionTypeTests: XCTestCase {
-    func testDuckAiMicrophoneIsNotEditable() {
+    func testDuckAiMicrophoneIsNotEditable() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         XCTAssertFalse(PermissionType.microphone.isUserEditable(forDomain: "duck.ai"))
     }
 

@@ -138520,55 +138520,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo unterstützt jetzt Passwort-Manager-Erweiterungen"
+            "value" : "Big Louie unterstützt jetzt Passwort-Manager-Erweiterungen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo now supports password manager extensions"
+            "value" : "Big Louie now supports password manager extensions"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo ahora admite extensiones de administrador de contraseñas"
+            "value" : "Big Louie ahora admite extensiones de administrador de contraseñas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo prend désormais en charge les extensions de gestionnaires de mots de passe"
+            "value" : "Big Louie prend désormais en charge les extensions de gestionnaires de mots de passe"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo ora supporta le estensioni del gestore di password"
+            "value" : "Big Louie ora supporta le estensioni del gestore di password"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo ondersteunt nu extensies voor wachtwoordbeheer"
+            "value" : "Big Louie ondersteunt nu extensies voor wachtwoordbeheer"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo obsługuje teraz rozszerzenia menedżera haseł"
+            "value" : "Big Louie obsługuje teraz rozszerzenia menedżera haseł"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O DuckDuckGo é agora compatível com extensões do gestor de palavras-passe"
+            "value" : "O Big Louie é agora compatível com extensões do gestor de palavras-passe"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo теперь поддерживает расширения браузера для управления паролями"
+            "value" : "Big Louie теперь поддерживает расширения браузера для управления паролями"
           }
         }
       }
@@ -138640,7 +138640,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweiterungen wie 1Password funktionieren jetzt in DuckDuckGo."
+            "value" : "Erweiterungen wie 1Password funktionieren jetzt in Big Louie."
           }
         },
         "en" : {
@@ -138652,43 +138652,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las extensiones como 1Password ya funcionan en DuckDuckGo."
+            "value" : "Las extensiones como 1Password ya funcionan en Big Louie."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les extensions comme 1Password fonctionnent désormais dans DuckDuckGo."
+            "value" : "Les extensions comme 1Password fonctionnent désormais dans Big Louie."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estensioni come 1Password ora funzionano in DuckDuckGo."
+            "value" : "Estensioni come 1Password ora funzionano in Big Louie."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensies zoals 1Password werken nu in DuckDuckGo."
+            "value" : "Extensies zoals 1Password werken nu in Big Louie."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozszerzenia takie jak 1Password działają teraz w DuckDuckGo."
+            "value" : "Rozszerzenia takie jak 1Password działają teraz w Big Louie."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensões como o 1Password já funcionam no DuckDuckGo."
+            "value" : "Extensões como o 1Password já funcionam no Big Louie."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расширения браузера, такие как 1Password, теперь работают в DuckDuckGo."
+            "value" : "Расширения браузера, такие как 1Password, теперь работают в Big Louie."
           }
         }
       }
@@ -138760,55 +138760,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweiterungen wie %1$@ funktionieren jetzt in DuckDuckGo."
+            "value" : "Erweiterungen wie %1$@ funktionieren jetzt in Big Louie."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Extensions like %@ now work in DuckDuckGo."
+            "value" : "Extensions like %@ now work in Big Louie."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las extensiones como %1$@ ya funcionan en DuckDuckGo."
+            "value" : "Las extensiones como %1$@ ya funcionan en Big Louie."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les extensions comme %1$@ fonctionnent désormais dans DuckDuckGo."
+            "value" : "Les extensions comme %1$@ fonctionnent désormais dans Big Louie."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estensioni come %1$@ ora funzionano in DuckDuckGo."
+            "value" : "Estensioni come %1$@ ora funzionano in Big Louie."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensies zoals %1$@ werken nu in DuckDuckGo."
+            "value" : "Extensies zoals %1$@ werken nu in Big Louie."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozszerzenia takie jak %1$@ działają teraz w DuckDuckGo."
+            "value" : "Rozszerzenia takie jak %1$@ działają teraz w Big Louie."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensões como o %1$@ já funcionam no DuckDuckGo."
+            "value" : "Extensões como o %1$@ já funcionam no Big Louie."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расширения браузера, такие как %1$@, теперь работают в DuckDuckGo."
+            "value" : "Расширения браузера, такие как %1$@, теперь работают в Big Louie."
           }
         }
       }
@@ -138820,55 +138820,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo unterstützt jetzt Passwort-Manager-Erweiterungen."
+            "value" : "Big Louie unterstützt jetzt Passwort-Manager-Erweiterungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "DuckDuckGo now supports password manager extensions."
+            "value" : "Big Louie now supports password manager extensions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo ahora admite extensiones de administrador de contraseñas."
+            "value" : "Big Louie ahora admite extensiones de administrador de contraseñas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo prend désormais en charge les extensions de gestionnaires de mots de passe."
+            "value" : "Big Louie prend désormais en charge les extensions de gestionnaires de mots de passe."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo ora supporta le estensioni del gestore di password."
+            "value" : "Big Louie ora supporta le estensioni del gestore di password."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo ondersteunt nu extensies voor wachtwoordbeheer."
+            "value" : "Big Louie ondersteunt nu extensies voor wachtwoordbeheer."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo obsługuje teraz rozszerzenia menedżera haseł."
+            "value" : "Big Louie obsługuje teraz rozszerzenia menedżera haseł."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O DuckDuckGo já suporta extensões do gestor de palavras-passe."
+            "value" : "O Big Louie já suporta extensões do gestor de palavras-passe."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DuckDuckGo теперь поддерживает расширения браузера для управления паролями."
+            "value" : "Big Louie теперь поддерживает расширения браузера для управления паролями."
           }
         }
       }
@@ -138880,55 +138880,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ weiterhin in DuckDuckGo verwenden?"
+            "value" : "%1$@ weiterhin in Big Louie verwenden?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Keep using %@ in DuckDuckGo?"
+            "value" : "Keep using %@ in Big Louie?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Seguir usando %1$@ en DuckDuckGo?"
+            "value" : "¿Seguir usando %1$@ en Big Louie?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuer à utiliser %1$@ dans DuckDuckGo ?"
+            "value" : "Continuer à utiliser %1$@ dans Big Louie ?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vuoi continuare a usare %1$@ in DuckDuckGo?"
+            "value" : "Vuoi continuare a usare %1$@ in Big Louie?"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ blijven gebruiken in DuckDuckGo?"
+            "value" : "%1$@ blijven gebruiken in Big Louie?"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nadal chcesz używać %1$@ w DuckDuckGo?"
+            "value" : "Nadal chcesz używać %1$@ w Big Louie?"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuar a usar o %1$@ no DuckDuckGo?"
+            "value" : "Continuar a usar o %1$@ no Big Louie?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Продолжить использовать %1$@ в DuckDuckGo?"
+            "value" : "Продолжить использовать %1$@ в Big Louie?"
           }
         }
       }
@@ -139000,55 +139000,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweiterungen wie 1Password funktionieren jetzt in DuckDuckGo"
+            "value" : "Erweiterungen wie 1Password funktionieren jetzt in Big Louie"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Extensions like 1Password now work in DuckDuckGo"
+            "value" : "Extensions like 1Password now work in Big Louie"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las extensiones como 1Password ya funcionan en DuckDuckGo"
+            "value" : "Las extensiones como 1Password ya funcionan en Big Louie"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les extensions comme 1Password fonctionnent désormais dans DuckDuckGo"
+            "value" : "Les extensions comme 1Password fonctionnent désormais dans Big Louie"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estensioni come 1Password ora funzionano in DuckDuckGo"
+            "value" : "Estensioni come 1Password ora funzionano in Big Louie"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensies zoals 1Password werken nu in DuckDuckGo"
+            "value" : "Extensies zoals 1Password werken nu in Big Louie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozszerzenia takie jak 1Password działają teraz w DuckDuckGo"
+            "value" : "Rozszerzenia takie jak 1Password działają teraz w Big Louie"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensões como o 1Password já funcionam no DuckDuckGo"
+            "value" : "Extensões como o 1Password já funcionam no Big Louie"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расширения браузера, такие как 1Password, теперь работают в DuckDuckGo"
+            "value" : "Расширения браузера, такие как 1Password, теперь работают в Big Louie"
           }
         }
       }
@@ -139120,55 +139120,55 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweiterungen wie %1$@ funktionieren jetzt in DuckDuckGo"
+            "value" : "Erweiterungen wie %1$@ funktionieren jetzt in Big Louie"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Extensions like %@ now work in DuckDuckGo"
+            "value" : "Extensions like %@ now work in Big Louie"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las extensiones como %1$@ ya funcionan en DuckDuckGo"
+            "value" : "Las extensiones como %1$@ ya funcionan en Big Louie"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les extensions comme %1$@ fonctionnent désormais dans DuckDuckGo"
+            "value" : "Les extensions comme %1$@ fonctionnent désormais dans Big Louie"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estensioni come %1$@ ora funzionano in DuckDuckGo"
+            "value" : "Estensioni come %1$@ ora funzionano in Big Louie"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensies zoals %1$@ werken nu in DuckDuckGo"
+            "value" : "Extensies zoals %1$@ werken nu in Big Louie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozszerzenia takie jak %1$@ działają teraz w DuckDuckGo"
+            "value" : "Rozszerzenia takie jak %1$@ działają teraz w Big Louie"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensões como o %1$@ já funcionam no DuckDuckGo"
+            "value" : "Extensões como o %1$@ já funcionam no Big Louie"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расширения браузера, такие как %1$@, теперь работают в DuckDuckGo"
+            "value" : "Расширения браузера, такие как %1$@, теперь работают в Big Louie"
           }
         }
       }

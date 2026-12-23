@@ -38,7 +38,8 @@ enum DuckAiVoiceChatShieldScope {
         persistedPermissionTypes: [PermissionType],
         aiChatHost: String? = URL.duckAi.host
     ) -> Bool {
-        guard let aiChatHost,
+        guard DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone, // FORK(seven)
+              let aiChatHost,
               domain == aiChatHost else {
             return false
         }

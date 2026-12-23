@@ -641,7 +641,8 @@ final class PermissionCenterViewModelTests: XCTestCase {
     /// On duck.ai, mic is removed from the row pipeline regardless of OS
     /// state. The Permission Center is not the surface for OS-denied remediation any more
     /// (that lives in `SystemDisabledPermissionInfoView`), so no mic row appears here.
-    func testWhenDuckAiMic_osAuthorized_rowIsHidden() {
+    func testWhenDuckAiMic_osAuthorized_rowIsHidden() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         mockSystemPermissionManager.authorizationStateToReturn = .authorized
         var usedPermissions = Permissions()
         usedPermissions[.microphone] = .active
@@ -663,7 +664,8 @@ final class PermissionCenterViewModelTests: XCTestCase {
     /// `.systemDisabled` is unreachable for microphone today (AVCaptureDevice never returns
     /// it for audio), but the switch is exhaustive so we cover the case. Treated like
     /// `.authorized` — nothing actionable in the row, so it's hidden.
-    func testWhenDuckAiMic_osSystemDisabled_rowIsHidden() {
+    func testWhenDuckAiMic_osSystemDisabled_rowIsHidden() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         mockSystemPermissionManager.authorizationStateToReturn = .systemDisabled
         var usedPermissions = Permissions()
         usedPermissions[.microphone] = .active
@@ -685,7 +687,8 @@ final class PermissionCenterViewModelTests: XCTestCase {
     /// `.notDetermined` means the OS hasn't been asked yet — the OS prompt will fire
     /// naturally on first mic use, so we shouldn't pre-emptively show a "System Settings"
     /// row that wouldn't help.
-    func testWhenDuckAiMic_osNotDetermined_rowIsHidden() {
+    func testWhenDuckAiMic_osNotDetermined_rowIsHidden() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         mockSystemPermissionManager.authorizationStateToReturn = .notDetermined
         var usedPermissions = Permissions()
         usedPermissions[.microphone] = .active
@@ -704,7 +707,8 @@ final class PermissionCenterViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.permissionItems.contains(where: { $0.permissionType == .microphone }))
     }
 
-    func testWhenDuckAiMic_osRestricted_rowIsHidden() {
+    func testWhenDuckAiMic_osRestricted_rowIsHidden() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         mockSystemPermissionManager.authorizationStateToReturn = .restricted
         var usedPermissions = Permissions()
         usedPermissions[.microphone] = .active
@@ -755,7 +759,8 @@ final class PermissionCenterViewModelTests: XCTestCase {
     /// Pre-existing duck.ai/mic decisions (from before the override existed) are masked at
     /// the read layer. The view model must additionally filter them out of the persisted
     /// path so the user never sees an editable row whose changes are silently ignored.
-    func testWhenDuckAiMic_legacyDenyPersisted_andOSAuthorized_thenNoMicRowAppears() {
+    func testWhenDuckAiMic_legacyDenyPersisted_andOSAuthorized_thenNoMicRowAppears() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         mockSystemPermissionManager.authorizationStateToReturn = .authorized
         // Legacy entry that the override now shadows.
         mockPermissionManager.savedPermissions["duck.ai"] = [.microphone: .deny]

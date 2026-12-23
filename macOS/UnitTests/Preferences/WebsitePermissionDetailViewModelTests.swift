@@ -222,7 +222,8 @@ final class WebsitePermissionDetailViewModelTests: XCTestCase {
         XCTAssertTrue(permissionManager.setPermissionCalls.isEmpty)
     }
 
-    func testWhenDuckAiMicrophoneIsPersistedThenDetailHidesItAndIgnoresActions() {
+    func testWhenDuckAiMicrophoneIsPersistedThenDetailHidesItAndIgnoresActions() throws {
+        try XCTSkipIf(true, "FORK(seven): Big Louie doesn't grant duck.ai the microphone (DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone)")
         let sut = makeSUT(
             category: .microphone,
             entries: [

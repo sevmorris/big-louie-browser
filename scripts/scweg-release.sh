@@ -535,6 +535,13 @@ for page, keys in patch.PAGES.items():
         title = entry.get("title") if isinstance(entry, dict) else entry
         if not isinstance(title, str) or "DuckDuckGo" in title or patch.NAME not in title:
             print(f"{page}: {key} is {title!r}")
+# The page for a crashed tab or a site that can't be loaded: no DuckDuckGo logo.
+path = os.path.join(pages, "errorpage", "index.html")
+page = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+if "error-container" not in page:
+    print("errorpage: index.html is missing or changed")
+elif "<img" in page or "<svg" in page:
+    print("errorpage: index.html has an image, DuckDuckGo's logo")
 EOF
 )
 if [[ -n "$WEB_PROBLEMS" ]]; then BRAND_PROBLEMS+=("${(f)WEB_PROBLEMS}"); fi

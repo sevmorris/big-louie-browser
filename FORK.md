@@ -161,6 +161,11 @@ These come from the vendored `content-scope-scripts` package, pinned in
     `sslAdvancedInfoHeading`
 
   The build fails if a listed key is missing or still says DuckDuckGo.
+- **The logo on the error page** (`errorpage/index.html`, shown when a site can't be loaded or a tab
+  crashes): the same script removes the inline `<img class="watermark">`. The build fails if the
+  markup changed, and the brand gate and `ScwegGuaranteesTests` check that the page has no image.
+- **The New Tab Page's older art:** `next-steps-list/*.png` shows Dax. `isRebrandEnabled` is always
+  true (`NewTabPageActionsManagerExtension`), so the page uses the newer art in `icons/`.
 - **CSS selectors.** Nothing fails if one of these stops matching: the logo just comes back.
   - `.Omnibar_logo` on the New Tab Page (`NewTabPageWebViewModel.scwegHideNewTabPageLogo`)
   - `.DuckDuckGoLogo_logo` and `a[href="https://duckduckgo.com/updates"]` on Release Notes
@@ -311,7 +316,7 @@ Upstream adds features, promos and art all the time. After every rebase:
 6. **Upstream touched Seven's files:** if `AppIcon.icon`, `AppIconChanger.swift` or
    `Sparkle.xcconfig` changed upstream, keep Seven's version.
 7. **The web pages after a content-scope-scripts bump:** the build fails if a patched key moved.
-   Then open the New Tab Page, `duck://release-notes` and the privacy dashboard and check that the
+   Then open the New Tab Page, `duck://release-notes`, a page that can't be loaded and the privacy dashboard and check that the
    three CSS selectors above still hide the logos and the report link.
 8. **Entitlements and the Xcode project:** no new entitlement the Developer ID profile doesn't
    grant, and no new embedded helper app or login item.

@@ -10,6 +10,9 @@
 #   * every language's locales/<lang>/<page>.json, for the keys listed below
 #   * the English fallback compiled into each page's dist/index.js ("<key>: { title: "...")
 #
+# It also removes DuckDuckGo's logo, an inline image in the corner of the page shown when a site
+# can't be loaded or a tab crashes (pages/errorpage/index.html).
+#
 # "DuckDuckGo" becomes "Big Louie" in exactly those strings; DuckDuckGo's services (search,
 # subscription, Duck.ai) are left alone. The vendored package itself is never touched.
 #
@@ -111,6 +114,26 @@ def patch_inline_english(path, keys):
             f.write(source)
 
 
+# The DuckDuckGo logo on the error page: <img alt="DuckDuckGo" class="watermark" src="data:...">.
+WATERMARK = re.compile(r'[ \t]*<img\b[^>]*\bclass="watermark"[^>]*>[ \t]*\n?')
+WATERMARK_CONTAINER = 'class="watermark-container"'
+
+
+def remove_error_page_logo(path):
+    if not os.path.isfile(path):
+        fail(f"{path} is missing; update remove_error_page_logo in this script")
+    with open(path, encoding="utf-8") as f:
+        original = f.read()
+    source, removed = WATERMARK.subn("", original)
+    # The empty container stays, so a second run (nothing left to remove) can tell the page it
+    # already patched from one that upstream changed.
+    if (not removed and WATERMARK_CONTAINER not in source) or "<img" in source or "<svg" in source:
+        fail(f"{path}: the logo markup changed; update remove_error_page_logo in this script")
+    if removed:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(source)
+
+
 def main():
     if len(sys.argv) != 2:
         fail("usage: scweg_patch_web_pages.py <app Resources folder>")
@@ -131,6 +154,7 @@ def main():
                 patch_locale_file(locale_file, keys)
         check_english(os.path.join(locales, "en", f"{page}.json"), keys)
         patch_inline_english(os.path.join(page_dir, "dist", "index.js"), keys)
+    remove_error_page_logo(os.path.join(pages_root, "errorpage", "index.html"))
     print("scweg_patch_web_pages: New Tab, Release Notes and error pages name Big Louie")
 
 

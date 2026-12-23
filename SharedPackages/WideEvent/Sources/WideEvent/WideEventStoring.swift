@@ -30,7 +30,9 @@ public protocol WideEventStoring {
 }
 
 public final class WideEventUserDefaultsStorage: WideEventStoring {
-    public static let suiteName = "com.duckduckgo.wide-pixel.storage"
+    // FORK(seven): a file of Big Louie's own. Upstream's fixed name is shared with DuckDuckGo's app,
+    // which would find Big Louie's unfinished events there at launch and send them to DuckDuckGo.
+    public static let suiteName = "\(Bundle.main.bundleIdentifier ?? "com.sevmorris.scwegbrowser").wide-pixel.storage"
 
     private let defaults: UserDefaults
 

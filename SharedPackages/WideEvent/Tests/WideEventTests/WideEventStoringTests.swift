@@ -41,7 +41,9 @@ final class WideEventStoringTests: XCTestCase {
     }
 
     func testWhenExistingFlowIsLoadedThenItCompletesWithoutResettingDailyOccurrence() throws {
-        XCTAssertEqual(WideEventUserDefaultsStorage.suiteName, "com.duckduckgo.wide-pixel.storage")
+        // FORK(seven): the suite is Big Louie's own (upstream expects "com.duckduckgo.wide-pixel.storage")
+        XCTAssertTrue(WideEventUserDefaultsStorage.suiteName.hasSuffix(".wide-pixel.storage"))
+        XCTAssertFalse(WideEventUserDefaultsStorage.suiteName.hasPrefix("com.duckduckgo."))
 
         let globalID = "661A7558-48CC-49B0-B70C-C14F258E7D11"
         let flowKey = "storage_test_event.\(globalID)"

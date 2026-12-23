@@ -22,7 +22,10 @@ import Persistence
 
 public struct FailedCompilationsStore: KeyValueStoring {
 
-    private var userDefaults: UserDefaults? { UserDefaults(suiteName: "com.duckduckgo.app.failedCompilations") }
+    // FORK(seven): a file of Big Louie's own. Upstream's fixed name is shared with DuckDuckGo's app,
+    // which reports what it finds there to DuckDuckGo.
+    static let suiteName = "\(Bundle.main.bundleIdentifier ?? "com.sevmorris.scwegbrowser").failedCompilations"
+    private var userDefaults: UserDefaults? { UserDefaults(suiteName: Self.suiteName) }
 
     public init() {}
 

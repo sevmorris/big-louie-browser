@@ -206,6 +206,18 @@ final class ScwegGuaranteesTests: XCTestCase {
         XCTAssertFalse(html.contains(URL.errorPageReportBrokenSite.absoluteString))
     }
 
+    /// The page for a crashed tab or a site that can't be loaded has no DuckDuckGo logo. The build
+    /// takes it out of the bundled page (scripts/scweg_patch_web_pages.py).
+    func testErrorPagesShowNoDuckDuckGoLogo() {
+        for code in [WKError.Code.webContentProcessTerminated, .unknown] {
+            let html = ErrorPageHTMLFactory.html(for: WKError(code), themeName: .default)
+
+            XCTAssertTrue(html.contains("error-container"), "The error page didn't load")
+            XCTAssertFalse(html.contains("<img"), "The error page shows an image: is the logo back?")
+            XCTAssertFalse(html.contains("alt=\"DuckDuckGo\""))
+        }
+    }
+
     /// Nor does the YouTube ad blocking popover, and no setting says that errors are reported.
     func testYouTubeAdBlockingOffersNoReport() {
         XCTAssertFalse(YouTubeAdBlockViewModel.scwegOffersBreakageReport)

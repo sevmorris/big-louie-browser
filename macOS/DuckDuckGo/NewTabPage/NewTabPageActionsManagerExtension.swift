@@ -254,7 +254,9 @@ extension NewTabPageActionsManager {
                 linkOpener: NewTabPageLinkOpener(),
                 eventMapper: NewTabPageConfigurationEventHandler(),
                 stateProvider: stateProvider,
-                isRebrandEnabled: featureFlagger.isFeatureOn(.newTabPageRebranding)
+                // FORK(seven): always the newer art. The older Next Steps cards show Dax, and
+                // DuckDuckGo's remote config chooses between the two.
+                isRebrandEnabled: true
             ),
             NewTabPageCustomBackgroundClient(model: customizationProvider),
             NewTabPageRMFClient(remoteMessageProvider: activeRemoteMessageModel),

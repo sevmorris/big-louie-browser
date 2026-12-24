@@ -563,8 +563,13 @@
 	<string>$(SPARKLE_FEED_URL)</string>
 	<key>SUPublicEDKey</key>
 	<string>$(SPARKLE_PUBLIC_EDKEY)</string>
+	<!-- FORK(seven): the update feed itself has to be signed, not only the DMG. Sparkle's updater won't start with the first of these keys and not the second -->
+	<key>SURequireSignedFeed</key>
+	<true/>
 	<key>SUScheduledCheckInterval</key>
 	<integer>10800</integer>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
 	<key>ViewBridgeService</key>
 	<false/>
 	<key>APP_CONFIGURATION_APP_GROUP</key>

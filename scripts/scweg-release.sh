@@ -432,6 +432,10 @@ INFO="$APP/Contents/Info.plist"
 [[ "$(plist_value "$INFO" CFBundleVersion)" == "$BUILD_VERSION" ]] || fail "CFBundleVersion is '$(plist_value "$INFO" CFBundleVersion)', not $BUILD_VERSION"
 [[ "$(plist_value "$INFO" SUFeedURL)" == "$FEED_URL" ]] || fail "SUFeedURL is '$(plist_value "$INFO" SUFeedURL)', not $FEED_URL"
 [[ "$(plist_value "$INFO" SUPublicEDKey)" == "$PUBLIC_EDKEY" ]] || fail "SUPublicEDKey isn't the Scweg key"
+# Both or neither: with only the first, Sparkle's updater doesn't start and no copy could update again.
+for key in SURequireSignedFeed SUVerifyUpdateBeforeExtraction; do
+    [[ "$(plist_value "$INFO" $key)" == "true" ]] || fail "$key isn't true in the app's Info.plist"
+done
 MIN_MACOS=$(plist_value "$INFO" LSMinimumSystemVersion)
 [[ "$MIN_MACOS" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || fail "The app has no usable LSMinimumSystemVersion ('$MIN_MACOS')"
 ok "$BUNDLE_ID $VERSION ($BUILD_VERSION), updates from this repository's feed and key, macOS $MIN_MACOS+"
@@ -687,7 +691,11 @@ EOF
 "$SPARKLE_BIN/sign_update" --account "$SPARKLE_ACCOUNT" --verify "$DMG" "$APPCAST_CHECK" &>/dev/null \
     || fail "The appcast's signature doesn't verify against the DMG"
 cp "$APPCAST_DIR/appcast.xml" "$OUT/appcast.xml"
-ok "appcast.xml: build $BUILD_VERSION at ${DOWNLOAD_PREFIX}${DMG_NAME}, signature verified"
+# generate_appcast signs the feed itself, since the app requires it. Copies that have the setting refuse a
+# feed with no signature or a wrong one, so the file to publish is the one checked.
+"$SPARKLE_BIN/sign_update" --account "$SPARKLE_ACCOUNT" --verify "$OUT/appcast.xml" >/dev/null 2>&1 \
+    || fail "appcast.xml itself isn't signed with the '$SPARKLE_ACCOUNT' key; installed copies would refuse it"
+ok "appcast.xml: build $BUILD_VERSION at ${DOWNLOAD_PREFIX}${DMG_NAME}, DMG and feed signatures verified"
 
 # ── GitHub release text ───────────────────────────────────────────────────────
 NOTES_OUT="$OUT/release-notes.md"
@@ -714,3 +722,4 @@ if (( ! ON_ORIGIN )); then
 fi
 echo "\n  gh release create $TAG --repo $REPO --target $RELEASE_SHA --title '$APP_NAME $VERSION' --notes-file ${(q)NOTES_OUT} ${(q)DMG} ${(q)OUT}/appcast.xml"
 echo "\nEvery release must carry appcast.xml: installed copies read releases/latest/download/appcast.xml."
+echo "Publish it exactly as it is: any edit breaks its signature, and installed copies refuse it."

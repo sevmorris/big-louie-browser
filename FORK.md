@@ -24,7 +24,7 @@ possible. Settings go in `.xcconfig` files rather than the Xcode project.
 
 | Goal | How |
 |---|---|
-| **Updates only from this fork** | `Sparkle.xcconfig` points every configuration at `releases/latest/download/appcast.xml` on this repository and trusts only the `scweg` EdDSA key. Automatic checks stay on (upstream forces them on), so the update-available notice works. It shows as soon as the update has downloaded: `scwegForcedOff` holds `moreProminentUpdates`, whose ramp showed nothing for 48 hours, and `SparkleUpdateController.NotificationDelay.externalRegular` is 0 rather than two days. |
+| **Updates only from this fork** | `Sparkle.xcconfig` points every configuration at `releases/latest/download/appcast.xml` on this repository and trusts only the `scweg` EdDSA key. The feed itself has to be signed with that key too (`SURequireSignedFeed` and `SUVerifyUpdateBeforeExtraction` in Info.plist), so changing the file on GitHub isn't enough to change what copies are offered or told. It doesn't stop an older signed feed being put back, which would hide a newer version. Automatic checks stay on (upstream forces them on), so the update-available notice works. It shows as soon as the update has downloaded: `scwegForcedOff` holds `moreProminentUpdates`, whose ramp showed nothing for 48 hours, and `SparkleUpdateController.NotificationDelay.externalRegular` is 0 rather than two days. |
 | **Its own identity** | The bundle ID, team and Developer ID profile are set in the xcconfigs. `PRODUCT_NAME_PREFIX` makes the app `Big Louie Browser.app`. In Info.plist, `CFBundleName` is "Big Louie" (the menu bar) and `CFBundleDisplayName` is "Big Louie Browser". The encryption key's keychain account is Scweg's own, so it never reads DuckDuckGo's database key. The app groups and keychain groups all carry Scweg names too (`DeveloperID.xcconfig`); the VPN's IPC group stays short (`com.scweg.ipc`) because its Unix socket path is capped at 104 bytes. |
 | **No telemetry** | PixelKit always runs in dry run (`AppDelegate.sendsNoPixels`), and its request handler refuses to send. Wide events default to mock requests (`WideEvent.swift`). `StatisticsLoader` never requests an ATB, and its `load` stops there, so a profile that has one (a test copy from before the patch) sends no retention request either. `CrashReporter.start` returns at once: no crash pixels, no consent prompt, no upload. `FeedbackSender.sendsNoFeedback` stops the feedback form's own request, which doesn't go through PixelKit. The wide-event, ad-click and failed-compilation stores use files named after Big Louie's bundle ID: upstream's fixed `com.duckduckgo.…` names are shared with DuckDuckGo's app, which would send what Big Louie left there. |
 | **No AI** | `AIChatPreferencesStorage`'s `isAIFeaturesEnabled` is always false, and the setter is ignored. Every AI surface checks remote config *and* this switch, so remote config can't bring AI back. `FeatureFlag.scwegForcedOff` forces the 69 AI flags off, which also covers the surfaces that ignore the switch. `ScwegGuaranteesTests` fails if any Duck.ai flag, including one a rebase adds, isn't forced off. The Duck.ai settings pane is gone. Nothing asks duck.ai for its models (`AIChatModelsService.scwegRequestsNoModels`): upstream's New Tab Page does so whenever it opens, without checking the switch, so `AIChatModelsServiceTests`, a package test nothing here runs, would fail. The duck.ai website gets no special treatment: it asks for the microphone like any other site (`DuckAiVoiceChatPermissionOverride.scwegGrantsDuckAiMicrophone`), where upstream allows it without asking and hides it in the site's permissions. `embed_llama_framework.sh` no longer bundles llama.cpp (13 MB). On first launch, `AppDelegate.applySearchPageNoAIDefaultsOnce` sets DuckDuckGo search's Search Assist to never (`kbe=0`) and hides AI images (`kbj=1`). |
@@ -134,7 +134,7 @@ The command lists about 260 markers in about 95 files: `// FORK(seven): <why>` i
 - **Tests of the promises as a whole:** `macOS/UnitTests/Fork/ScwegGuaranteesTests.swift` checks
   from outside the patches that every AI flag is forced off, the AI switch can't turn on, the crash
   reporter does nothing, a sample of the killed nudge flags stays off, the update prompt ramp is off,
-  and the update feed and key are this fork's. It also checks that pixels, wide events, ATB and
+  and the update feed and key are this fork's and the feed has to be signed. It also checks that pixels, wide events, ATB and
   feedback make no request to a DuckDuckGo host, that no report is offered, that no telemetry store
   is shared with DuckDuckGo's app, that duck.ai isn't given the microphone, and that Sync and Email Protection stay off with every feature on
   in the config.
@@ -239,7 +239,7 @@ Each skip is an `XCTSkip("FORK(seven): …")`, placed at the end of `setUp` so `
    - runs the brand gate
    - notarizes and staples the app
    - builds the DMG, then signs, notarizes and staples it
-   - generates `appcast.xml`, signed with the `scweg` key
+   - generates `appcast.xml`, with the DMG's signature and its own, both by the `scweg` key, and checks both
 
    It publishes nothing. Everything lands in `build/release/<tag>/`. Keep `work/*.xcarchive`, which
    holds the dSYMs.
@@ -249,6 +249,14 @@ Each skip is an `XCTSkip("FORK(seven): …")`, placed at the end of `setUp` so `
    release, not a pre-release or draft. Installed copies read
    `releases/latest/download/appcast.xml`, so every release must carry the appcast.
 5. **Check** that `releases/latest/download/appcast.xml` returns the new appcast.
+
+**Never edit a published `appcast.xml` by hand, or publish a release without one.** Every copy released after
+1.222.0.3 refuses a feed whose signature is missing or wrong: it reports an error and stays on its version. To
+repair one, sign it again (`sign_update --account scweg appcast.xml`) and replace the release's file. The
+same goes for deleting the latest release when the one before it is 1.222.0.3 or older, whose feed isn't
+signed. As a last resort Sparkle accepts an update from an unverified feed after 20 days of failures
+(`SUSignedFeedFailureExpirationInterval`, left at its default for that reason), if its DMG is signed with the `scweg` key or by the same team.
+Older copies ignore the signature, which is a comment at the end of the file.
 
 Secrets never enter the repository. They live in the login keychain:
 - the Developer ID certificate

@@ -374,6 +374,14 @@ final class ScwegGuaranteesTests: XCTestCase {
         XCTAssertEqual(info["SUPublicEDKey"] as? String, "EQHf+RYCqhNecNUA5hTKg07L8BrV3MqqPFaeGec4kO8=")
     }
 
+    /// The update feed has to be signed. Both keys or neither: Sparkle's updater doesn't start with only
+    /// the first, and then no installed copy could ever update.
+    func testUpdateFeedMustBeSigned() {
+        let info = Bundle.main.infoDictionary ?? [:]
+        XCTAssertEqual(info["SURequireSignedFeed"] as? Bool, true)
+        XCTAssertEqual(info["SUVerifyUpdateBeforeExtraction"] as? Bool, true)
+    }
+
     /// The update-available popover isn't held back by upstream's 48-hour prompt ramp.
     func testUpdatePromptRampIsForcedOff() {
         XCTAssertTrue(Self.isForcedOff(.moreProminentUpdates), "moreProminentUpdates should be forced off (FeatureFlag.scwegForcedOff)")

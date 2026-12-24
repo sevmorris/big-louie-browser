@@ -314,11 +314,14 @@ fi
 # tests. This runs the tests of what the fork changes, before the long archive and notarization,
 # the way upstream's CI does: the CI configuration, with SPM_FORCE_DEBUG, unsigned. (Debug fails
 # to link the test host, and CI without SPM_FORCE_DEBUG fails to compile SyncUI's tests.)
+# Clean, like the archive: when Xcode builds on old output it can patch the bundled web pages first and
+# copy the originals over them after, and testErrorPagesShowNoDuckDuckGoLogo then fails. The compile
+# cache survives a clean, so this costs little.
 if (( SKIP_TESTS )); then
     step "Tests"
     warn "Skipped (--skip-tests): this release is untested"
 else
-    step "Testing what the fork changes (the first run builds from scratch)"
+    step "Testing what the fork changes (clean build)"
     TEST_CLASSES=("${(@f)$(grep -v -E '^[[:space:]]*(#|$)' "$TEST_CLASSES_FILE" | tr -d '[:blank:]')}")
     (( ${#TEST_CLASSES} > 0 )) || fail "No test classes listed in ${TEST_CLASSES_FILE#$ROOT/}"
     TEST_LOG="$WORK/tests.log"
@@ -326,7 +329,7 @@ else
     for class in "${TEST_CLASSES[@]}"; do
         ONLY_TESTING+=(-only-testing:"Unit Tests/$class")
     done
-    if ! SPM_FORCE_DEBUG=1 xcodebuild test \
+    if ! SPM_FORCE_DEBUG=1 xcodebuild clean test \
             -project "$PROJECT" \
             -scheme "$SCHEME" \
             -configuration CI \

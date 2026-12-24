@@ -13,6 +13,10 @@
 # It also removes DuckDuckGo's logo, an inline image in the corner of the page shown when a site
 # can't be loaded or a tab crashes (pages/errorpage/index.html).
 #
+# And it renames the browser in the button the injected scripts put on Chrome Web Store pages ("Add to
+# DuckDuckGo"), whose strings are compiled into contentScopeIsolated.js, and replaces DuckDuckGo's logo
+# there and on the button that skips sponsored content on YouTube.
+#
 # "DuckDuckGo" becomes "Big Louie" in exactly those strings; DuckDuckGo's services (search,
 # subscription, Duck.ai) are left alone. The vendored package itself is never touched.
 #
@@ -134,6 +138,39 @@ def remove_error_page_logo(path):
             f.write(source)
 
 
+# The strings of the Chrome Web Store button, one object for each language.
+STORE_STRINGS = re.compile(r'"chrome-store-strings\.json":\{[^{}]*\}')
+STORE_SCRIPT = "contentScopeIsolated.js"
+# DuckDuckGo's logo on what the injected scripts draw, by the variable that holds it, and the plain icon
+# that replaces it: a plus sign on the web store button, a play sign on YouTube's "Skip" button.
+SCRIPT_LOGOS = {
+    "DuckDuckGo_Color_24_default":
+        '<svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">'
+        '<path stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>',
+    "DuckDuckGo_Color_16_default":
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<circle cx="8" cy="8" r="8" fill="#454443"/><path fill="#FFFFFF" d="M6.2 4.6v6.8L11.6 8z"/></svg>',
+}
+
+
+def patch_injected_script(path):
+    if not os.path.isfile(path):
+        fail(f"{path} is missing; update patch_injected_script in this script")
+    with open(path, encoding="utf-8") as f:
+        original = f.read()
+    source = STORE_STRINGS.sub(lambda m: m.group(0).replace("DuckDuckGo", NAME), original)
+    for variable, icon in SCRIPT_LOGOS.items():
+        logo = re.compile(r"(\bvar " + variable + r" = )'(?:[^'\\]|\\.)*'")
+        source, replaced = logo.subn(lambda m: f"{m.group(1)}'{icon}'", source)
+        if replaced != 1:
+            fail(f"{path}: the logo {variable} changed; update SCRIPT_LOGOS in this script")
+    if f'"install":"Add to {NAME}"' not in source:
+        fail(f"{path}: the Chrome Web Store button's strings changed; update patch_injected_script in this script")
+    if source != original:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(source)
+
+
 def main():
     if len(sys.argv) != 2:
         fail("usage: scweg_patch_web_pages.py <app Resources folder>")
@@ -155,7 +192,8 @@ def main():
         check_english(os.path.join(locales, "en", f"{page}.json"), keys)
         patch_inline_english(os.path.join(page_dir, "dist", "index.js"), keys)
     remove_error_page_logo(os.path.join(pages_root, "errorpage", "index.html"))
-    print("scweg_patch_web_pages: New Tab, Release Notes and error pages name Big Louie")
+    patch_injected_script(os.path.join(os.path.dirname(pages_root), STORE_SCRIPT))
+    print("scweg_patch_web_pages: New Tab, Release Notes, error pages and the web store button name Big Louie")
 
 
 if __name__ == "__main__":

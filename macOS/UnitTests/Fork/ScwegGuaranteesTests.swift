@@ -180,6 +180,27 @@ final class ScwegGuaranteesTests: XCTestCase {
             loader.refreshRetentionAtbOnNavigation(isSearch: false, isDuckAI: false)
         }
         XCTAssertNil(store.atb)
+
+        // A profile that has an ATB from somewhere sends no retention request with it.
+        store.atb = "v1-1"
+        XCTAssertTrue(store.hasInstallStatistics)
+        assertNoRequests {
+            loader.load()
+            loader.refreshRetentionAtbOnNavigation(isSearch: true, isDuckAI: false)
+            loader.refreshRetentionAtbOnNavigation(isSearch: false, isDuckAI: false)
+            loader.refreshRetentionAtbOnDuckAiPromptSubmition()
+        }
+    }
+
+    /// The button on the Chrome Web Store says "Add to Big Louie", without DuckDuckGo's logo (scripts/scweg_patch_web_pages.py).
+    func testChromeWebStoreButtonNamesBigLouie() throws {
+        let bundle = try XCTUnwrap(Bundle.main.url(forResource: "ContentScopeScripts_ContentScopeScripts", withExtension: "bundle"))
+        let source = try String(contentsOf: bundle.appendingPathComponent("Contents/Resources/contentScopeIsolated.js"), encoding: .utf8)
+        XCTAssertTrue(source.contains("\"install\":\"Add to Big Louie\""))
+        XCTAssertFalse(source.contains("\"install\":\"Add to DuckDuckGo\""))
+        // The logos' own orange circles, there and on YouTube's skip button.
+        XCTAssertFalse(source.contains("d=\"M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10\""))
+        XCTAssertFalse(source.contains("id=\"Icon Left\""))
     }
 
     /// Nothing the app counts goes into a file DuckDuckGo's own app reads: installed side by side,

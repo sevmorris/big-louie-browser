@@ -55,8 +55,8 @@ address. Requests to DuckDuckGo also say which versions of Big Louie and macOS y
 **As you browse**
 
 - **DuckDuckGo, for search.** Address bar searches go to DuckDuckGo, and so does what you type there, for
-  suggestions as you type. To stop the suggestions, turn off Autocomplete suggestions in
-  Settings > Private Search.
+  suggestions as you type. Clicking in the address bar opens the connection early, before you type
+  anything. To stop both, turn off Autocomplete suggestions in Settings > Private Search.
 - **DuckDuckGo, to check a suspicious site.** Sites are checked against the lists on your Mac. Only when a
   site might be on one does Big Louie ask DuckDuckGo, and it sends the first 4 characters of a scrambled
   (hashed) form of the site's name, which many other sites share. The switch is in Settings > Threat

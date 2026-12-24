@@ -545,6 +545,17 @@ if "error-container" not in page:
     print("errorpage: index.html is missing or changed")
 elif "<img" in page or "<svg" in page:
     print("errorpage: index.html has an image, DuckDuckGo's logo")
+# The buttons on Chrome Web Store pages and YouTube.
+path = os.path.join(os.path.dirname(pages), patch.STORE_SCRIPT)
+script = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+strings = patch.STORE_STRINGS.findall(script)
+if not strings:
+    print(f"{patch.STORE_SCRIPT}: the web store button's strings are missing")
+elif any("DuckDuckGo" in s for s in strings):
+    print(f"{patch.STORE_SCRIPT}: the web store button names DuckDuckGo")
+for variable, icon in patch.SCRIPT_LOGOS.items():
+    if f"var {variable} = '{icon}'" not in script:
+        print(f"{patch.STORE_SCRIPT}: {variable} is DuckDuckGo's logo")
 EOF
 )
 if [[ -n "$WEB_PROBLEMS" ]]; then BRAND_PROBLEMS+=("${(f)WEB_PROBLEMS}"); fi

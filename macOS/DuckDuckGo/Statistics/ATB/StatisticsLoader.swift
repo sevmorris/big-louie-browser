@@ -173,6 +173,10 @@ final class StatisticsLoader: DuckAIPromptAtbRefreshing {
     }
 
     func load(completion: @escaping Completion = {}) {
+        // FORK(seven): every retention refresh starts here, so a profile that does have an ATB (one a
+        // test copy built before this patch stored) sends nothing either.
+        guard !Self.requestsNoATB else { return }
+
         if statisticsStore.hasInstallStatistics {
             completion()
             return

@@ -41,7 +41,8 @@ class StatisticsLoaderTests: XCTestCase {
                                        fireRequest: { _, _, _, _, _, _ in })
 
     // FORK(seven): Scweg never requests an install ATB (StatisticsLoader.requestsNoATB), so these
-    // tests of that request, and of what follows it, no longer apply.
+    // tests of that request, and of what follows it, no longer apply. The last five are of what a stored
+    // ATB sets off; `load` stops that too.
     private static let testsOfRemovedATBRequest: Set<String> = [
         "testWhenLoadHasSuccessfulAtbAndExtiRequestsThenStoreUpdatedWithVariant",
         "testWhenLoadHasUnsuccessfulAtbThenStoreNotUpdated",
@@ -52,7 +53,12 @@ class StatisticsLoaderTests: XCTestCase {
         "testWhenRefreshRetentionAtbIsPerformedForSearchThenSearchRetentionAtbRequested",
         "testWhenRefreshRetentionAtbIsPerformedForNonSearchAndNoInstallStatisticsExistThenAtbRequested",
         "testWhenDuckAIRefreshCalledWithoutInstallStatisticsThenInstallStatisticsRequested",
-        "testWhenDuckAIPromptSubmittedWithoutInstallStatisticsThenRetentionAtbsUpdated"
+        "testWhenDuckAIPromptSubmittedWithoutInstallStatisticsThenRetentionAtbsUpdated",
+        "testRefreshRetentionAtbOnNavigationFiresClientOSDistributionPixelRegardlessOfInputs",
+        "testRefreshRetentionAtbOnNavigationFiresStandardAndDailySerpPixelWithDailyRateLimited",
+        "testRefreshRetentionAtbOnDuckAiPromptSubmissionFiresExactlyOneSearchesOSDistributionPixel",
+        "testWhenRefreshRetentionAtbIsPerformedTwiceADayThenAppRetentionAtbNotRequested",
+        "testWhenDuckAIPromptSubmitted_ThenDuckAIScopedSearchExperimentPixelsFired"
     ]
 
     override func setUpWithError() throws {

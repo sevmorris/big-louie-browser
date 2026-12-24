@@ -208,6 +208,18 @@ extension Preferences {
                     .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.leading)
 
+                // FORK(seven): what it still contacts, and what doesn't work (English only, like the note above).
+                // The README's Privacy section has the details; keep the two in step.
+                Text(verbatim: "No usage data is sent. Big Louie contacts DuckDuckGo for protection lists, search and suggestions, and GitHub for updates. Passkeys on websites don't work yet.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
+                TextButton("Privacy details") {
+                    model.openNewTab(with: .scwegPrivacy)
+                }
+                .font(.caption)
+
                 HStack {
                     statusIcon.frame(width: 16, height: 16)
                     VStack(alignment: .leading) {

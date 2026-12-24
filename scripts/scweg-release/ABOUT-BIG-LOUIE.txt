@@ -31,10 +31,31 @@ What stays the same
 
 Tracker and ad blocking, cookie pop-up handling, protection from malicious
 sites, the Fire button, the privacy dashboard, the password manager and the
-rest of the browser work as they do in DuckDuckGo for Mac. To do that, the
-browser still downloads DuckDuckGo's tracker blocklists and privacy
-configuration from DuckDuckGo's servers. Its default search engine is
-DuckDuckGo search.
+rest of the browser work as they do in DuckDuckGo for Mac, except for
+passkeys (see below).
+
+
+What it contacts
+----------------
+
+Apart from the websites you visit, Big Louie contacts:
+
+* DuckDuckGo, for the lists its protections use, for search, for suggestions
+  as you type in the address bar, and to check a site that might be on a
+  phishing, scam or malware list (without naming the site).
+* GitHub, for updates.
+* Only if you use them: DuckDuckGo, for skipping sponsored content on YouTube,
+  and Google, for extensions from the Chrome Web Store.
+
+The details, and how to turn some of these off:
+https://github.com/sevmorris/big-louie-browser#privacy
+
+
+What doesn't work yet
+---------------------
+
+Signing in to websites with a passkey. Apple has to approve each browser for
+that, and it hasn't approved this one yet.
 
 
 License

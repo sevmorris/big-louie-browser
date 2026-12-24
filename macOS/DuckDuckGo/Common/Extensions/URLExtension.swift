@@ -697,6 +697,9 @@ extension URL {
         return URL(string: "\(base)/feedback.js")!
     }
 
+    /// FORK(seven): what Big Louie contacts, and why.
+    static let scwegPrivacy = URL(string: "https://github.com/sevmorris/big-louie-browser#privacy")!
+
     /// FORK(seven): Big Louie's problem report form, with the app's and macOS's versions filled in. The
     /// query names are the file name and field ids in `.github/ISSUE_TEMPLATE/bug_report.yml`.
     static func scwegReportProblem(appVersion: AppVersion = AppVersion()) -> URL {

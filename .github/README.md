@@ -40,6 +40,13 @@ the privacy dashboard, the password manager and the rest of the browser work as 
 DuckDuckGo for Mac. To do that, Big Louie still downloads DuckDuckGo's tracker blocklists and
 privacy configuration from DuckDuckGo's servers. Its default search engine is DuckDuckGo search.
 
+## Report a problem
+
+In the app, choose **Help > Report a Problem** (from 1.222.0.2), or open the
+[report form](https://github.com/sevmorris/big-louie-browser/issues/new?template=bug_report.yml).
+You need a GitHub account, and reports are public. For a security problem, please
+[report it privately](https://github.com/sevmorris/big-louie-browser/security/advisories/new).
+
 ## Source
 
 This repository is a fork of [duckduckgo/apple-browsers](https://github.com/duckduckgo/apple-browsers).

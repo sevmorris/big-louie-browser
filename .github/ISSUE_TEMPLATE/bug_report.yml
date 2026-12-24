@@ -1,0 +1,53 @@
+# FORK(seven): Big Louie's bug report form. The app's Help > Report a Problem opens it and fills in the
+# `version` and `macos` fields by their ids (URL.scwegReportProblem), so keep this file's name and those ids.
+name: Report a problem
+description: Something in Big Louie Browser doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. **Everything you write here is public**, so leave out passwords, private web addresses and anything else you wouldn't want others to read.
+
+        Found a security problem? Please [report it privately](https://github.com/sevmorris/big-louie-browser/security/advisories/new) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What went wrong?
+      description: What you saw, and what you expected instead. You can drag screenshots in here.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      description: The steps, if you know them. If it's one website, its address helps.
+      placeholder: |
+        1. Open …
+        2. Click …
+  - type: input
+    id: version
+    attributes:
+      label: Big Louie version
+      description: Filled in when you come from Help > Report a Problem. Otherwise it's in Settings > About.
+      placeholder: 1.222.0.1
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu > About This Mac.
+      placeholder: "27.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: upstream
+    attributes:
+      label: Does it happen in DuckDuckGo's own browser too?
+      description: Only if you have it. Big Louie is built from it, so this shows where the problem comes from.
+      options:
+        - I don't know
+        - "Yes"
+        - "No"
+      default: 0

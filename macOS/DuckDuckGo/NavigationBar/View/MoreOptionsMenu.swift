@@ -1419,8 +1419,7 @@ final class HelpSubMenu: NSMenu, NSMenuDelegate {
 
         let feedback = (NSApp.mainMenuTyped.sendFeedbackMenuItem.copy() as? NSMenuItem)!
             .withImage(DesignSystemImages.Glyphs.Size12.feedback, visibleOnMacOS27: true)
-        feedback.isHidden = true // FORK(seven): no Send Feedback
-        addItem(feedback)
+        addItem(feedback) // FORK(seven): Report a Problem, see MainMenu
     }
 
     override func performActionForItem(at index: Int) {

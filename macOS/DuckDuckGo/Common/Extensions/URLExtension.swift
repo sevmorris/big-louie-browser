@@ -697,6 +697,18 @@ extension URL {
         return URL(string: "\(base)/feedback.js")!
     }
 
+    /// FORK(seven): Big Louie's problem report form, with the app's and macOS's versions filled in. The
+    /// query names are the file name and field ids in `.github/ISSUE_TEMPLATE/bug_report.yml`.
+    static func scwegReportProblem(appVersion: AppVersion = AppVersion()) -> URL {
+        var components = URLComponents(string: "https://github.com/sevmorris/big-louie-browser/issues/new")!
+        components.queryItems = [
+            URLQueryItem(name: "template", value: "bug_report.yml"),
+            URLQueryItem(name: "version", value: "\(appVersion.versionNumber) (\(appVersion.buildNumber))"),
+            URLQueryItem(name: "macos", value: appVersion.osVersionMajorMinorPatch),
+        ]
+        return components.url!
+    }
+
     static var subscriptionSupport: URL {
         return URL(string: "\(base)/subscription-support")!
     }

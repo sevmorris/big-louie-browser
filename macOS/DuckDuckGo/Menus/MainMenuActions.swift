@@ -270,6 +270,13 @@ extension AppDelegate {
         Application.appDelegate.windowControllersManager.showTab(with: .url(.updates, source: .ui))
     }
 
+    /// FORK(seven): Big Louie's problem report form on GitHub, in a new tab. Nothing is sent until the
+    /// user submits it there.
+    @MainActor
+    @objc func openScwegProblemReport(_ sender: Any?) {
+        Application.appDelegate.windowControllersManager.showTab(with: .url(.scwegReportProblem(), source: .ui))
+    }
+
     @objc func openFeedback(_ sender: Any?) {
         DispatchQueue.main.async {
             if self.internalUserDecider.isInternalUser {

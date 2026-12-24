@@ -1,0 +1,6 @@
+# FORK(seven): every report goes through the form; security problems go to a private report.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/sevmorris/big-louie-browser/security/advisories/new
+    about: Only the maintainer sees it, so it can be fixed before anyone can use it.

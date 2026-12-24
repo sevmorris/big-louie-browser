@@ -206,6 +206,32 @@ final class ScwegGuaranteesTests: XCTestCase {
         XCTAssertFalse(html.contains(URL.errorPageReportBrokenSite.absoluteString))
     }
 
+    /// Help > Report a Problem opens this fork's form on GitHub, not DuckDuckGo's, and the names it fills in
+    /// are the form's own.
+    @MainActor
+    func testReportAProblemOpensThisForksForm() throws {
+        let url = URL.scwegReportProblem()
+        let components = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        XCTAssertEqual(components.host, "github.com")
+        XCTAssertEqual(components.path, "/sevmorris/big-louie-browser/issues/new")
+
+        var query = Dictionary(uniqueKeysWithValues: (components.queryItems ?? []).map { ($0.name, $0.value ?? "") })
+        let template = try XCTUnwrap(query.removeValue(forKey: "template"))
+        XCTAssertEqual(Set(query.keys), ["version", "macos"])
+        XCTAssertFalse(query.values.contains(""))
+
+        var repository = URL(fileURLWithPath: #filePath)
+        for _ in 0..<4 { repository.deleteLastPathComponent() }
+        let form = try String(contentsOf: repository.appendingPathComponent(".github/ISSUE_TEMPLATE/\(template)"))
+        for id in query.keys {
+            XCTAssertTrue(form.contains("    id: \(id)\n"), "The form has no field with the id \(id)")
+        }
+
+        let item = try XCTUnwrap(NSApp.mainMenuTyped.sendFeedbackMenuItem)
+        XCTAssertEqual(item.action, #selector(AppDelegate.openScwegProblemReport))
+        XCTAssertFalse(item.isHidden)
+    }
+
     /// duck.ai asks for the microphone like any other site, and the answer can be changed in the site's
     /// permissions. Upstream grants it without asking and hides it there.
     func testDuckAiIsNotGrantedTheMicrophone() throws {

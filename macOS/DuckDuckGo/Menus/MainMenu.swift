@@ -228,7 +228,8 @@ final class MainMenu: NSMenu {
     let whatIsNewMenuItem = NSMenuItem(title: UserText.whatsNewMenuItem, action: #selector(AppDelegate.showWhatIsNew))
         .withImage(DesignSystemImages.Glyphs.Size12.news)
 
-    let sendFeedbackMenuItem = NSMenuItem(title: UserText.sendFeedback, action: #selector(AppDelegate.openFeedback))
+    // FORK(seven): Report a Problem, which opens Big Louie's form on GitHub, in place of Send Feedback, which opens DuckDuckGo's
+    let sendFeedbackMenuItem = NSMenuItem(title: UserText.reportProblemFormTitle, action: #selector(AppDelegate.openScwegProblemReport))
         .withImage(DesignSystemImages.Glyphs.Size12.feedback)
 
     let appAboutDDGMenuItem = NSMenuItem(title: UserText.aboutDuckDuckGo, action: #selector(AppDelegate.showAbout))
@@ -329,8 +330,6 @@ final class MainMenu: NSMenu {
 
         simulateFailureURLSchemeConnectionErrorMenuItem.target = self
 
-        // FORK(seven): no Send Feedback; feedback about Scweg belongs on its GitHub, not DuckDuckGo's form
-        sendFeedbackMenuItem.isHidden = true
         // FORK(seven): What's New opens duckduckgo.com/updates, DuckDuckGo's product news, not Big Louie's
         whatIsNewMenuItem.isHidden = true
     }

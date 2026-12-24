@@ -243,7 +243,14 @@ public final class AIChatModelsService: AIChatModelsProviding {
         self.accessTokenProvider = accessTokenProvider
     }
 
+    /// FORK(seven): Big Louie has no AI, so it never asks duck.ai for its models. Upstream's New Tab Page and
+    /// address bar do without checking the AI switch, sending duck.ai's cookies along. Callers treat this as
+    /// a failed request.
+    public nonisolated static let scwegRequestsNoModels = true
+
     public func fetchModels() async throws -> AIChatModelsResponse {
+        guard !Self.scwegRequestsNoModels else { throw ServiceError.invalidResponse } // FORK(seven)
+
         let url = baseURL.appendingPathComponent("duckchat/v1/models")
 
         let cookies = await cookieProvider.cookies(for: baseURL)

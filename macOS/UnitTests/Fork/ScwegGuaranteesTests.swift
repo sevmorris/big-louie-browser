@@ -38,6 +38,7 @@ import XCTest
 @testable import DDGSync
 @testable import DuckDuckGo_Privacy_Browser
 @testable import PixelKit
+@testable import Subscription
 @testable import WideEvent
 
 final class ScwegGuaranteesTests: XCTestCase {
@@ -110,6 +111,25 @@ final class ScwegGuaranteesTests: XCTestCase {
         let cancellable = storage.isAIFeaturesEnabledPublisher.sink { published.append($0) }
         cancellable.cancel()
         XCTAssertEqual(published, [false])
+    }
+
+    /// Nothing asks duck.ai which models it has. Upstream does whenever a New Tab Page opens, AI off or not.
+    @MainActor
+    func testDuckAiModelsAreNeverRequested() {
+        XCTAssertTrue(AIChatModelsService.scwegRequestsNoModels)
+
+        let failed = expectation(description: "The request was refused")
+        assertNoRequests {
+            Task {
+                do {
+                    _ = try await AIChatModelsService().fetchModels()
+                    XCTFail("The models were fetched")
+                } catch {
+                    failed.fulfill()
+                }
+            }
+        }
+        wait(for: [failed], timeout: 1)
     }
 
     // MARK: - No telemetry
@@ -274,6 +294,28 @@ final class ScwegGuaranteesTests: XCTestCase {
         XCTAssertFalse(toggles.emailProtectionIncontextSignup)
     }
 
+    /// Nothing asks Apple's App Store for DuckDuckGo's subscriptions. Upstream does at every launch.
+    @MainActor
+    func testSubscriptionProductsAreNeverRequested() async {
+        final class CountingProductFetcher: ProductFetching {
+            private(set) var requests = 0
+            func products(for identifiers: [String]) async throws -> [StoreProduct] {
+                requests += 1
+                return []
+            }
+        }
+        struct NoFeatures: SubscriptionFeatureMappingCache {
+            func subscriptionTierFeatures(for subscriptionIdentifiers: [String]) async throws -> [String: [TierFeature]] { [:] }
+        }
+
+        let fetcher = CountingProductFetcher()
+        let manager = DefaultStorePurchaseManager(subscriptionFeatureMappingCache: NoFeatures(), productFetcher: fetcher)
+        await manager.updateAvailableProducts()
+
+        XCTAssertTrue(DefaultStorePurchaseManager.scwegSellsNothing)
+        XCTAssertEqual(fetcher.requests, 0)
+    }
+
     // MARK: - No crash reports
 
     /// Starting the crash reporter reads nothing, records nothing, asks nothing and sends nothing.
@@ -331,7 +373,7 @@ final class ScwegGuaranteesTests: XCTestCase {
         var urls: [URL] = []
         let lock = NSLock()
         stub(condition: { request in
-            guard let url = request.url, let host = url.host, host == "duckduckgo.com" || host.hasSuffix(".duckduckgo.com") else { return false }
+            guard let url = request.url, let host = url.host, host == "duckduckgo.com" || host.hasSuffix(".duckduckgo.com") || host == "duck.ai" else { return false }
             lock.withLock { urls.append(url) }
             requested.fulfill()
             return true

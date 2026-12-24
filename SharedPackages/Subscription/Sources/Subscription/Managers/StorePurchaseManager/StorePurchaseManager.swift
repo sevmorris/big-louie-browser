@@ -252,6 +252,7 @@ public final class DefaultStorePurchaseManager: ObservableObject, StorePurchaseM
         self.subscriptionFeatureFlagger = subscriptionFeatureFlagger
         self.productFetcher = productFetcher
         self.pendingTransactionHandler = pendingTransactionHandler
+        guard !Self.scwegSellsNothing else { return } // FORK(seven): these ask the App Store at launch
         transactionUpdates = observeTransactionUpdates()
         storefrontChanges = observeStorefrontChanges()
         unfinishedTransactionUpdates = observeUnfinishedTransactions()
@@ -305,8 +306,13 @@ public final class DefaultStorePurchaseManager: ObservableObject, StorePurchaseM
         return await subscriptionTierOptions(for: filteredProducts)
     }
 
+    /// FORK(seven): Big Louie sells no subscription, so it never asks Apple's App Store for DuckDuckGo's products
+    /// or purchases. Upstream does at every launch.
+    public static let scwegSellsNothing = true
+
     @MainActor
     public func updateAvailableProducts() async {
+        guard !Self.scwegSellsNothing else { return } // FORK(seven)
         Logger.subscriptionStorePurchaseManager.log("Update available products")
 
         do {
